@@ -1,0 +1,63 @@
+apiVersion: v1
+items:
+- apiVersion: operator.tigera.io/v1
+  kind: TigeraStatus
+  metadata:
+    creationTimestamp: "2026-12-10T17:05:08Z"
+    generation: 1
+    name: calico
+    resourceVersion: "995"
+    uid: 0f78f4f6-01cc-403c-b45e-cd547ed47980
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-10T17:05:09Z"
+      message: All Objects Available
+      observedGeneration: 4
+      reason: AllObjectsAvailable
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-10T17:06:08Z"
+      message: All objects available
+      observedGeneration: 4
+      reason: AllObjectsAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-10T17:06:08Z"
+      message: All Objects Available
+      observedGeneration: 4
+      reason: AllObjectsAvailable
+      status: "False"
+      type: Progressing
+- apiVersion: operator.tigera.io/v1
+  kind: TigeraStatus
+  metadata:
+    creationTimestamp: "2026-12-10T17:05:08Z"
+    generation: 1
+    name: ippools
+    resourceVersion: "804"
+    uid: ab1683d6-892e-4c27-91a1-99f454242b61
+  spec: {}
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-10T17:05:08Z"
+      message: All Objects Available
+      observedGeneration: 4
+      reason: AllObjectsAvailable
+      status: "False"
+      type: Progressing
+    - lastTransitionTime: "2026-12-10T17:05:08Z"
+      message: All Objects Available
+      observedGeneration: 4
+      reason: AllObjectsAvailable
+      status: "False"
+      type: Degraded
+    - lastTransitionTime: "2026-12-10T17:05:13Z"
+      message: All objects available
+      observedGeneration: 4
+      reason: AllObjectsAvailable
+      status: "True"
+      type: Available
+kind: List
+metadata:
+  resourceVersion: ""

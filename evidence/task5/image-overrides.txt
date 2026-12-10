@@ -1,0 +1,7 @@
+webhooksCleanup.image
+policyReportsCleanup.image
+cleanupJobs.admissionReports.image
+cleanupJobs.clusterAdmissionReports.image
+cleanupJobs.updateRequests.image
+cleanupJobs.ephemeralReports.image
+cleanupJobs.clusterEphemeralReports.image

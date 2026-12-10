@@ -1,0 +1,28 @@
+==============================================
+ TASK 5.1 - KYVERNO INSTALLATION
+ Author: Tariq Hussain
+==============================================
+========== VERIFY ALL PREVIOUS TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== CONFIGURE HELM REPOSITORY ==========
+"kyverno" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "kyverno" chart repository
+Update Complete. ⎈Happy Helming!⎈
+========== CREATE RESOURCE-EFFICIENT VALUES ==========
+========== DISCOVER REQUIRED IMAGES ==========
+bitnami/kubectl:1.28.5
+busybox:1.35
+ghcr.io/kyverno/background-controller:v1.12.5
+ghcr.io/kyverno/cleanup-controller:v1.12.5
+ghcr.io/kyverno/kyverno-cli:v1.12.5
+ghcr.io/kyverno/kyverno:v1.12.5
+ghcr.io/kyverno/kyvernopre:v1.12.5
+ghcr.io/kyverno/reports-controller:v1.12.5
+========== PRELOAD KYVERNO IMAGES ==========
+Checking: bitnami/kubectl:1.28.5
+Error response from daemon: failed to resolve reference "docker.io/bitnami/kubectl:1.28.5": docker.io/bitnami/kubectl:1.28.5: not found

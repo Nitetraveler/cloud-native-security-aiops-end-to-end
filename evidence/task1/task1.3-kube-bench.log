@@ -1,0 +1,56 @@
+==============================================
+ TASK 1.3 - CIS SECURITY BENCHMARK
+==============================================
+========== PRELOAD KUBE-BENCH IMAGE ==========
+v0.8.0: Pulling from aquasec/kube-bench
+c7af654c960b: Pulling fs layer
+58e71ca168ad: Pulling fs layer
+d25f557d7f31: Pulling fs layer
+da2dc4c7d0c3: Pulling fs layer
+1efb9e6c793b: Pulling fs layer
+769d4bde4d90: Pulling fs layer
+17577cd3e9f0: Pulling fs layer
+aea1675ed4f9: Pulling fs layer
+b69297cb5bee: Pulling fs layer
+123ede8dd08b: Pulling fs layer
+0014b6ffff88: Pulling fs layer
+9ba649a6ce29: Pulling fs layer
+58e71ca168ad: Download complete
+c7af654c960b: Download complete
+da2dc4c7d0c3: Download complete
+d25f557d7f31: Download complete
+aea1675ed4f9: Download complete
+1efb9e6c793b: Download complete
+769d4bde4d90: Download complete
+b69297cb5bee: Download complete
+123ede8dd08b: Download complete
+17577cd3e9f0: Download complete
+9ba649a6ce29: Download complete
+8c3219df1331: Download complete
+d25f557d7f31: Pull complete
+da2dc4c7d0c3: Pull complete
+1efb9e6c793b: Pull complete
+0014b6ffff88: Download complete
+769d4bde4d90: Pull complete
+aea1675ed4f9: Pull complete
+17577cd3e9f0: Pull complete
+b69297cb5bee: Pull complete
+123ede8dd08b: Pull complete
+0014b6ffff88: Pull complete
+58e71ca168ad: Pull complete
+9ba649a6ce29: Pull complete
+c7af654c960b: Pull complete
+Digest: sha256:ea3e33bc3c4e6613f0a772ee229d5226387af6d048c0ff454aaea81658cb53b9
+Status: Downloaded newer image for aquasec/kube-bench:v0.8.0
+docker.io/aquasec/kube-bench:v0.8.0
+[36mINFO[0m[0000] Importing image(s) into cluster 'aiops-sec'  
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0000] Starting node 'k3d-aiops-sec-tools'          
+[36mINFO[0m[0001] Saving 1 image(s) from runtime...            
+[36mINFO[0m[0001] Importing images into nodes...               
+[36mINFO[0m[0001] Importing images from tarball '/k3d/images/k3d-aiops-sec-images-20261210170207.tar' into node 'k3d-aiops-sec-server-0'... 
+[36mINFO[0m[0001] Removing the tarball(s) from image volume... 
+[36mINFO[0m[0001] Removing k3d-tools node...                   
+[36mINFO[0m[0001] Successfully imported image(s)               
+[36mINFO[0m[0001] Successfully imported 1 image(s) into 1 cluster(s) 
+========== VERIFY IMPORTED IMAGE ==========

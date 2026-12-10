@@ -1,0 +1,2 @@
+NAME 	NAMESPACE	REVISION	UPDATED                               	STATUS  	CHART       	APP VERSION
+vault	vault    	1       	2026-12-10 17:42:40.21302559 +0000 UTC	deployed	vault-0.28.1	1.17.2     

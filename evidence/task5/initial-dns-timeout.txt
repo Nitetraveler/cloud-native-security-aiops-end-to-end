@@ -1,0 +1,5 @@
+E1210 17:35:30.299783   98404 websocket.go:296] Unknown stream id 1, discarding message
+curl: (28) Resolving timed out after 5001 milliseconds
+000
+command terminated with exit code 28
+exit=28

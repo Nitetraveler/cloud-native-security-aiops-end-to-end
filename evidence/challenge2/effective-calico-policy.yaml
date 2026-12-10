@@ -1,0 +1,21 @@
+apiVersion: projectcalico.org/v3
+kind: GlobalNetworkPolicy
+metadata:
+  creationTimestamp: "2026-12-10T18:13:05Z"
+  name: aiops-quarantine-deny
+  resourceVersion: "11455"
+  uid: 3f2cb409-a83e-40b7-9fac-399131bcb3d4
+spec:
+  egress:
+  - action: Deny
+    destination: {}
+    source: {}
+  ingress:
+  - action: Deny
+    destination: {}
+    source: {}
+  order: 10
+  selector: projectcalico.org/namespace == 'shop' && quarantine == 'true'
+  types:
+  - Ingress
+  - Egress

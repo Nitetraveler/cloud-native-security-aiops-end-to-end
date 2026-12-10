@@ -1,0 +1,81 @@
+========== PRESERVE ORIGINAL TFSEC FINDINGS ==========
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+========== VERIFY LEAST PRIVILEGE POLICY ==========
+data "aws_iam_policy_document" "shop_api" {
+  statement {
+    sid       = "ListOrdersPrefix"
+    actions   = ["s3:ListBucket"]
+    resources = [aws_s3_bucket.orders.arn]
+
+    condition {
+      test     = "StringLike"
+      variable = "s3:prefix"
+      values   = ["orders/*"]
+    }
+  }
+
+  statement {
+    sid       = "ReadWriteOrders"
+    actions   = ["s3:GetObject", "s3:PutObject"]
+    resources = ["${aws_s3_bucket.orders.arn}/orders/*"]
+  }
+}
+    actions   = ["s3:GetObject", "s3:PutObject"]
+    resources = ["${aws_s3_bucket.orders.arn}/orders/*"]
+PASS: Object access restricted to orders prefix
+========== DOCUMENT PERMITTED TFSEC EXCEPTION ==========
+========== REVERIFY CHECKOV ==========
+terraform scan results:
+
+Passed checks: 17, Failed checks: 0, Skipped checks: 0
+
+
+PASS: Checkov security gate
+========== REEXECUTE TFSEC SECURITY GATE ==========
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             51.994µs
+  parsing              1.835408ms
+  adaptation           1.434152ms
+  checks               23.270934ms
+  total                26.592488ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     11
+  files read           4
+
+  results
+  ──────────────────────────────────────────
+  passed               6
+  ignored              14
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+PASS: tfsec security gate
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+==============================================
+ TASK 2.4 ACCEPTANCE: PASS
+ BOTH SECURITY GATES PASSED
+ PERMITTED EXCEPTIONS DOCUMENTED
+ READY FOR DEPLOYMENT
+==============================================

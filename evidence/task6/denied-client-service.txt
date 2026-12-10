@@ -1,0 +1,10 @@
+* Host shop-api.shop.svc:443 was resolved.
+* IPv6: (none)
+* IPv4: 10.43.140.222
+*   Trying 10.43.140.222:443...
+000
+* ipv4 connect timeout after 4996ms, move on!
+* Failed to connect to shop-api.shop.svc port 443 after 5001 ms: Timeout was reached
+* closing connection #0
+command terminated with exit code 28
+exit=28

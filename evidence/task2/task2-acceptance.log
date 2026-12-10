@@ -1,0 +1,349 @@
+==============================================
+ TASK 2.5 - HARDENED CLOUD IAM DEPLOYMENT
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== REVERIFY BOTH SECURITY GATES ==========
+terraform scan results:
+
+Passed checks: 17, Failed checks: 0, Skipped checks: 0
+
+
+IAM-AS-CODE: PASS
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             136.077µs
+  parsing              1.10029ms
+  adaptation           282.655µs
+  checks               11.321071ms
+  total                12.840093ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     11
+  files read           4
+
+  results
+  ──────────────────────────────────────────
+  passed               6
+  ignored              14
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+PASS: tfsec security gate
+========== VERIFY LOCAL EMULATOR ==========
+PASS: LocalStack account confirmed
+========== GENERATE TERRAFORM PLAN ==========
+[0m[1mdata.aws_iam_policy_document.assume: Reading...[0m[0m
+[0m[1mdata.aws_iam_policy_document.assume: Read complete after 0s [id=2705921516][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+ [36m<=[0m read (data resources)[0m
+
+Terraform will perform the following actions:
+
+[1m  # data.aws_iam_policy_document.shop_api[0m will be read during apply
+  # (config refers to values not yet known)
+[0m [36m<=[0m[0m data "aws_iam_policy_document" "shop_api" {
+      [32m+[0m[0m id            = (known after apply)
+      [32m+[0m[0m json          = (known after apply)
+      [32m+[0m[0m minified_json = (known after apply)
+
+      [32m+[0m[0m statement {
+          [32m+[0m[0m actions   = [
+              [32m+[0m[0m "s3:ListBucket",
+            ]
+          [32m+[0m[0m resources = [
+              [32m+[0m[0m (known after apply),
+            ]
+          [32m+[0m[0m sid       = "ListOrdersPrefix"
+
+          [32m+[0m[0m condition {
+              [32m+[0m[0m test     = "StringLike"
+              [32m+[0m[0m values   = [
+                  [32m+[0m[0m "orders/*",
+                ]
+              [32m+[0m[0m variable = "s3:prefix"
+            }
+        }
+      [32m+[0m[0m statement {
+          [32m+[0m[0m actions   = [
+              [32m+[0m[0m "s3:GetObject",
+              [32m+[0m[0m "s3:PutObject",
+            ]
+          [32m+[0m[0m resources = [
+              [32m+[0m[0m (known after apply),
+            ]
+          [32m+[0m[0m sid       = "ReadWriteOrders"
+        }
+    }
+
+[1m  # aws_iam_policy.shop_api[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_policy" "shop_api" {
+      [32m+[0m[0m arn              = (known after apply)
+      [32m+[0m[0m attachment_count = (known after apply)
+      [32m+[0m[0m id               = (known after apply)
+      [32m+[0m[0m name             = "shop-api-s3"
+      [32m+[0m[0m name_prefix      = (known after apply)
+      [32m+[0m[0m path             = "/"
+      [32m+[0m[0m policy           = (known after apply)
+      [32m+[0m[0m policy_id        = (known after apply)
+      [32m+[0m[0m tags_all         = (known after apply)
+    }
+
+[1m  # aws_iam_role.shop_api[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_role" "shop_api" {
+      [32m+[0m[0m arn                   = (known after apply)
+      [32m+[0m[0m assume_role_policy    = jsonencode(
+            {
+              [32m+[0m[0m Statement = [
+                  [32m+[0m[0m {
+                      [32m+[0m[0m Action    = "sts:AssumeRole"
+                      [32m+[0m[0m Effect    = "Allow"
+                      [32m+[0m[0m Principal = {
+                          [32m+[0m[0m AWS = "arn:aws:iam::000000000000:root"
+                        }
+                    },
+                ]
+              [32m+[0m[0m Version   = "2012-10-17"
+            }
+        )
+      [32m+[0m[0m create_date           = (known after apply)
+      [32m+[0m[0m force_detach_policies = false
+      [32m+[0m[0m id                    = (known after apply)
+      [32m+[0m[0m managed_policy_arns   = (known after apply)
+      [32m+[0m[0m max_session_duration  = 3600
+      [32m+[0m[0m name                  = "shop-api"
+      [32m+[0m[0m name_prefix           = (known after apply)
+      [32m+[0m[0m path                  = "/"
+      [32m+[0m[0m tags_all              = (known after apply)
+      [32m+[0m[0m unique_id             = (known after apply)
+    }
+
+[1m  # aws_iam_role_policy_attachment.shop_api[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_role_policy_attachment" "shop_api" {
+      [32m+[0m[0m id         = (known after apply)
+      [32m+[0m[0m policy_arn = (known after apply)
+      [32m+[0m[0m role       = "shop-api"
+    }
+
+[1m  # aws_s3_bucket.orders[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket" "orders" {
+      [32m+[0m[0m acceleration_status         = (known after apply)
+      [32m+[0m[0m acl                         = (known after apply)
+      [32m+[0m[0m arn                         = (known after apply)
+      [32m+[0m[0m bucket                      = "shopco-orders"
+      [32m+[0m[0m bucket_domain_name          = (known after apply)
+      [32m+[0m[0m bucket_prefix               = (known after apply)
+      [32m+[0m[0m bucket_regional_domain_name = (known after apply)
+      [32m+[0m[0m force_destroy               = false
+      [32m+[0m[0m hosted_zone_id              = (known after apply)
+      [32m+[0m[0m id                          = (known after apply)
+      [32m+[0m[0m object_lock_enabled         = (known after apply)
+      [32m+[0m[0m policy                      = (known after apply)
+      [32m+[0m[0m region                      = (known after apply)
+      [32m+[0m[0m request_payer               = (known after apply)
+      [32m+[0m[0m tags_all                    = (known after apply)
+      [32m+[0m[0m website_domain              = (known after apply)
+      [32m+[0m[0m website_endpoint            = (known after apply)
+    }
+
+[1m  # aws_s3_bucket_public_access_block.orders[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket_public_access_block" "orders" {
+      [32m+[0m[0m block_public_acls       = true
+      [32m+[0m[0m block_public_policy     = true
+      [32m+[0m[0m bucket                  = (known after apply)
+      [32m+[0m[0m id                      = (known after apply)
+      [32m+[0m[0m ignore_public_acls      = true
+      [32m+[0m[0m restrict_public_buckets = true
+    }
+
+[1m  # aws_s3_bucket_server_side_encryption_configuration.orders[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket_server_side_encryption_configuration" "orders" {
+      [32m+[0m[0m bucket = (known after apply)
+      [32m+[0m[0m id     = (known after apply)
+
+      [32m+[0m[0m rule {
+          [32m+[0m[0m apply_server_side_encryption_by_default {
+              [32m+[0m[0m sse_algorithm = "AES256"
+            }
+        }
+    }
+
+[1m  # aws_s3_bucket_versioning.orders[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket_versioning" "orders" {
+      [32m+[0m[0m bucket = (known after apply)
+      [32m+[0m[0m id     = (known after apply)
+
+      [32m+[0m[0m versioning_configuration {
+          [32m+[0m[0m mfa_delete = (known after apply)
+          [32m+[0m[0m status     = "Enabled"
+        }
+    }
+
+[1mPlan:[0m 7 to add, 0 to change, 0 to destroy.
+[0m[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
+========== DEPLOY HARDENED INFRASTRUCTURE ==========
+[0m[1maws_iam_role.shop_api: Creating...[0m[0m
+[0m[1maws_s3_bucket.orders: Creating...[0m[0m
+[0m[1maws_iam_role.shop_api: Creation complete after 6s [id=shop-api][0m
+[0m[1maws_s3_bucket.orders: Still creating... [10s elapsed][0m[0m
+[0m[1maws_s3_bucket.orders: Creation complete after 11s [id=shopco-orders][0m
+[0m[1mdata.aws_iam_policy_document.shop_api: Reading...[0m[0m
+[0m[1maws_s3_bucket_versioning.orders: Creating...[0m[0m
+[0m[1maws_s3_bucket_public_access_block.orders: Creating...[0m[0m
+[0m[1mdata.aws_iam_policy_document.shop_api: Read complete after 0s [id=2174307602][0m
+[0m[1maws_s3_bucket_server_side_encryption_configuration.orders: Creating...[0m[0m
+[0m[1maws_s3_bucket_server_side_encryption_configuration.orders: Creation complete after 0s [id=shopco-orders][0m
+[0m[1maws_iam_policy.shop_api: Creating...[0m[0m
+[0m[1maws_s3_bucket_public_access_block.orders: Creation complete after 0s [id=shopco-orders][0m
+[0m[1maws_iam_policy.shop_api: Creation complete after 0s [id=arn:aws:iam::000000000000:policy/shop-api-s3][0m
+[0m[1maws_iam_role_policy_attachment.shop_api: Creating...[0m[0m
+[0m[1maws_iam_role_policy_attachment.shop_api: Creation complete after 0s [id=shop-api-20261210171704733400000001][0m
+[0m[1maws_s3_bucket_versioning.orders: Creation complete after 1s [id=shopco-orders][0m
+[0m[1m[32m
+Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
+[0m========== VERIFY TERRAFORM RESOURCES ==========
+data.aws_iam_policy_document.assume
+data.aws_iam_policy_document.shop_api
+aws_iam_policy.shop_api
+aws_iam_role.shop_api
+aws_iam_role_policy_attachment.shop_api
+aws_s3_bucket.orders
+aws_s3_bucket_public_access_block.orders
+aws_s3_bucket_server_side_encryption_configuration.orders
+aws_s3_bucket_versioning.orders
+========== VERIFY IAM POLICY ATTACHMENT ==========
+true
+PASS: IAM policy attached
+========== RETRIEVE DEPLOYED IAM POLICY ==========
+{
+  "Statement": [
+    {
+      "Action": "s3:ListBucket",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": "orders/*"
+        }
+      },
+      "Effect": "Allow",
+      "Resource": "arn:aws:s3:::shopco-orders",
+      "Sid": "ListOrdersPrefix"
+    },
+    {
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject"
+      ],
+      "Effect": "Allow",
+      "Resource": "arn:aws:s3:::shopco-orders/orders/*",
+      "Sid": "ReadWriteOrders"
+    }
+  ],
+  "Version": "2012-10-17"
+}
+========== VERIFY EXACT IAM PERMISSIONS ==========
+PASS: Exactly two IAM statements
+PASS: ListBucket restricted to orders prefix
+PASS: GetObject and PutObject restricted
+PASS: No wildcard IAM actions
+PASS: No unrestricted resources
+PASS: DeleteObject permission not granted
+========== VERIFY PUBLIC ACCESS BLOCK ==========
+{
+  "BlockPublicAcls": true,
+  "IgnorePublicAcls": true,
+  "BlockPublicPolicy": true,
+  "RestrictPublicBuckets": true
+}
+true
+PASS: All four public access blocks enabled
+========== VERIFY BUCKET VERSIONING ==========
+true
+PASS: S3 versioning enabled
+========== VERIFY AES256 ENCRYPTION ==========
+true
+PASS: AES256 encryption enabled
+========== GENERATE SECURITY SUMMARY ==========
+========== PROTECT PRIVATE RUNTIME FILES ==========
+========== FREEZE TASK 2 ARTIFACTS ==========
+terraform/providers.tf: OK
+terraform/main.tf: OK
+terraform/iam_policy.tf: OK
+terraform/bucket_hardening.tf: OK
+terraform/.terraform.lock.hcl: OK
+terraform-security.env: OK
+evidence/task2/insecure/providers.tf: OK
+evidence/task2/insecure/main.tf: OK
+evidence/task2/checkov-before.txt: OK
+evidence/task2/checkov-after.txt: OK
+evidence/task2/checkov-compatibility.txt: OK
+evidence/task2/tfsec-before.txt: OK
+evidence/task2/tfsec-before-exception.txt: OK
+evidence/task2/tfsec-after.txt: OK
+evidence/task2/deployed-iam-policy.json: OK
+evidence/task2/attached-policies.json: OK
+evidence/task2/public-access-block.json: OK
+evidence/task2/bucket-versioning.json: OK
+evidence/task2/bucket-encryption.json: OK
+reports/iam-security-exceptions.md: OK
+reports/iam-security-summary.json: OK
+========== REVERIFY TASK 1 INTEGRITY ==========
+PASS: Task 1 artifacts preserved
+========== VERIFY KUBERNETES HEALTH ==========
+NAME                     STATUS   ROLES                  AGE   VERSION
+k3d-aiops-sec-server-0   Ready    control-plane,master   16m   v1.30.4+k3s1
+NAME      AVAILABLE   PROGRESSING   DEGRADED   SINCE
+calico    True        False         False      11m
+ippools   True        False         False      12m
+========== VERIFY LOCALSTACK ==========
+CONTAINER ID   IMAGE                         COMMAND                  CREATED         STATUS                   PORTS                                               NAMES
+22db77aede7f   localstack/localstack:3.7.2   "docker-entrypoint.sh"   7 minutes ago   Up 7 minutes (healthy)   4510-4559/tcp, 5678/tcp, 127.0.0.1:4566->4566/tcp   localstack
+========== VERIFY PROVIDER SERVICES ==========
+active
+active
+PASS: Provider services preserved
+========== VERIFY AVAILABLE RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.9Gi       304Mi        12Mi       1.8Gi       1.8Gi
+Swap:          2.0Gi       953Mi       1.1Gi
+NAME                TYPE SIZE   USED PRIO
+/swapfile-aiops-sec file   2G 953.5M   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   18G   11G  64% /
+==============================================
+ TASK 2 ACCEPTANCE: PASS
+ ALL FIVE SUBSTEPS VERIFIED
+ BOTH SECURITY SCANNERS PASSED
+ HARDENED INFRASTRUCTURE DEPLOYED
+ LEAST PRIVILEGE IAM VERIFIED
+ S3 SECURITY CONTROLS VERIFIED
+ ARTIFACT CHECKSUMS VERIFIED
+ READY FOR TASK 3
+==============================================

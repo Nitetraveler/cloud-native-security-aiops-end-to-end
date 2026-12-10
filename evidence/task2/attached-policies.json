@@ -1,0 +1,8 @@
+{
+    "AttachedPolicies": [
+        {
+            "PolicyName": "shop-api-s3",
+            "PolicyArn": "arn:aws:iam::000000000000:policy/shop-api-s3"
+        }
+    ]
+}

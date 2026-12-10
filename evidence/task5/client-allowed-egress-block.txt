@@ -1,0 +1,4 @@
+curl: (28) Failed to connect to 10.43.0.1 port 443 after 5004 ms: Timeout was reached
+000
+command terminated with exit code 28
+exit=28

@@ -1,0 +1,2 @@
+NAME          READY   STATUS    RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+falco-w87q8   2/2     Running   0          35s   10.42.200.167   k3d-aiops-sec-server-0   <none>           <none>

@@ -1,0 +1,18 @@
+Original Challenge 3.3 stopped during the incorrect-password
+verification step with exit code 1.
+
+Investigation established that PostgreSQL was already using
+SCRAM-SHA-256 for IPv4 and IPv6 loopback TCP connections.
+
+The suspected trust-authentication cause was not confirmed.
+
+Direct negative authentication tests returned exit code 2
+with the expected password authentication failure.
+
+The configuration was inspected, preserved and reloaded.
+No authentication vulnerability was demonstrated.
+
+The rotation verification procedure was updated to use
+the independently verified direct negative test.
+
+Original failure evidence and investigation results retained.

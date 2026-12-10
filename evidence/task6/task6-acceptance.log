@@ -1,0 +1,12 @@
+==============================================
+ TASK 6.6 - TRAFFIC MATRIX AND TLS ACCEPTANCE
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY WORKLOAD READINESS ==========
+deployment "shop-api" successfully rolled out
+pod/client-allowed condition met
+pod/client-denied condition met
+========== TEST AUTHORIZED CLIENT ==========
+curl: (56) OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 0
+command terminated with exit code 56

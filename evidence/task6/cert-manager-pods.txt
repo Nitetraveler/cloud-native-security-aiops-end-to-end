@@ -1,0 +1,4 @@
+NAME                                       READY   STATUS    RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+cert-manager-756d54fb98-982hf              1/1     Running   0          11s   10.42.200.150   k3d-aiops-sec-server-0   <none>           <none>
+cert-manager-cainjector-7d96c69dbf-7m7fk   1/1     Running   0          11s   10.42.200.151   k3d-aiops-sec-server-0   <none>           <none>
+cert-manager-webhook-778c78f68c-td6dt      1/1     Running   0          11s   10.42.200.152   k3d-aiops-sec-server-0   <none>           <none>

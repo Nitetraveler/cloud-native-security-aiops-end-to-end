@@ -1,0 +1,40 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-10T17:28:38Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "bad-deploy-5544454b8f",
+                "namespace": "shop",
+                "resourceVersion": "2338",
+                "uid": "28a61e69-88f7-4e9c-a816-c2eefb156393"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-10T17:28:38Z",
+            "message": "Error creating: admission webhook \"validation.gatekeeper.sh\" denied the request: [shop-allowed-repos] container \u003cnginx\u003e has image \u003cnginx:1.27\u003e, allowed repos are [\"shop/\", \"hashicorp/vault:\", \"curlimages/curl:\"]\n[shop-pod-security] container \u003cnginx\u003e must run with runAsNonRoot: true\n[shop-pod-security] container \u003cnginx\u003e must set allowPrivilegeEscalation: false",
+            "metadata": {
+                "creationTimestamp": "2026-12-10T17:28:38Z",
+                "name": "bad-deploy-5544454b8f.18eff49a1387b77e",
+                "namespace": "shop",
+                "resourceVersion": "2344",
+                "uid": "1229db75-513b-4be9-b4d6-3b0d83bc7d4f"
+            },
+            "reason": "FailedCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Warning"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

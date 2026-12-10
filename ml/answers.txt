@@ -1,0 +1,59 @@
+AI-ASSISTED SECURITY ALERT TRIAGE
+Author: Tariq Hussain
+
+1. Why do attack windows rank at the top?
+
+The model combines event volume, rule diversity, process
+diversity, severity, shell activity and secret-file access.
+An individual alert may occur during legitimate operations,
+but their unusual concentration within the same five-minute
+window creates an anomalous combination.
+
+The model ranked 3 attack
+windows among the five highest-scoring windows.
+
+2. Why is low precision acceptable for triage?
+
+Measured training-week recall: 1.0000
+Measured training-week precision: 0.4000
+
+High recall helps prioritize potentially important incidents.
+False positives still require analyst review, so the model is
+a prioritization aid rather than proof of compromise.
+
+Threshold calibration using independent validation data,
+workload-specific baselines and additional behavioral context
+could reduce false positives. Lower contamination may also
+reduce alert volume but can reduce recall.
+
+These metrics describe the supplied training week, not an
+independent test dataset.
+
+3. What drove live detection?
+
+Actual flagged live window:
+Pod: shop-api-59fcf7c9d-8956g
+Window: 2026-12-10 18:05:00+00:00
+Night feature: 0
+Anomaly score: 0.027017
+
+Top feature deviations:
+n_shell=3 (z=17.7), n_secret=3 (z=15.9), n_procs=2 (z=8.2)
+
+The observed combination of shell and secret-access events
+can be abnormal even during daytime. The displayed z-scores
+describe deviations from the baseline; they are not formal
+causal feature attributions for Isolation Forest.
+
+4. Evasion risk and compensating control
+
+Low-volume malicious activity may resemble legitimate
+baseline behavior and escape a statistical anomaly detector.
+
+Compensating controls include least-privilege RBAC,
+Gatekeeper, Kyverno, Calico default-deny segmentation,
+Vault-scoped secret permissions and Falco's explicit
+runtime detection rules.
+
+Machine learning supplements these security controls.
+It does not replace them.

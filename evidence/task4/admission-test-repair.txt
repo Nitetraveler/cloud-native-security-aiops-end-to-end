@@ -1,0 +1,14 @@
+The initial privileged-container test combined
+privileged: true with allowPrivilegeEscalation: false.
+
+Kubernetes rejected this contradictory configuration
+before Gatekeeper admission evaluation.
+
+Resolution: Removed the contradictory field from
+the negative test manifest.
+
+The corrected test is rejected by Gatekeeper itself.
+
+Both original Gatekeeper policies remain unchanged.
+No enforcement controls were disabled.
+All negative tests use server-side dry runs.

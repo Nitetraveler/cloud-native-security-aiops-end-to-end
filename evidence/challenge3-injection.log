@@ -1,0 +1,55 @@
+==============================================
+ CHALLENGE 3.2 - DYNAMIC SECRET INJECTION
+==============================================
+========== PRESERVE STATIC CREDENTIAL BASELINE ==========
+========== UPDATE VAULT AGENT TEMPLATE ==========
+PASS: Dynamic credential template configured
+PASS: Existing TLS and security settings preserved
+========== VERIFY MANIFEST SECURITY GATE ==========
+2026-12-10T18:16:58Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-10T18:16:58Z	INFO	[checks-client] Using existing checks from cache	path="/home/ubuntu/.cache/trivy/policy/content"
+2026-12-10T18:17:05Z	INFO	Detected config files	num=1
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.74.0
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+PASS: Manifest security gate
+========== DEPLOY DYNAMIC WORKLOAD ==========
+deployment.apps/shop-api configured
+service/shop-api unchanged
+Waiting for deployment spec update to be observed...
+Waiting for deployment "shop-api" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "shop-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "shop-api" rollout to finish: 1 old replicas are pending termination...
+deployment "shop-api" successfully rolled out
+========== VERIFY DYNAMIC SECRET DELIVERY ==========
+Dynamic username: v-kubernet-shop-api-cmqnS6DpXszFLuZetTFG-1796926630
+PASS: Dynamic credentials delivered
+PASS: Secret permissions remain 0600
+PASS: Password not disclosed
+========== VERIFY APPLICATION RESPONSE ==========
+true
+PASS: Application consumes dynamic credentials
+========== VERIFY SHOP SECRET INVENTORY ==========
+secret/shop-api-tls
+PASS: No database password stored in shop Kubernetes Secrets
+========== PRESERVE DYNAMIC DEPLOYMENT ==========
+========== VERIFY SECURITY INFRASTRUCTURE ==========
+NAME                        READY   STATUS        RESTARTS   AGE
+client-allowed              1/1     Running       0          41m
+client-denied               1/1     Running       0          41m
+shop-api-59fcf7c9d-8956g    2/2     Terminating   0          23m
+shop-api-69dc8bd74d-7nhrz   2/2     Running       0          13s
+NAME                       READY   STATUS    RESTARTS   AGE
+postgres-db7f4b96d-bmh66   1/1     Running   0          43s
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   1         1         1       1            1           <none>          19m
+==============================================
+ CHALLENGE 3.2: PASS
+ DYNAMIC VAULT AGENT TEMPLATE OPERATIONAL
+ STATIC APPLICATION CREDENTIAL REPLACED
+ SECURE APPLICATION OPERATIONAL
+ READY FOR ROTATION AND REVOCATION TEST
+==============================================

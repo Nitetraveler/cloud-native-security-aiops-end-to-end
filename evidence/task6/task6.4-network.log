@@ -1,0 +1,19 @@
+========== TASK 6.4 - NETWORK POLICIES ==========
+true
+certificate.cert-manager.io/shop-api-tls condition met
+networkpolicy.networking.k8s.io/allow-dns-egress created
+networkpolicy.networking.k8s.io/shop-api-flows created
+networkpolicy.networking.k8s.io/clients-to-shop-api created
+NAME                  POD-SELECTOR      AGE
+allow-dns-egress      <none>            0s
+clients-to-shop-api   access=shop-api   0s
+default-deny-all      <none>            12m
+shop-api-flows        app=shop-api      0s
+true
+PASS: All four required NetworkPolicies
+==============================================
+ TASK 6.4: PASS
+ EXPLICIT NETWORK FLOWS CONFIGURED
+ DEFAULT-DENY POLICY PRESERVED
+ READY FOR SECURE DEPLOYMENT
+==============================================

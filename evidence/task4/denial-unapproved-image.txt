@@ -1,0 +1,1 @@
+Error from server (Forbidden): error when creating "k8s/gatekeeper/tests/unapproved-image.yaml": admission webhook "validation.gatekeeper.sh" denied the request: [shop-allowed-repos] container <api> has image <nginx:1.27>, allowed repos are ["shop/", "hashicorp/vault:", "curlimages/curl:"]

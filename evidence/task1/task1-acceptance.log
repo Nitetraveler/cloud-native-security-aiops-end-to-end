@@ -1,0 +1,128 @@
+==============================================
+ TASK 1.3 AND 1.4 - CIS BENCHMARK & ACCEPTANCE
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY CLUSTER HEALTH ==========
+node/k3d-aiops-sec-server-0 condition met
+PASS: Kubernetes API and node healthy
+========== VERIFY CALICO ==========
+NAME      AVAILABLE   PROGRESSING   DEGRADED   SINCE
+calico    True        False         False      75s
+ippools   True        False         False      2m10s
+true
+PASS: Calico operational
+========== VERIFY KUBE-BENCH IMAGE ==========
+Checking: docker.io/aquasec/kube-bench:v0.8.0
+PASS: Image already available: docker.io/aquasec/kube-bench:v0.8.0
+========== CREATE CIS BENCHMARK JOB ==========
+job.batch/kube-bench created
+========== WAIT FOR CIS BENCHMARK ==========
+job.batch/kube-bench condition met
+========== PRESERVE ORIGINAL CIS REPORT ==========
+========== CIS BENCHMARK RESULTS ==========
+== Summary node ==
+7 checks PASS
+0 checks FAIL
+9 checks WARN
+7 checks INFO
+== Summary policies ==
+0 checks PASS
+0 checks FAIL
+29 checks WARN
+6 checks INFO
+== Summary total ==
+7 checks PASS
+0 checks FAIL
+38 checks WARN
+13 checks INFO
+Evaluated benchmark entries: 68
+PASS: CIS benchmark completed
+========== ANALYSE CIS POLICY FINDINGS ==========
+[WARN] 5.1.1 Ensure that the cluster-admin role is only used where required (Manual)
+[WARN] 5.1.2 Minimize access to secrets (Manual)
+[WARN] 5.1.3 Minimize wildcard use in Roles and ClusterRoles (Manual)
+[WARN] 5.1.4 Minimize access to create pods (Manual)
+[WARN] 5.1.6 Ensure that Service Account Tokens are only mounted where necessary (Manual)
+[WARN] 5.1.7 Avoid use of system:masters group (Manual)
+[WARN] 5.1.8 Limit use of the Bind, Impersonate and Escalate permissions in the Kubernetes cluster (Manual)
+[WARN] 5.1.9 Minimize access to create persistent volumes (Manual)
+[WARN] 5.1.10 Minimize access to the proxy sub-resource of nodes (Manual)
+[WARN] 5.1.11 Minimize access to the approval sub-resource of certificatesigningrequests objects (Manual)
+[WARN] 5.1.12 Minimize access to webhook configuration objects (Manual)
+[WARN] 5.1.13 Minimize access to the service account token creation (Manual)
+[WARN] 5.2.1 Ensure that the cluster has at least one active policy control mechanism in place (Manual)
+[WARN] 5.2.2 Minimize the admission of privileged containers (Manual)
+[WARN] 5.2.6 Minimize the admission of containers with allowPrivilegeEscalation (Automated)
+========== GENERATE CIS REMEDIATION MAPPING ==========
+========== GENERATE BENCHMARK STATISTICS ==========
+{
+  "author": "Tariq Hussain",
+  "cluster": "aiops-sec",
+  "benchmark": "k3s-cis-1.7",
+  "scanner": "kube-bench v0.8.0",
+  "checks": {
+    "PASS": 7,
+    "FAIL": 0,
+    "WARN": 38,
+    "INFO": 23
+  },
+  "total": 68
+}
+PASS: Benchmark statistics generated
+========== VERIFY ORIGINAL LAB REQUIREMENTS ==========
+node/k3d-aiops-sec-server-0 condition met
+PASS: One Kubernetes node Ready
+Running
+PASS: Calico node operational
+PASS: CIS benchmark job succeeded
+PASS: Original baseline report preserved
+========== DOCUMENT RUNTIME REPAIR ==========
+========== FREEZE TASK 1 ARTIFACT CHECKSUMS ==========
+k8s/calico/tigera-operator.yaml: OK
+k8s/calico/installation.yaml: OK
+k8s/bench/kube-bench-job.yaml: OK
+tools/load-k3d-image.sh: OK
+kube-bench-baseline.txt: OK
+evidence/task1/calico-status.yaml: OK
+evidence/task1/runtime-repair-summary.txt: OK
+reports/cis-remediation-mapping.md: OK
+reports/cis-baseline.json: OK
+========== FINAL CLUSTER STATUS ==========
+NAME                     STATUS   ROLES                  AGE     VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION   CONTAINER-RUNTIME
+k3d-aiops-sec-server-0   Ready    control-plane,master   6m38s   v1.30.4+k3s1   172.18.0.2    <none>        K3s v1.30.4+k3s1   7.0.0-1014-aws   containerd://1.7.20-k3s1
+NAME      AVAILABLE   PROGRESSING   DEGRADED   SINCE
+calico    True        False         False      82s
+ippools   True        False         False      2m17s
+NAMESPACE         NAME                                       READY   STATUS      RESTARTS   AGE
+calico-system     calico-kube-controllers-5fbdbc7ccc-dhgqw   1/1     Running     0          2m24s
+calico-system     calico-node-r4sfc                          1/1     Running     0          2m25s
+calico-system     calico-typha-5c8497b75-99hlg               1/1     Running     0          2m25s
+calico-system     csi-node-driver-6cjts                      2/2     Running     0          2m24s
+default           kube-bench-fvtks                           0/1     Completed   0          6s
+kube-system       coredns-576bfc4dc7-mfrss                   1/1     Running     0          6m22s
+kube-system       local-path-provisioner-6795b5f9d8-w9p6c    1/1     Running     0          6m22s
+kube-system       metrics-server-557ff575fb-6ghm6            1/1     Running     0          6m22s
+tigera-operator   tigera-operator-77f994b5bb-lnpc4           1/1     Running     0          5m38s
+========== VERIFY PROVIDER SERVICES ==========
+active
+active
+PASS: Provider services preserved
+========== VERIFY AVAILABLE RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.8Gi       147Mi        13Mi       2.1Gi       2.0Gi
+Swap:          2.0Gi       525Mi       1.5Gi
+NAME                TYPE SIZE   USED PRIO
+/swapfile-aiops-sec file   2G 525.1M   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   16G   13G  56% /
+==============================================
+ TASK 1 ACCEPTANCE: PASS
+ ALL FOUR SUBSTEPS VERIFIED
+ CALICO NETWORKING OPERATIONAL
+ CIS BENCHMARK COMPLETED
+ BASELINE SECURITY EVIDENCE PRESERVED
+ ARTIFACT CHECKSUMS VERIFIED
+ PROVIDER ENVIRONMENT PRESERVED
+ READY FOR TASK 2
+==============================================

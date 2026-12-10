@@ -1,0 +1,2 @@
+NAME          READY   STATUS             RESTARTS        AGE     IP              NODE                     NOMINATED NODE   READINESS GATES
+falco-p6zpd   1/2     CrashLoopBackOff   5 (2m11s ago)   5m32s   10.42.200.161   k3d-aiops-sec-server-0   <none>           <none>

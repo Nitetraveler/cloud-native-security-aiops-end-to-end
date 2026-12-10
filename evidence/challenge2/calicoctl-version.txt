@@ -1,0 +1,4 @@
+Client Version:    v3.28.1
+Git commit:        601856343
+Cluster Version:   v3.28.1
+Cluster Type:      typha,kdd,k8s,operator,bgp

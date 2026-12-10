@@ -1,0 +1,159 @@
+==============================================
+ TASK 4.6 - ADMISSION RECOVERY & ACCEPTANCE
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY PREVIOUS TASK INTEGRITY ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== PRESERVE ORIGINAL INVALID TEST ==========
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+========== CORRECT PRIVILEGED TEST MANIFEST ==========
+PASS: Invalid securityContext combination corrected
+PASS: Privileged-container test retained
+========== VERIFY GATEKEEPER CONTROLLERS ==========
+deployment "gatekeeper-controller-manager" successfully rolled out
+deployment "gatekeeper-audit" successfully rolled out
+========== VERIFY BOTH ENFORCED CONSTRAINTS ==========
+true
+PASS: k8srequirednonroot/shop-pod-security
+true
+PASS: k8sallowedrepos/shop-allowed-repos
+========== REVERIFY COMPLIANT POD ==========
+pod/gk-compliant created (server dry run)
+PASS: Compliant Pod admitted
+========== EXECUTE ALL FIVE NEGATIVE TESTS ==========
+Error from server (Forbidden): error when creating "k8s/gatekeeper/tests/root.yaml": admission webhook "validation.gatekeeper.sh" denied the request: [shop-pod-security] container <api> must run with runAsNonRoot: true
+PASS: root rejected by Gatekeeper
+Error from server (Forbidden): error when creating "k8s/gatekeeper/tests/privileged.yaml": admission webhook "validation.gatekeeper.sh" denied the request: [shop-pod-security] container <api> must not be privileged
+[shop-pod-security] container <api> must set allowPrivilegeEscalation: false
+PASS: privileged rejected by Gatekeeper
+Error from server (Forbidden): error when creating "k8s/gatekeeper/tests/escalation.yaml": admission webhook "validation.gatekeeper.sh" denied the request: [shop-pod-security] container <api> must set allowPrivilegeEscalation: false
+PASS: escalation rejected by Gatekeeper
+Error from server (Forbidden): error when creating "k8s/gatekeeper/tests/unapproved-image.yaml": admission webhook "validation.gatekeeper.sh" denied the request: [shop-allowed-repos] container <api> has image <nginx:1.27>, allowed repos are ["shop/", "hashicorp/vault:", "curlimages/curl:"]
+PASS: unapproved-image rejected by Gatekeeper
+Error from server (Forbidden): error when creating "k8s/gatekeeper/tests/init-image.yaml": admission webhook "validation.gatekeeper.sh" denied the request: [shop-allowed-repos] container <unapproved-init> has image <busybox:1.36>, allowed repos are ["shop/", "hashicorp/vault:", "curlimages/curl:"]
+PASS: init-image rejected by Gatekeeper
+PASS: All five independent denial tests
+========== ORIGINAL INSECURE POD TEST ==========
+Error from server (Forbidden): admission webhook "validation.gatekeeper.sh" denied the request: [shop-allowed-repos] container <bad-nginx> has image <nginx:1.27>, allowed repos are ["shop/", "hashicorp/vault:", "curlimages/curl:"]
+[shop-pod-security] container <bad-nginx> must run with runAsNonRoot: true
+[shop-pod-security] container <bad-nginx> must set allowPrivilegeEscalation: false
+PASS: Original insecure Pod rejected
+========== DEPLOYMENT TROUBLESHOOTING EXERCISE ==========
+deployment.apps/bad-deploy created
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+bad-deploy   0/1     0            0           1s
+true
+Error creating: admission webhook "validation.gatekeeper.sh" denied the request: [shop-allowed-repos] container <nginx> has image <nginx:1.27>, allowed repos are ["shop/", "hashicorp/vault:", "curlimages/curl:"]
+[shop-pod-security] container <nginx> must run with runAsNonRoot: true
+[shop-pod-security] container <nginx> must set allowPrivilegeEscalation: false
+PASS: Deployment accepted but insecure Pods blocked
+deployment.apps "bad-deploy" deleted
+========== REVERIFY ALL 14 RBAC PERMISSIONS ==========
+system:serviceaccount:shop:ci-deployer create deployments -n shop expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer patch deployments -n shop  expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer create services -n shop    expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer create configmaps -n shop  expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer get pods -n shop           expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer get pods --subresource=log -n shop expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer get secrets -n shop        expected=no actual=no
+system:serviceaccount:shop:ci-deployer create pods --subresource=exec -n shop expected=no actual=no
+system:serviceaccount:shop:ci-deployer create rolebindings -n shop expected=no actual=no
+system:serviceaccount:shop:ci-deployer delete deployments -n shop expected=no actual=no
+system:serviceaccount:shop:ci-deployer create deployments -n default expected=no actual=no
+system:serviceaccount:shop:shop-api get secrets -n shop           expected=no actual=no
+system:serviceaccount:shop:shop-api list pods -n shop             expected=no actual=no
+system:serviceaccount:shop:shop-api create deployments -n shop    expected=no actual=no
+PASS: All 14 RBAC permission checks
+========== ORIGINAL LAB GATEKEEPER VERIFICATION ==========
+constrainttemplate.templates.gatekeeper.sh/k8sallowedrepos
+constrainttemplate.templates.gatekeeper.sh/k8srequirednonroot
+Error from server (Forbidden): admission webhook "validation.gatekeeper.sh" denied the request: [shop-allowed-repos] container <gk-test> has image <busybox:1.36>, allowed repos are ["shop/", "hashicorp/vault:", "curlimages/curl:"]
+PASS: Original Gatekeeper verification
+========== DOCUMENT TEST CORRECTION ==========
+========== GENERATE TASK 4 SECURITY REPORT ==========
+========== FREEZE TASK 4 ARTIFACTS ==========
+evidence/task4/admission-test-repair.txt: OK
+evidence/task4/bad-deployment-status.txt: OK
+evidence/task4/bad-nginx-denial.txt: OK
+evidence/task4/compliant-admission.txt: OK
+evidence/task4/constraints-effective.yaml: OK
+evidence/task4/constrainttemplates-effective.yaml: OK
+evidence/task4/denial-escalation.txt: OK
+evidence/task4/denial-init-image.txt: OK
+evidence/task4/denial-privileged.txt: OK
+evidence/task4/denial-root.txt: OK
+evidence/task4/denial-unapproved-image.txt: OK
+evidence/task4/deployment-denial-events.json: OK
+evidence/task4/gatekeeper-deployments.txt: OK
+evidence/task4/gatekeeper-images.txt: OK
+evidence/task4/original-gk-test.txt: OK
+evidence/task4/privileged-api-validation.txt: OK
+evidence/task4/privileged-invalid-test.yaml: OK
+evidence/task4/rbac-verification.txt: OK
+evidence/task4/runtime-identity-permissions.txt: OK
+evidence/task4/template-inventory.txt: OK
+k8s/gatekeeper/constraints.yaml: OK
+k8s/gatekeeper/gatekeeper-install.yaml: OK
+k8s/gatekeeper/tests/compliant-pod.yaml: OK
+k8s/gatekeeper/tests/escalation.yaml: OK
+k8s/gatekeeper/tests/init-image.yaml: OK
+k8s/gatekeeper/tests/privileged.yaml: OK
+k8s/gatekeeper/tests/root.yaml: OK
+k8s/gatekeeper/tests/unapproved-image.yaml: OK
+k8s/gatekeeper/tpl-allowed-repos.yaml: OK
+k8s/gatekeeper/tpl-pod-security.yaml: OK
+k8s/shop/rbac.yaml: OK
+reports/rbac-admission-security.json: OK
+========== VERIFY ALL COMPLETED TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== VERIFY CLUSTER AND SECURITY CONTROLLERS ==========
+NAME                     STATUS   ROLES                  AGE   VERSION
+k3d-aiops-sec-server-0   Ready    control-plane,master   27m   v1.30.4+k3s1
+NAME      AVAILABLE   PROGRESSING   DEGRADED   SINCE
+calico    True        False         False      22m
+ippools   True        False         False      23m
+NAME                                                           ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8sallowedrepos.constraints.gatekeeper.sh/shop-allowed-repos   deny                 0
+
+NAME                                                             ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8srequirednonroot.constraints.gatekeeper.sh/shop-pod-security   deny                 0
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+gatekeeper-audit                1/1     1            1           2m56s
+gatekeeper-controller-manager   1/1     1            1           2m56s
+========== VERIFY PROVIDER SERVICES ==========
+active
+active
+PASS: Provider services preserved
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.0Gi       172Mi        11Mi       1.8Gi       1.7Gi
+Swap:          2.0Gi       1.0Gi       1.0Gi
+NAME                TYPE SIZE    USED PRIO
+/swapfile-aiops-sec file   2G 1020.4M   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   19G  9.3G  68% /
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          15        3         3.283GB   1.144GB (34%)
+Containers      3         3         159.8MB   0B (0%)
+Local Volumes   6         6         1.809GB   0B (0%)
+Build Cache     23        0         348.1MB   72.86MB
+==============================================
+ TASK 4 ACCEPTANCE: PASS
+ ALL SIX SUBSTEPS VERIFIED
+ ALL 14 RBAC TESTS PASSED
+ ALL FIVE NEGATIVE ADMISSION TESTS PASSED
+ COMPLIANT POD ADMITTED
+ BOTH REGO POLICIES ENFORCED
+ DEPLOYMENT TROUBLESHOOTING VERIFIED
+ ALL ARTIFACT CHECKSUMS VERIFIED
+ READY FOR TASK 5
+==============================================

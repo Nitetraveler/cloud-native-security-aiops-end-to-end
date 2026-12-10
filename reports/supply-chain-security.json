@@ -1,0 +1,42 @@
+{
+  "author": "Tariq Hussain",
+  "task": 3,
+  "scanner": "Trivy 0.74.0",
+  "image_scan": {
+    "before": {
+      "total": 36,
+      "HIGH": 34,
+      "CRITICAL": 2
+    },
+    "after": {
+      "total": 0,
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    "ignore_unfixed": true
+  },
+  "manifest_scan": {
+    "before": {
+      "total": 3,
+      "HIGH": 3,
+      "CRITICAL": 0
+    },
+    "after": {
+      "total": 0,
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  },
+  "image_size": {
+    "insecure_bytes": 186748284,
+    "hardened_bytes": 88446785,
+    "reduction_percent": 52.64
+  },
+  "original_base": "python:3.12-alpine3.20",
+  "replacement_base": "python:3.12-alpine3.23",
+  "additional_cve_exclusions": [],
+  "runtime_uid": 10001,
+  "image_gate": "PASS",
+  "manifest_gate": "PASS",
+  "deployment_status": "Prepared for Task 6"
+}

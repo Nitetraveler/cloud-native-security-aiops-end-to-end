@@ -1,0 +1,5 @@
+NAME                  POD-SELECTOR      AGE
+allow-dns-egress      <none>            0s
+clients-to-shop-api   access=shop-api   0s
+default-deny-all      <none>            12m
+shop-api-flows        app=shop-api      0s

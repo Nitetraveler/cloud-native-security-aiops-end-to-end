@@ -1,0 +1,7 @@
+*   Trying 10.42.200.160:8443...
+000
+* ipv4 connect timeout after 5000ms, move on!
+* Failed to connect to 10.42.200.160 port 8443 after 5002 ms: Timeout was reached
+* closing connection #0
+command terminated with exit code 28
+exit=28

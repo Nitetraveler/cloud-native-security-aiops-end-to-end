@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-api
+  namespace: shop
+  labels:
+    app: shop-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shop-api
+  template:
+    metadata:
+      labels:
+        app: shop-api
+      annotations:
+        vault.hashicorp.com/agent-inject: 'true'
+        vault.hashicorp.com/role: shop-api
+        vault.hashicorp.com/agent-inject-secret-db.env: database/creds/shop-api
+        vault.hashicorp.com/agent-inject-template-db.env: '
+
+          {{- with secret "database/creds/shop-api" -}}
+
+          DB_USER={{ .Data.username }}
+
+          DB_PASS={{ .Data.password }}
+
+          {{- end }}
+
+          '
+        vault.hashicorp.com/agent-run-as-user: '10001'
+        vault.hashicorp.com/agent-run-as-group: '10001'
+        vault.hashicorp.com/agent-set-security-context: 'true'
+        vault.hashicorp.com/agent-inject-perms-db.env: '0600'
+        vault.hashicorp.com/agent-limits-cpu: 250m
+        vault.hashicorp.com/agent-limits-mem: 128Mi
+        vault.hashicorp.com/agent-requests-cpu: 50m
+        vault.hashicorp.com/agent-requests-mem: 64Mi
+    spec:
+      serviceAccountName: shop-api
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+        fsGroup: 10001
+      containers:
+      - name: api
+        image: shop/api:1.0.0-httpfix
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: https
+          containerPort: 8443
+        env:
+        - name: DB_SECRET_FILE
+          value: /vault/secrets/db.env
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 250m
+            memory: 128Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8443
+            scheme: HTTPS
+          initialDelaySeconds: 3
+          periodSeconds: 5
+        volumeMounts:
+        - name: tls
+          mountPath: /tls
+          readOnly: true
+      volumes:
+      - name: tls
+        secret:
+          secretName: shop-api-tls
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-api
+  namespace: shop
+spec:
+  selector:
+    app: shop-api
+  ports:
+  - name: https
+    port: 443
+    targetPort: 8443

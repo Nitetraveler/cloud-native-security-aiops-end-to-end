@@ -1,0 +1,3 @@
+Flagged workload: shop/shop-api-59fcf7c9d-8956g
+PASS: shop/shop-api-59fcf7c9d-8956g labeled quarantine=true
+Flagged targets: 1

@@ -1,0 +1,26 @@
+Original Helm chart: 4.8.1
+Original Falco: 0.38.2
+
+Original failure:
+Initialization issues during scap_init
+while opening the modern eBPF syscall source.
+
+Host kernel: 7.0.0-1014-aws
+
+Replacement Helm chart: 9.2.2
+Replacement Falco: 0.45.2
+
+Reason:
+Compatibility remediation for newer Linux kernels.
+
+Original custom detection rule preserved unchanged.
+Modern eBPF driver retained.
+K3s CRI metadata socket explicitly configured.
+Original resource limits preserved.
+Original failure evidence preserved.
+
+No provider kernel changes.
+No Kubernetes cluster recreation.
+No application security controls modified.
+
+Live rule effectiveness requires Task 7.2 and 7.3.

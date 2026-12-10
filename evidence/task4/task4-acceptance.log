@@ -1,0 +1,25 @@
+==============================================
+ TASK 4.6 - ADMISSION AND FINAL ACCEPTANCE
+ Author: Tariq Hussain
+==============================================
+========== TEST ORIGINAL INSECURE POD ==========
+Error from server (Forbidden): admission webhook "validation.gatekeeper.sh" denied the request: [shop-allowed-repos] container <bad-nginx> has image <nginx:1.27>, allowed repos are ["shop/", "hashicorp/vault:", "curlimages/curl:"]
+[shop-pod-security] container <bad-nginx> must run with runAsNonRoot: true
+[shop-pod-security] container <bad-nginx> must set allowPrivilegeEscalation: false
+Error from server (Forbidden): admission webhook "validation.gatekeeper.sh" denied the request: [shop-allowed-repos] container <bad-nginx> has image <nginx:1.27>, allowed repos are ["shop/", "hashicorp/vault:", "curlimages/curl:"]
+[shop-pod-security] container <bad-nginx> must run with runAsNonRoot: true
+[shop-pod-security] container <bad-nginx> must set allowPrivilegeEscalation: false
+[shop-pod-security] container <bad-nginx> must run with runAsNonRoot: true
+[shop-pod-security] container <bad-nginx> must set allowPrivilegeEscalation: false
+PASS: Original insecure Pod rejected
+========== CREATE COMPLIANT TEST POD ==========
+pod/gk-compliant created (server dry run)
+PASS: Compliant Pod admitted
+========== GENERATE INDEPENDENT NEGATIVE TESTS ==========
+PASS: Five independent negative tests generated
+========== EXECUTE POLICY DENIAL TESTS ==========
+Error from server (Forbidden): error when creating "k8s/gatekeeper/tests/root.yaml": admission webhook "validation.gatekeeper.sh" denied the request: [shop-pod-security] container <api> must run with runAsNonRoot: true
+Error from server (Forbidden): error when creating "k8s/gatekeeper/tests/root.yaml": admission webhook "validation.gatekeeper.sh" denied the request: [shop-pod-security] container <api> must run with runAsNonRoot: true
+Error from server (Forbidden): error when creating "k8s/gatekeeper/tests/root.yaml": admission webhook "validation.gatekeeper.sh" denied the request: [shop-pod-security] container <api> must run with runAsNonRoot: true
+PASS: root rejected by Gatekeeper
+The Pod "gk-test-privileged" is invalid: spec.containers[0].securityContext: Invalid value: core.SecurityContext{Capabilities:(*core.Capabilities)(0xc012c72450), Privileged:(*bool)(0xc00ae51a5e), SELinuxOptions:(*core.SELinuxOptions)(nil), WindowsOptions:(*core.WindowsSecurityContextOptions)(nil), RunAsUser:(*int64)(nil), RunAsGroup:(*int64)(nil), RunAsNonRoot:(*bool)(0xc00ae51aa0), ReadOnlyRootFilesystem:(*bool)(0xc00ae51a5f), AllowPrivilegeEscalation:(*bool)(0xc00ae51a5a), ProcMount:(*core.ProcMountType)(nil), SeccompProfile:(*core.SeccompProfile)(nil), AppArmorProfile:(*core.AppArmorProfile)(nil)}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true

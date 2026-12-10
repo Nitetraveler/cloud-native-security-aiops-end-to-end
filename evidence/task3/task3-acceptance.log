@@ -1,0 +1,162 @@
+==============================================
+ TASK 3.4 - 3.5 MANIFEST SECURITY
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY PREVIOUS ARTIFACTS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== CREATE INSECURE MANIFEST ==========
+========== SCAN INSECURE MANIFEST ==========
+2026-12-10T17:24:02Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-10T17:24:02Z	INFO	[checks-client] Need to update the checks bundle
+2026-12-10T17:24:02Z	INFO	[checks-client] Downloading the checks bundle...
+234.57 KiB / 234.57 KiB [-----------------------] 100.00% ? p/s 100ms2026-12-10T17:24:07Z	INFO	Detected config files	num=1
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.74.0
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+Insecure manifest gate exit code: 1
+KSV-0014	HIGH	Root file system is not read-only
+KSV-0118	HIGH	Default security context configured
+KSV-0118	HIGH	Default security context configured
+PASS: Insecure manifest rejected
+========== CREATE HARDENED DEPLOYMENT ==========
+========== SCAN HARDENED MANIFEST ==========
+2026-12-10T17:24:07Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-10T17:24:07Z	INFO	[checks-client] Using existing checks from cache	path="/home/ubuntu/.cache/trivy/policy/content"
+2026-12-10T17:24:09Z	INFO	Detected config files	num=1
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.74.0
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+Hardened manifest gate exit code: 0
+MANIFEST GATE: PASS
+========== VERIFY MANIFEST SECURITY CONTROLS ==========
+PASS: Dedicated service account
+PASS: Non-root execution
+PASS: UID and GID 10001
+PASS: RuntimeDefault seccomp
+PASS: Privilege escalation prohibited
+PASS: Read-only root filesystem
+PASS: Container non-root enforcement
+PASS: All capabilities dropped
+PASS: CPU and memory limits
+PASS: HTTPS readiness probe
+PASS: Vault injection configured
+PASS: Vault role configured
+PASS: TLS certificate mount
+PASS: Read-only TLS mount
+PASS: Required image tag
+PASS: Service HTTPS port
+Manifest security controls: 16/16
+========== REVERIFY ORIGINAL IMAGE GATE ==========
+IMAGE GATE: PASS
+========== VERIFY KUBERNETES IMAGE ==========
+Checking: shop/api:1.0.0
+PASS: Image already available: shop/api:1.0.0
+PASS: Kubernetes runtime image verified
+========== GENERATE FINAL SECURITY REPORT ==========
+{
+  "author": "Tariq Hussain",
+  "task": 3,
+  "scanner": "Trivy 0.74.0",
+  "image_scan": {
+    "before": {
+      "total": 36,
+      "HIGH": 34,
+      "CRITICAL": 2
+    },
+    "after": {
+      "total": 0,
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    "ignore_unfixed": true
+  },
+  "manifest_scan": {
+    "before": {
+      "total": 3,
+      "HIGH": 3,
+      "CRITICAL": 0
+    },
+    "after": {
+      "total": 0,
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  },
+  "image_size": {
+    "insecure_bytes": 186748284,
+    "hardened_bytes": 88446785,
+    "reduction_percent": 52.64
+  },
+  "original_base": "python:3.12-alpine3.20",
+  "replacement_base": "python:3.12-alpine3.23",
+  "additional_cve_exclusions": [],
+  "runtime_uid": 10001,
+  "image_gate": "PASS",
+  "manifest_gate": "PASS",
+  "deployment_status": "Prepared for Task 6"
+}
+PASS: Security comparison report generated
+========== PRESERVE HARDENED MANIFEST BASELINE ==========
+========== FREEZE TASK 3 CHECKSUMS ==========
+app/app.py: OK
+app/Dockerfile: OK
+app/Dockerfile.v0: OK
+k8s/scan/insecure-deploy.yaml: OK
+evidence/task3/hardened-deployment.yaml: OK
+evidence/task3/image-before.json: OK
+evidence/task3/image-after.json: OK
+evidence/task3/manifest-before.json: OK
+evidence/task3/manifest-after.json: OK
+evidence/task3/insecure-image-inspect.json: OK
+evidence/task3/hardened-image-inspect.json: OK
+reports/supply-chain-security.json: OK
+========== VERIFY ALL COMPLETED TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== VERIFY CLUSTER HEALTH ==========
+NAME                     STATUS   ROLES                  AGE   VERSION
+k3d-aiops-sec-server-0   Ready    control-plane,master   23m   v1.30.4+k3s1
+NAME      AVAILABLE   PROGRESSING   DEGRADED   SINCE
+calico    True        False         False      18m
+ippools   True        False         False      18m
+========== VERIFY LOCALSTACK ==========
+CONTAINER ID   IMAGE                         COMMAND                  CREATED          STATUS                    PORTS                                               NAMES
+22db77aede7f   localstack/localstack:3.7.2   "docker-entrypoint.sh"   14 minutes ago   Up 14 minutes (healthy)   4510-4559/tcp, 5678/tcp, 127.0.0.1:4566->4566/tcp   localstack
+========== VERIFY PROVIDER SERVICES ==========
+active
+active
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.0Gi       228Mi        11Mi       1.9Gi       1.8Gi
+Swap:          2.0Gi       995Mi       1.0Gi
+NAME                TYPE SIZE   USED PRIO
+/swapfile-aiops-sec file   2G 995.4M   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   19G  9.6G  67% /
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          14        3         3.127GB   987.4MB (31%)
+Containers      3         3         159.8MB   0B (0%)
+Local Volumes   6         6         1.664GB   0B (0%)
+Build Cache     23        0         348.1MB   72.86MB
+==============================================
+ TASK 3 ACCEPTANCE: PASS
+ ALL FIVE SUBSTEPS VERIFIED
+ VULNERABLE IMAGE REJECTED
+ HARDENED IMAGE SECURITY GATE PASSED
+ NON-ROOT EXECUTION VERIFIED
+ INSECURE MANIFEST REJECTED
+ HARDENED MANIFEST SECURITY GATE PASSED
+ ALL ARTIFACT CHECKSUMS VERIFIED
+ READY FOR TASK 4
+==============================================

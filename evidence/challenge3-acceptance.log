@@ -1,0 +1,10 @@
+==============================================
+ CHALLENGE 3.3 - ROTATION AND REVOCATION
+ Author: Tariq Hussain
+==============================================
+========== READ FIRST DYNAMIC CREDENTIAL ==========
+First username: v-kubernet-shop-api-cmqnS6DpXszFLuZetTFG-1796926630
+First observation: 2026-12-10T18:17:36Z
+========== VERIFY FIRST DATABASE LOGIN ==========
+PASS: First credential authenticates to PostgreSQL
+========== VERIFY PASSWORD AUTHENTICATION REQUIRED ==========

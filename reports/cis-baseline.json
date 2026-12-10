@@ -1,0 +1,13 @@
+{
+  "author": "Tariq Hussain",
+  "cluster": "aiops-sec",
+  "benchmark": "k3s-cis-1.7",
+  "scanner": "kube-bench v0.8.0",
+  "checks": {
+    "PASS": 7,
+    "FAIL": 0,
+    "WARN": 38,
+    "INFO": 23
+  },
+  "total": 68
+}

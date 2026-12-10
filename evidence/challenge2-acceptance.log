@@ -1,0 +1,154 @@
+==============================================
+ CHALLENGE 2 - AUTOMATED NETWORK QUARANTINE
+ Author: Tariq Hussain
+==============================================
+ml/respond.py: OK
+k8s/challenge/soc-responder.yaml: OK
+evidence/challenge1/rbac-verification.txt: OK
+evidence/challenge1/response-plan.txt: OK
+evidence/challenge1/response-execution.txt: OK
+evidence/challenge1/quarantined-pods.txt: OK
+========== VERIFY CALICO OPERATIONAL ==========
+NAME      AVAILABLE   PROGRESSING   DEGRADED   SINCE
+calico    True        False         False      66m
+ippools   True        False         False      67m
+NAME          DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+calico-node   1         1         1       1            1           kubernetes.io/os=linux   67m
+========== INSTALL MATCHING CALICO CLI ==========
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  3 64.4M    3 2141k    0     0  6213k      0  0:00:10 --:--:--  0:00:10 6213k 33 64.4M   33 21.7M    0     0  16.1M      0  0:00:03  0:00:01  0:00:02 19.5M 62 64.4M   62 40.1M    0     0  17.1M      0  0:00:03  0:00:02  0:00:01 19.0M 99 64.4M   99 64.4M    0     0  19.2M      0  0:00:03  0:00:03 --:--:-- 20.7M100 64.4M  100 64.4M    0     0  19.2M      0  0:00:03  0:00:03 --:--:-- 20.7M
+Client Version:    v3.28.1
+Git commit:        601856343
+Cluster Version:   v3.28.1
+Cluster Type:      typha,kdd,k8s,operator,bgp
+NAME   ORDER   SELECTOR   
+
+========== VERIFY QUARANTINE TARGET ==========
+Target: shop-api-59fcf7c9d-8956g
+Target IP: 10.42.200.160
+========== CREATE KUBERNETES QUARANTINE POLICY ==========
+networkpolicy.networking.k8s.io/quarantine-isolate created
+========== PROVE ADDITIVE POLICY LIMITATION ==========
+true
+PASS: Existing allow policy remains effective
+CONFIRMED: Kubernetes quarantine alone is insufficient
+========== CREATE ORDERED CALICO DENY POLICY ==========
+Successfully applied 1 'GlobalNetworkPolicy' resource(s)
+apiVersion: projectcalico.org/v3
+kind: GlobalNetworkPolicy
+metadata:
+  creationTimestamp: "2026-12-10T18:13:05Z"
+  name: aiops-quarantine-deny
+  resourceVersion: "11455"
+  uid: 3f2cb409-a83e-40b7-9fac-399131bcb3d4
+spec:
+  egress:
+  - action: Deny
+    destination: {}
+    source: {}
+  ingress:
+  - action: Deny
+    destination: {}
+    source: {}
+  order: 10
+  selector: projectcalico.org/namespace == 'shop' && quarantine == 'true'
+  types:
+  - Ingress
+  - Egress
+========== VERIFY SERVICE ACCESS BLOCKED ==========
+* Host shop-api.shop.svc:443 was resolved.
+* IPv6: (none)
+* IPv4: 10.43.140.222
+*   Trying 10.43.140.222:443...
+000
+* ipv4 connect timeout after 4996ms, move on!
+* Failed to connect to shop-api.shop.svc port 443 after 5002 ms: Timeout was reached
+* closing connection #0
+command terminated with exit code 28
+curl exit code: 28
+PASS: Previously authorized client blocked
+========== VERIFY DIRECT POD ACCESS BLOCKED ==========
+*   Trying 10.42.200.160:8443...
+* ipv4 connect timeout after 4997ms, move on!
+* Failed to connect to 10.42.200.160 port 8443 after 5002 ms: Timeout was reached
+* closing connection #0
+000
+command terminated with exit code 28
+curl exit code: 28
+PASS: Direct Pod IP access blocked
+========== PRESERVE ACTIVE CONTAINMENT EVIDENCE ==========
+========== VERIFY SOC RESPONDER RESTRICTIONS ==========
+PASS: SOC responder cannot delete or exec
+========== RELEASE LAB QUARANTINE ==========
+pod/shop-api-59fcf7c9d-8956g unlabeled
+========== VERIFY APPLICATION RECOVERY ==========
+true
+PASS: Normal application connectivity restored
+========== VERIFY ORIGINAL DENIED CLIENT ==========
+PASS: Original denied client remains blocked
+========== DOCUMENT ADDITIVE POLICY LIMITATION ==========
+========== GENERATE CHALLENGE REPORT ==========
+========== FREEZE CHALLENGE 2 ARTIFACTS ==========
+docs/QUARANTINE.md: OK
+evidence/challenge2/active-quarantine.json: OK
+evidence/challenge2/additive-policy-response.json: OK
+evidence/challenge2/calicoctl-binary.sha256: OK
+evidence/challenge2/calicoctl-version.txt: OK
+evidence/challenge2/effective-calico-policy.yaml: OK
+evidence/challenge2/initial-global-policies.txt: OK
+evidence/challenge2/original-denied-client.txt: OK
+evidence/challenge2/quarantine-direct-ip-test.txt: OK
+evidence/challenge2/quarantine-service-test.txt: OK
+evidence/challenge2/recovered-response.json: OK
+k8s/challenge/calico-quarantine.yaml: OK
+k8s/challenge/quarantine-isolate.yaml: OK
+reports/automated-containment.json: OK
+========== VERIFY ALL COMPLETED TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task6-artifacts.sha256
+PASS: evidence/task7-artifacts.sha256
+PASS: evidence/task8-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+PASS: evidence/task6-https-remediation.sha256
+PASS: evidence/task8-data.sha256
+PASS: evidence/challenge1-artifacts.sha256
+PASS: evidence/challenge2-artifacts.sha256
+========== VERIFY FINAL INFRASTRUCTURE ==========
+NAME                       READY   STATUS    RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+client-allowed             1/1     Running   0          38m   10.42.200.141   k3d-aiops-sec-server-0   <none>           <none>
+client-denied              1/1     Running   0          38m   10.42.200.142   k3d-aiops-sec-server-0   <none>           <none>
+shop-api-59fcf7c9d-8956g   2/2     Running   0          20m   10.42.200.160   k3d-aiops-sec-server-0   <none>           <none>
+NAME                  POD-SELECTOR      AGE
+allow-dns-egress      <none>            26m
+clients-to-shop-api   access=shop-api   26m
+default-deny-all      <none>            38m
+quarantine-isolate    quarantine=true   34s
+shop-api-flows        app=shop-api      26m
+NAME                    ORDER   SELECTOR                                                        
+aiops-quarantine-deny   10      projectcalico.org/namespace == 'shop' && quarantine == 'true'   
+
+active
+active
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.4Gi       204Mi        10Mi       1.4Gi       1.3Gi
+Swap:          2.0Gi       1.2Gi       859Mi
+NAME                TYPE SIZE USED PRIO
+/swapfile-aiops-sec file   2G 1.2G   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   24G  4.8G  83% /
+==============================================
+ CHALLENGE 2 ACCEPTANCE: PASS
+ ADDITIVE POLICY LIMITATION DEMONSTRATED
+ CALICO EXPLICIT DENY VERIFIED
+ SERVICE AND DIRECT IP ACCESS BLOCKED
+ NORMAL CONNECTIVITY SAFELY RESTORED
+ ALL MAIN TASKS PRESERVED
+ BOTH CHALLENGES VERIFIED
+ READY FOR CHALLENGE 3
+==============================================

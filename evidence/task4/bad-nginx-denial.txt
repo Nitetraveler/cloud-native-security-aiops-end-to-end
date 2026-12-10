@@ -1,0 +1,3 @@
+Error from server (Forbidden): admission webhook "validation.gatekeeper.sh" denied the request: [shop-allowed-repos] container <bad-nginx> has image <nginx:1.27>, allowed repos are ["shop/", "hashicorp/vault:", "curlimages/curl:"]
+[shop-pod-security] container <bad-nginx> must run with runAsNonRoot: true
+[shop-pod-security] container <bad-nginx> must set allowPrivilegeEscalation: false

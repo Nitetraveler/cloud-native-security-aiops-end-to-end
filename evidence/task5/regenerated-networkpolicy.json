@@ -1,0 +1,30 @@
+{
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+        "creationTimestamp": "2026-12-10T17:34:44Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/managed-by": "kyverno",
+            "generate.kyverno.io/policy-name": "generate-default-deny",
+            "generate.kyverno.io/policy-namespace": "",
+            "generate.kyverno.io/rule-name": "default-deny-all",
+            "generate.kyverno.io/trigger-group": "",
+            "generate.kyverno.io/trigger-kind": "Namespace",
+            "generate.kyverno.io/trigger-namespace": "",
+            "generate.kyverno.io/trigger-uid": "1bbc7478-26f4-4736-96a2-632def36e4c6",
+            "generate.kyverno.io/trigger-version": "v1"
+        },
+        "name": "default-deny-all",
+        "namespace": "shop",
+        "resourceVersion": "3135",
+        "uid": "ca3d6926-2418-4a2f-9955-c45e4109c79a"
+    },
+    "spec": {
+        "podSelector": {},
+        "policyTypes": [
+            "Ingress",
+            "Egress"
+        ]
+    }
+}

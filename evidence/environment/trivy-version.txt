@@ -1,0 +1,5 @@
+Requested version: 0.55.2
+Installed version: 0.74.0
+Reason: Original release download returned HTTP 404.
+Source: Official Aqua Security GitHub release.
+Archive checksum: Verified.

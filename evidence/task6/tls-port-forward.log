@@ -1,0 +1,5 @@
+Forwarding from 127.0.0.1:18443 -> 8443
+Handling connection for 18443
+Handling connection for 18443
+Handling connection for 18443
+E1210 17:55:18.038655  140679 portforward.go:385] error copying from remote stream to local connection: readfrom tcp4 127.0.0.1:18443->127.0.0.1:36028: write tcp4 127.0.0.1:18443->127.0.0.1:36028: write: broken pipe

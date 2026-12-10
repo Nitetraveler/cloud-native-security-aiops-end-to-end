@@ -1,0 +1,267 @@
+==============================================
+ TASK 8.3 - AI TRIAGE TRAINING AND EVALUATION
+ Author: Tariq Hussain
+==============================================
+ml/gen_events.py: OK
+ml/events_week.csv: OK
+ml/training_features.csv: OK
+ml/triage.py: OK
+========== PRESERVE LIVE MODEL INPUT ==========
+========== TRAIN ISOLATION FOREST ==========
+windows: 2090 attack windows: 4 flagged: 10
+
+TOP ANOMALIES (training week)
+2024-09-06 03:10 shop/shop-api                       score=0.034 attack=1 | n_shell=7 (z=41.3), n_secret=4 (z=21.2), n_rules=4 (z=18.1)
+2024-09-06 03:20 shop/shop-api                       score=0.031 attack=1 | n_procs=4 (z=24.6), n_rules=5 (z=24.2), max_prio=5 (z=20.9)
+2024-09-06 03:25 shop/shop-api                       score=0.031 attack=1 | n_procs=4 (z=24.6), n_rules=5 (z=24.2), max_prio=5 (z=20.9)
+2024-09-07 17:40 shop/shop-api                       score=0.006 attack=0 | n_secret=2 (z=10.6), max_prio=3 (z=6.9), n_shell=0 (z=-0.0)
+2024-09-06 08:45 shop/shop-api                       score=0.006 attack=0 | n_secret=2 (z=10.6), max_prio=3 (z=6.9), n_shell=0 (z=-0.0)
+2024-09-04 16:40 shop/shop-api                       score=0.006 attack=0 | n_secret=2 (z=10.6), max_prio=3 (z=6.9), n_shell=0 (z=-0.0)
+2024-09-04 10:25 shop/shop-api                       score=0.006 attack=0 | n_secret=2 (z=10.6), max_prio=3 (z=6.9), n_shell=0 (z=-0.0)
+2024-09-03 17:05 shop/shop-api                       score=0.006 attack=0 | n_secret=2 (z=10.6), max_prio=3 (z=6.9), n_shell=0 (z=-0.0)
+
+recall=1.00 precision=0.40
+
+LIVE FALCO WINDOWS
+18:05 shop/shop-api-59fcf7c9d-8956g           score=0.027 flagged=True | n_shell=3 (z=17.7), n_secret=3 (z=15.9), n_procs=2 (z=8.2)
+========== DISPLAY ACTUAL MODEL METRICS ==========
+{
+  "training_windows": 2090,
+  "attack_windows": 4,
+  "flagged_training_windows": 10,
+  "attack_windows_in_top5": 3,
+  "recall": 1.0,
+  "precision": 0.4,
+  "n_estimators": 300,
+  "contamination": 0.005,
+  "random_state": 42,
+  "features": [
+    "n_events",
+    "n_rules",
+    "n_procs",
+    "max_prio",
+    "n_shell",
+    "n_secret",
+    "night"
+  ],
+  "window_minutes": 5,
+  "attack_labels_used_as_features": false,
+  "evaluation_scope": "training-week",
+  "live_events": 6,
+  "live_windows": 1,
+  "live_flagged_windows": 1
+}
+========== DISPLAY TOP FIVE ANOMALIES ==========
+ns,pod,window,n_events,n_rules,n_procs,max_prio,n_shell,n_secret,is_attack,night,score,flag
+shop,shop-api,2024-09-06 03:10:00+00:00,14,4,3,3,7,4,1,1,0.0337497459299414,True
+shop,shop-api,2024-09-06 03:20:00+00:00,12,5,4,5,1,2,1,1,0.031242884207321575,True
+shop,shop-api,2024-09-06 03:25:00+00:00,12,5,4,5,1,2,1,1,0.031242884207321575,True
+shop,shop-api,2024-09-07 17:40:00+00:00,2,1,1,3,0,2,0,0,0.005873262181671168,True
+shop,shop-api,2024-09-06 08:45:00+00:00,2,1,1,3,0,2,0,0,0.005873262181671168,True
+========== DISPLAY LIVE SECURITY SCORES ==========
+ns,pod,window,n_events,n_rules,n_procs,max_prio,n_shell,n_secret,is_attack,night,score,flag
+shop,shop-api-59fcf7c9d-8956g,2026-12-10 18:05:00+00:00,6,2,2,3,3,3,0,0,0.027017264206271152,True
+========== VERIFY TRAINED MODEL REPRODUCIBILITY ==========
+PASS: Saved model configuration verified
+PASS: Saved model reproduces live anomaly scores
+PASS: Saved model reproduces live classifications
+========== VERIFY ORIGINAL LAB ACCEPTANCE CRITERIA ==========
+Attack windows in top 5: 3
+Live flagged windows: 1
+Training-week recall: 1.0
+Training-week precision: 0.4
+PASS: At least three attack windows in top five
+PASS: At least one live window flagged
+PASS: Original model acceptance criteria met
+========== GENERATE INTERPRETATION ANSWERS ==========
+AI-ASSISTED SECURITY ALERT TRIAGE
+Author: Tariq Hussain
+
+1. Why do attack windows rank at the top?
+
+The model combines event volume, rule diversity, process
+diversity, severity, shell activity and secret-file access.
+An individual alert may occur during legitimate operations,
+but their unusual concentration within the same five-minute
+window creates an anomalous combination.
+
+The model ranked 3 attack
+windows among the five highest-scoring windows.
+
+2. Why is low precision acceptable for triage?
+
+Measured training-week recall: 1.0000
+Measured training-week precision: 0.4000
+
+High recall helps prioritize potentially important incidents.
+False positives still require analyst review, so the model is
+a prioritization aid rather than proof of compromise.
+
+Threshold calibration using independent validation data,
+workload-specific baselines and additional behavioral context
+could reduce false positives. Lower contamination may also
+reduce alert volume but can reduce recall.
+
+These metrics describe the supplied training week, not an
+independent test dataset.
+
+3. What drove live detection?
+
+Actual flagged live window:
+Pod: shop-api-59fcf7c9d-8956g
+Window: 2026-12-10 18:05:00+00:00
+Night feature: 0
+Anomaly score: 0.027017
+
+Top feature deviations:
+n_shell=3 (z=17.7), n_secret=3 (z=15.9), n_procs=2 (z=8.2)
+
+The observed combination of shell and secret-access events
+can be abnormal even during daytime. The displayed z-scores
+describe deviations from the baseline; they are not formal
+causal feature attributions for Isolation Forest.
+
+4. Evasion risk and compensating control
+
+Low-volume malicious activity may resemble legitimate
+baseline behavior and escape a statistical anomaly detector.
+
+Compensating controls include least-privilege RBAC,
+Gatekeeper, Kyverno, Calico default-deny segmentation,
+Vault-scoped secret permissions and Falco's explicit
+runtime detection rules.
+
+Machine learning supplements these security controls.
+It does not replace them.
+
+PASS: All four interpretation questions answered
+========== GENERATE FINAL ML SECURITY REPORT ==========
+{
+  "author": "Tariq Hussain",
+  "task": 8,
+  "algorithm": "Isolation Forest",
+  "training_period_days": 7,
+  "training_windows": 2090,
+  "attack_windows": 4,
+  "flagged_training_windows": 10,
+  "attack_windows_in_top5": 3,
+  "recall": 1.0,
+  "precision": 0.4,
+  "n_estimators": 300,
+  "contamination": 0.005,
+  "random_state": 42,
+  "features": [
+    "n_events",
+    "n_rules",
+    "n_procs",
+    "max_prio",
+    "n_shell",
+    "n_secret",
+    "night"
+  ],
+  "window_minutes": 5,
+  "attack_labels_used_as_features": false,
+  "evaluation_scope": "training-week",
+  "live_events": 6,
+  "live_windows": 1,
+  "live_flagged_windows": 1,
+  "synthetic_training_data": true,
+  "live_data_source": "Falco 0.45.2",
+  "model_persisted": true,
+  "model_reload_verified": true,
+  "interpretation_questions_answered": 4,
+  "original_acceptance_criteria": "PASS",
+  "task_acceptance": "PASS"
+}
+========== VERIFY ALL ML ARTIFACTS ==========
+total 964K
+drwxrwxr-x 2 ubuntu docker 4.0K Dec 10 18:09 __pycache__
+-rw-rw-r-- 1 ubuntu docker 202K Dec 10 18:10 all_training_windows.csv
+-rw-rw-r-- 1 ubuntu docker 2.0K Dec 10 18:10 answers.txt
+-rw-rw-r-- 1 ubuntu docker 455K Dec 10 18:09 events_week.csv
+-rw-rw-r-- 1 ubuntu docker 2.9K Dec 10 18:09 gen_events.py
+-rw-rw-r-- 1 ubuntu docker 120K Dec 10 18:10 isolation_forest.joblib
+-rw-rw-r-- 1 ubuntu docker  190 Dec 10 18:10 live_scored.csv
+-rw-rw-r-- 1 ubuntu docker  528 Dec 10 18:10 metrics.json
+-rw-rw-r-- 1 ubuntu docker 148K Dec 10 18:09 training_features.csv
+-rw-rw-r-- 1 ubuntu docker 5.7K Dec 10 18:09 triage.py
+-rw-rw-r-- 1 ubuntu docker 4.5K Dec 10 18:10 triage_report.csv
+========== FREEZE TASK 8 ARTIFACTS ==========
+ml/gen_events.py: OK
+ml/triage.py: OK
+ml/events_week.csv: OK
+ml/training_features.csv: OK
+ml/all_training_windows.csv: OK
+ml/triage_report.csv: OK
+ml/live_scored.csv: OK
+ml/isolation_forest.joblib: OK
+ml/metrics.json: OK
+ml/answers.txt: OK
+evidence/task8/live-model-input.jsonl: OK
+evidence/task8/dataset-validation.txt: OK
+evidence/task8/feature-validation.txt: OK
+evidence/task8/training-output.txt: OK
+evidence/task8/acceptance-metrics.txt: OK
+reports/ai-assisted-triage.json: OK
+========== VERIFY ALL EIGHT COMPLETED TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task6-artifacts.sha256
+PASS: evidence/task7-artifacts.sha256
+PASS: evidence/task8-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+PASS: evidence/task6-https-remediation.sha256
+PASS: evidence/task8-data.sha256
+========== VERIFY SECURITY INFRASTRUCTURE ==========
+NAME                     STATUS   ROLES                  AGE   VERSION
+k3d-aiops-sec-server-0   Ready    control-plane,master   69m   v1.30.4+k3s1
+NAME      AVAILABLE   PROGRESSING   DEGRADED   SINCE
+calico    True        False         False      64m
+ippools   True        False         False      65m
+NAME                    ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+generate-default-deny   true        true         Audit             True    35m   Ready
+require-limits          true        true         Enforce           True    35m   Ready
+NAME                                                           ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8sallowedrepos.constraints.gatekeeper.sh/shop-allowed-repos   deny                 0
+
+NAME                                                             ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8srequirednonroot.constraints.gatekeeper.sh/shop-pod-security   deny                 0
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   1         1         1       1            1           <none>          12m
+NAME                                    READY   STATUS    RESTARTS   AGE
+vault-0                                 1/1     Running   0          27m
+vault-agent-injector-59868f5c46-c9nwk   1/1     Running   0          27m
+NAME                       READY   STATUS    RESTARTS   AGE
+client-allowed             1/1     Running   0          35m
+client-denied              1/1     Running   0          35m
+shop-api-59fcf7c9d-8956g   2/2     Running   0          17m
+========== VERIFY APPLICATION HEALTH ==========
+true
+PASS: Secure application preserved
+========== VERIFY PROVIDER SERVICES ==========
+active
+active
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.5Gi       255Mi        10Mi       1.3Gi       1.3Gi
+Swap:          2.0Gi       1.2Gi       856Mi
+NAME                TYPE SIZE USED PRIO
+/swapfile-aiops-sec file   2G 1.2G   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   24G  4.9G  83% /
+==============================================
+ TASK 8 ACCEPTANCE: PASS
+ ALL THREE SUBSTEPS VERIFIED
+ ORIGINAL DATASET PRESERVED
+ ISOLATION FOREST TRAINED
+ ANOMALY RANKING VERIFIED
+ LIVE SECURITY ALERTS FLAGGED
+ TRAINED MODEL SAVED AND VERIFIED
+ ALL FOUR QUESTIONS ANSWERED
+ ALL ARTIFACT CHECKSUMS VERIFIED
+ ALL EIGHT MAIN TASKS COMPLETED
+ READY FOR CHALLENGE EXTENSION
+==============================================

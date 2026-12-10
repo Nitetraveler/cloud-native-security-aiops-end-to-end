@@ -1,0 +1,142 @@
+apiVersion: v1
+items:
+- apiVersion: templates.gatekeeper.sh/v1
+  kind: ConstraintTemplate
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"templates.gatekeeper.sh/v1","kind":"ConstraintTemplate","metadata":{"annotations":{},"name":"k8sallowedrepos"},"spec":{"crd":{"spec":{"names":{"kind":"K8sAllowedRepos"},"validation":{"openAPIV3Schema":{"properties":{"repos":{"items":{"type":"string"},"type":"array"}},"type":"object"}}}},"targets":[{"rego":"package k8sallowedrepos\n\ninput_containers[c] {\n  c := input.review.object.spec.containers[_]\n}\n\ninput_containers[c] {\n  c := input.review.object.spec.initContainers[_]\n}\n\nrepo_allowed(image) {\n  repo := input.parameters.repos[_]\n  startswith(image, repo)\n}\n\nviolation[{\"msg\": msg}] {\n  c := input_containers[_]\n  not repo_allowed(c.image)\n  msg := sprintf(\"container \u003c%v\u003e has image \u003c%v\u003e, allowed repos are %v\", [c.name, c.image, input.parameters.repos])\n}\n","target":"admission.k8s.gatekeeper.sh"}]}}
+    creationTimestamp: "2026-12-10T17:26:40Z"
+    generation: 1
+    name: k8sallowedrepos
+    resourceVersion: "2223"
+    uid: 3bfacf7e-8d79-4c1e-a296-a0b630b72b7e
+  spec:
+    crd:
+      spec:
+        names:
+          kind: K8sAllowedRepos
+        validation:
+          legacySchema: false
+          openAPIV3Schema:
+            properties:
+              repos:
+                items:
+                  type: string
+                type: array
+            type: object
+    targets:
+    - rego: |
+        package k8sallowedrepos
+
+        input_containers[c] {
+          c := input.review.object.spec.containers[_]
+        }
+
+        input_containers[c] {
+          c := input.review.object.spec.initContainers[_]
+        }
+
+        repo_allowed(image) {
+          repo := input.parameters.repos[_]
+          startswith(image, repo)
+        }
+
+        violation[{"msg": msg}] {
+          c := input_containers[_]
+          not repo_allowed(c.image)
+          msg := sprintf("container <%v> has image <%v>, allowed repos are %v", [c.name, c.image, input.parameters.repos])
+        }
+      target: admission.k8s.gatekeeper.sh
+  status:
+    byPod:
+    - id: gatekeeper-audit-c794d5f69-nk9mz
+      observedGeneration: 1
+      operations:
+      - audit
+      - mutation-status
+      - status
+      templateUID: 3bfacf7e-8d79-4c1e-a296-a0b630b72b7e
+    - id: gatekeeper-controller-manager-865cc64485-ghhdc
+      observedGeneration: 1
+      operations:
+      - mutation-webhook
+      - webhook
+      templateUID: 3bfacf7e-8d79-4c1e-a296-a0b630b72b7e
+    created: true
+- apiVersion: templates.gatekeeper.sh/v1
+  kind: ConstraintTemplate
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"templates.gatekeeper.sh/v1","kind":"ConstraintTemplate","metadata":{"annotations":{},"name":"k8srequirednonroot"},"spec":{"crd":{"spec":{"names":{"kind":"K8sRequiredNonRoot"}}},"targets":[{"rego":"package k8srequirednonroot\n\ninput_containers[c] {\n  c := input.review.object.spec.containers[_]\n}\n\ninput_containers[c] {\n  c := input.review.object.spec.initContainers[_]\n}\n\ncontainer_nonroot(c) {\n  c.securityContext.runAsNonRoot == true\n}\n\ncontainer_nonroot(c) {\n  not c.securityContext.runAsNonRoot == false\n  input.review.object.spec.securityContext.runAsNonRoot == true\n}\n\nviolation[{\"msg\": msg}] {\n  c := input_containers[_]\n  not container_nonroot(c)\n  msg := sprintf(\"container \u003c%v\u003e must run with runAsNonRoot: true\", [c.name])\n}\n\nviolation[{\"msg\": msg}] {\n  c := input_containers[_]\n  c.securityContext.privileged == true\n  msg := sprintf(\"container \u003c%v\u003e must not be privileged\", [c.name])\n}\n\nviolation[{\"msg\": msg}] {\n  c := input_containers[_]\n  not c.securityContext.allowPrivilegeEscalation == false\n  msg := sprintf(\"container \u003c%v\u003e must set allowPrivilegeEscalation: false\", [c.name])\n}\n","target":"admission.k8s.gatekeeper.sh"}]}}
+    creationTimestamp: "2026-12-10T17:26:40Z"
+    generation: 1
+    name: k8srequirednonroot
+    resourceVersion: "2220"
+    uid: 4addf18b-6106-4eff-a168-0aba9e40256b
+  spec:
+    crd:
+      spec:
+        names:
+          kind: K8sRequiredNonRoot
+        validation:
+          legacySchema: false
+    targets:
+    - rego: |
+        package k8srequirednonroot
+
+        input_containers[c] {
+          c := input.review.object.spec.containers[_]
+        }
+
+        input_containers[c] {
+          c := input.review.object.spec.initContainers[_]
+        }
+
+        container_nonroot(c) {
+          c.securityContext.runAsNonRoot == true
+        }
+
+        container_nonroot(c) {
+          not c.securityContext.runAsNonRoot == false
+          input.review.object.spec.securityContext.runAsNonRoot == true
+        }
+
+        violation[{"msg": msg}] {
+          c := input_containers[_]
+          not container_nonroot(c)
+          msg := sprintf("container <%v> must run with runAsNonRoot: true", [c.name])
+        }
+
+        violation[{"msg": msg}] {
+          c := input_containers[_]
+          c.securityContext.privileged == true
+          msg := sprintf("container <%v> must not be privileged", [c.name])
+        }
+
+        violation[{"msg": msg}] {
+          c := input_containers[_]
+          not c.securityContext.allowPrivilegeEscalation == false
+          msg := sprintf("container <%v> must set allowPrivilegeEscalation: false", [c.name])
+        }
+      target: admission.k8s.gatekeeper.sh
+  status:
+    byPod:
+    - id: gatekeeper-audit-c794d5f69-nk9mz
+      observedGeneration: 1
+      operations:
+      - audit
+      - mutation-status
+      - status
+      templateUID: 4addf18b-6106-4eff-a168-0aba9e40256b
+    - id: gatekeeper-controller-manager-865cc64485-ghhdc
+      observedGeneration: 1
+      operations:
+      - mutation-webhook
+      - webhook
+      templateUID: 4addf18b-6106-4eff-a168-0aba9e40256b
+    created: true
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,7 @@
+Error from server: error when creating "k8s/kyverno/nolimit-test.yaml": admission webhook "validate.kyverno.svc-fail" denied the request: 
+
+resource Pod/shop/nolimit was blocked due to the following policies 
+
+require-limits:
+  require-cpu-mem-limits: 'validation error: CPU and memory limits are required in
+    namespace shop. rule require-cpu-mem-limits failed at path /spec/containers/0/resources/limits/'

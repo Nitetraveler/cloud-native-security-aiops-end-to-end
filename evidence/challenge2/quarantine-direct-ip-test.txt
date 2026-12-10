@@ -1,0 +1,7 @@
+*   Trying 10.42.200.160:8443...
+* ipv4 connect timeout after 4997ms, move on!
+* Failed to connect to 10.42.200.160 port 8443 after 5002 ms: Timeout was reached
+* closing connection #0
+000
+command terminated with exit code 28
+curl exit code: 28

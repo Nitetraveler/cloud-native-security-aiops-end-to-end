@@ -1,0 +1,21 @@
+{
+  "author": "Tariq Hussain",
+  "challenge_1": "PASS",
+  "challenge_2": "PASS",
+  "detection_source": "Isolation Forest live_scored.csv",
+  "responder_identity": "shop/soc-responder",
+  "rbac_checks_passed": 10,
+  "delete_permission": false,
+  "exec_permission": false,
+  "kubernetes_additive_policy_limitation": "DEMONSTRATED",
+  "calico_policy_order": 10,
+  "calico_ingress_action": "Deny",
+  "calico_egress_action": "Deny",
+  "service_access_during_quarantine": "BLOCKED",
+  "direct_ip_access_during_quarantine": "BLOCKED",
+  "authorized_client_after_release": "ALLOWED",
+  "original_denied_client_after_release": "BLOCKED",
+  "quarantine_policies_retained": true,
+  "quarantine_label_removed_after_test": true,
+  "acceptance": "PASS"
+}

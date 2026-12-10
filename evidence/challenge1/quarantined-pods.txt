@@ -1,0 +1,2 @@
+NAME                       READY   STATUS    RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+shop-api-59fcf7c9d-8956g   2/2     Running   0          18m   10.42.200.160   k3d-aiops-sec-server-0   <none>           <none>

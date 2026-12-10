@@ -1,0 +1,51 @@
+admissionController:
+  replicas: 1
+backgroundController:
+  replicas: 1
+cleanupController:
+  replicas: 1
+reportsController:
+  replicas: 1
+webhooksCleanup:
+  image:
+    registry: docker.io
+    repository: shop/kyverno-kubectl
+    tag: 1.30.4
+    pullPolicy: IfNotPresent
+policyReportsCleanup:
+  image:
+    registry: docker.io
+    repository: shop/kyverno-kubectl
+    tag: 1.30.4
+    pullPolicy: IfNotPresent
+cleanupJobs:
+  admissionReports:
+    image:
+      registry: docker.io
+      repository: shop/kyverno-kubectl
+      tag: 1.30.4
+      pullPolicy: IfNotPresent
+  clusterAdmissionReports:
+    image:
+      registry: docker.io
+      repository: shop/kyverno-kubectl
+      tag: 1.30.4
+      pullPolicy: IfNotPresent
+  updateRequests:
+    image:
+      registry: docker.io
+      repository: shop/kyverno-kubectl
+      tag: 1.30.4
+      pullPolicy: IfNotPresent
+  ephemeralReports:
+    image:
+      registry: docker.io
+      repository: shop/kyverno-kubectl
+      tag: 1.30.4
+      pullPolicy: IfNotPresent
+  clusterEphemeralReports:
+    image:
+      registry: docker.io
+      repository: shop/kyverno-kubectl
+      tag: 1.30.4
+      pullPolicy: IfNotPresent

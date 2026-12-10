@@ -1,0 +1,9 @@
+data.aws_iam_policy_document.assume
+data.aws_iam_policy_document.shop_api
+aws_iam_policy.shop_api
+aws_iam_role.shop_api
+aws_iam_role_policy_attachment.shop_api
+aws_s3_bucket.orders
+aws_s3_bucket_public_access_block.orders
+aws_s3_bucket_server_side_encryption_configuration.orders
+aws_s3_bucket_versioning.orders

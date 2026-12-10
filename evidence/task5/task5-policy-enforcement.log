@@ -1,0 +1,82 @@
+==============================================
+ TASK 5.2 - 5.4 KYVERNO POLICY ENFORCEMENT
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY PREVIOUS TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== TASK 5.2 - GENERATION RBAC ==========
+clusterrole.rbac.authorization.k8s.io/kyverno:background:networkpolicies created
+clusterrole.rbac.authorization.k8s.io/kyverno:admission:networkpolicies created
+========== VERIFY AGGREGATED PERMISSIONS ==========
+PASS: background create networkpolicies
+PASS: background update networkpolicies
+PASS: background patch networkpolicies
+PASS: background delete networkpolicies
+PASS: background get networkpolicies
+PASS: background list networkpolicies
+PASS: background watch networkpolicies
+PASS: admission create networkpolicies
+PASS: admission update networkpolicies
+PASS: admission patch networkpolicies
+PASS: admission delete networkpolicies
+PASS: admission get networkpolicies
+PASS: admission list networkpolicies
+PASS: admission watch networkpolicies
+PASS: All 14 generation permission checks
+========== TASK 5.3 - DEFAULT-DENY GENERATION ==========
+clusterpolicy.kyverno.io/generate-default-deny created
+clusterpolicy.kyverno.io/generate-default-deny condition met
+========== LABEL RESTRICTED NAMESPACE ==========
+namespace/shop labeled
+true
+PASS: Default-deny ingress and egress generated
+========== TEST AUTOMATIC POLICY REGENERATION ==========
+networkpolicy.networking.k8s.io "default-deny-all" deleted
+Original UID: ff247bfa-1e1c-41b7-bece-69d2e8b981d9
+Regenerated UID: ca3d6926-2418-4a2f-9955-c45e4109c79a
+true
+PASS: Kyverno automatically recreated deleted policy
+========== TASK 5.4 - REQUIRE RESOURCE LIMITS ==========
+clusterpolicy.kyverno.io/require-limits created
+clusterpolicy.kyverno.io/require-limits condition met
+========== VERIFY AUTO-GENERATED RULES ==========
+autogen-require-cpu-mem-limits
+autogen-cronjob-require-cpu-mem-limits
+PASS: Deployment and CronJob rules generated
+========== TEST DEPLOYMENT WITHOUT LIMITS ==========
+error: failed to create deployment: admission webhook "validate.kyverno.svc-fail" denied the request: 
+
+resource Deployment/shop/nolimits was blocked due to the following policies 
+
+require-limits:
+  autogen-require-cpu-mem-limits: 'validation error: CPU and memory limits are required
+    in namespace shop. rule autogen-require-cpu-mem-limits failed at path /spec/template/spec/containers/0/resources/limits/'
+PASS: Kyverno rejected non-compliant Deployment
+========== VERIFY COMPLIANT POD ADMISSION ==========
+pod/gk-compliant created (server dry run)
+PASS: Compliant Pod admitted by both policy engines
+========== VERIFY KYVERNO POLICIES ==========
+NAME                    ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+generate-default-deny   true        true         Audit             True    2s    Ready
+require-limits          true        true         Enforce           True    1s    Ready
+NAME               POD-SELECTOR   AGE
+default-deny-all   <none>         2s
+NAME                                                           ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8sallowedrepos.constraints.gatekeeper.sh/shop-allowed-repos   deny                 0
+
+NAME                                                             ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8srequirednonroot.constraints.gatekeeper.sh/shop-pod-security   deny                 0
+==============================================
+ TASK 5.2 - 5.4: PASS
+ GENERATION RBAC VERIFIED
+ DEFAULT-DENY POLICY GENERATED
+ AUTOMATIC REGENERATION VERIFIED
+ RESOURCE LIMITS ENFORCED
+ GATEKEEPER AND KYVERNO OPERATIONAL
+ READY FOR CALICO TRAFFIC TESTING
+==============================================

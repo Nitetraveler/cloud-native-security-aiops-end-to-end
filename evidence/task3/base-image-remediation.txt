@@ -1,0 +1,13 @@
+Original base: python:3.12-alpine3.20
+Original status: End of support
+Original scan: 18 HIGH and 2 CRITICAL findings
+
+Replacement base: python:3.12-alpine3.23
+Remediation: Supported Alpine release and apk upgrade.
+Python version: 3.12 retained.
+Runtime UID/GID: 10001 retained.
+Image tag: shop/api:1.0.0 retained.
+
+Original failed scan preserved.
+No additional CVE exclusions introduced.
+Original ignore-unfixed policy retained.

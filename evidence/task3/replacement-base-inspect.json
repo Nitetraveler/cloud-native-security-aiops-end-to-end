@@ -1,0 +1,67 @@
+[
+    {
+        "Id": "sha256:545c16f72456e1861ce634f615cb3ec858099c4e989a441f9b1a9345d3361752",
+        "RepoTags": [
+            "python:3.12-alpine3.23"
+        ],
+        "RepoDigests": [
+            "python@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-05T19:32:52.314710191Z",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+            ],
+            "Cmd": [
+                "python3"
+            ],
+            "WorkingDir": "/"
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 74086535,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:7900194cf2429d4e860306cd85f7b1d04154ef522ab603ff058bd8221b0cee62",
+                "sha256:b1d07135a35caf52a5885bc24fc29c61252d0dfed69d95d6a83cd0d044da492a",
+                "sha256:086c3201fefe3189b1341b4bf11680751615707a3dbe972f21600d13f3eef483",
+                "sha256:5dd5967e2532a2a96edf609efda928d63464ad0a7b80da47f6c4fdef56675004"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-10T17:22:36.63267559Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:545c16f72456e1861ce634f615cb3ec858099c4e989a441f9b1a9345d3361752",
+            "size": 1735,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.digest": "sha256:644c1ad8fc45cc581ab1b5ea7ec1bebc9b037fd4801ad697ca124deb3f9c9332",
+                "org.opencontainers.image.base.name": "alpine:3.23",
+                "org.opencontainers.image.created": "2026-11-05T19:27:24Z",
+                "org.opencontainers.image.revision": "3d7e95597e56a415d9e4abc0f15877e005d2cb2e",
+                "org.opencontainers.image.source": "https://github.com/docker-library/python.git#3d7e95597e56a415d9e4abc0f15877e005d2cb2e:3.12/alpine3.23",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+                "org.opencontainers.image.version": "3.12.16-alpine3.23"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "docker.io/library/python"
+                }
+            ]
+        }
+    }
+]

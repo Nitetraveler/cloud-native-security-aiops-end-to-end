@@ -1,0 +1,22 @@
+========== INSPECT NODE RUNTIME ==========
+/bin/ctr
+/bin/crictl
+total 0
+srw-rw---- 1 root root  0 Dec 10 17:00 containerd.sock
+srw-rw---- 1 root root  0 Dec 10 17:00 containerd.sock.ttrpc
+drwxr-xr-x 4 root root 80 Dec 10 17:01 io.containerd.grpc.v1.cri
+drwx--x--x 2 root root 40 Dec 10 17:00 io.containerd.runtime.v1.linux
+drwx--x--x 3 root root 60 Dec 10 17:01 io.containerd.runtime.v2.task
+========== VERIFY CONTAINERD SOCKET ==========
+PASS: Containerd socket available
+========== CREATE CORRECTED IMAGE HELPER ==========
+========== IMPORT TIGERA OPERATOR ==========
+Checking: quay.io/tigera/operator:v1.34.3
+PASS: Image already available: quay.io/tigera/operator:v1.34.3
+========== IMPORT KUBE-BENCH ==========
+Checking: docker.io/aquasec/kube-bench:v0.8.0
+PASS: Image already available: docker.io/aquasec/kube-bench:v0.8.0
+==============================================
+ RUNTIME IMAGE IMPORT REPAIR: PASS
+ BOTH REQUIRED IMAGES VERIFIED
+==============================================

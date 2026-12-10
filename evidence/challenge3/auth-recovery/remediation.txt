@@ -1,0 +1,28 @@
+Challenge 3.3: Incorrect-password verification failure.
+
+Investigation:
+Inspected PostgreSQL pg_hba_file_rules.
+Reproduced negative authentication test.
+Preserved original authentication configuration.
+
+Correction:
+Enforced SCRAM-SHA-256 for IPv4 and IPv6 loopback
+TCP authentication.
+Validated and reloaded pg_hba.conf without restarting
+the PostgreSQL instance.
+
+Verification:
+Administrator login succeeded.
+Incorrect password rejected.
+Valid Vault dynamic credential authenticated.
+
+Reproducibility:
+Added --auth-host=scram-sha-256 to PostgreSQL
+initialization arguments for future deployments.
+
+No credentials exported.
+No provider changes.
+No database recreation.
+
+The six-minute credential rotation and revocation
+test remains pending.

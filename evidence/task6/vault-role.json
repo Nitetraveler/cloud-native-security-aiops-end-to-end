@@ -1,0 +1,33 @@
+{
+  "request_id": "e0a7c921-dbe4-fffd-9a4c-78f0a334fad8",
+  "lease_id": "",
+  "lease_duration": 0,
+  "renewable": false,
+  "data": {
+    "alias_name_source": "serviceaccount_uid",
+    "bound_service_account_names": [
+      "shop-api"
+    ],
+    "bound_service_account_namespace_selector": "",
+    "bound_service_account_namespaces": [
+      "shop"
+    ],
+    "policies": [
+      "shop-api"
+    ],
+    "token_bound_cidrs": [],
+    "token_explicit_max_ttl": 0,
+    "token_max_ttl": 0,
+    "token_no_default_policy": false,
+    "token_num_uses": 0,
+    "token_period": 0,
+    "token_policies": [
+      "shop-api"
+    ],
+    "token_ttl": 3600,
+    "token_type": "default",
+    "ttl": 3600
+  },
+  "warnings": null,
+  "mount_type": "kubernetes"
+}

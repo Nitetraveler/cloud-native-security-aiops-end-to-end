@@ -1,0 +1,11 @@
+{
+  "name": "shop-api-59fcf7c9d-8956g",
+  "namespace": "shop",
+  "labels": {
+    "app": "shop-api",
+    "pod-template-hash": "59fcf7c9d",
+    "quarantine": "true"
+  },
+  "podIP": "10.42.200.160",
+  "phase": "Running"
+}

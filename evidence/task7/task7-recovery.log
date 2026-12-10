@@ -1,0 +1,242 @@
+==============================================
+ TASK 7.1 - FALCO COMPATIBILITY RECOVERY
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY PREVIOUS TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task6-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+PASS: evidence/task6-https-remediation.sha256
+========== PRESERVE ORIGINAL FAILURE EVIDENCE ==========
+PASS: Original Falco failure evidence preserved
+========== VERIFY REPLACEMENT CHART ==========
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "falcosecurity" chart repository
+Update Complete. ⎈Happy Helming!⎈
+apiVersion: v2
+appVersion: 0.45.2
+dependencies:
+- condition: falcosidekick.enabled
+  name: falcosidekick
+  repository: https://falcosecurity.github.io/charts
+  version: 0.14.*
+- condition: collectors.kubernetes.enabled
+  name: k8s-metacollector
+  repository: https://falcosecurity.github.io/charts
+  version: 0.3.*
+- condition: responseActions.enabled
+  name: falco-talon
+  repository: https://falcosecurity.github.io/charts
+  version: 0.4.*
+description: Falco
+home: https://falco.org
+icon: https://raw.githubusercontent.com/cncf/artwork/master/projects/falco/horizontal/color/falco-horizontal-color.svg
+keywords:
+- monitoring
+- security
+- alerting
+- metric
+- troubleshooting
+- run-time
+maintainers:
+- email: cncf-falco-dev@lists.cncf.io
+  name: The Falco Authors
+name: falco
+sources:
+- https://github.com/falcosecurity/falco
+version: 9.2.2
+
+========== MIGRATE FALCO CONFIGURATION ==========
+PASS: Modern eBPF driver preserved
+PASS: K3s CRI socket configured
+PASS: Original custom detection rule unchanged
+PASS: Original resource limits preserved
+========== RENDER REPLACEMENT CHART ==========
+========== DISCOVER REQUIRED IMAGES ==========
+docker.io/falcosecurity/falco:0.45.2
+docker.io/falcosecurity/falcoctl:0.14.3
+
+========== VERIFY DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   24G  4.9G  83% /
+========== PRELOAD REPLACEMENT IMAGES ==========
+Checking: docker.io/falcosecurity/falco:0.45.2
+0.45.2: Pulling from falcosecurity/falco
+e84dd7919c03: Pulling fs layer
+7e77629aa519: Pulling fs layer
+413b1e3d2c47: Pulling fs layer
+7a4877cecca8: Pulling fs layer
+82087d46dc9d: Pulling fs layer
+8693a2d13661: Pulling fs layer
+f53829540a90: Pulling fs layer
+324761fa1ddb: Pulling fs layer
+4c6b4e14ddc2: Pulling fs layer
+81aee3040b67: Pulling fs layer
+53abc9c20665: Pulling fs layer
+abb74b6a6318: Pulling fs layer
+450153d232c9: Pulling fs layer
+a03817227003: Pulling fs layer
+450153d232c9: Download complete
+e84dd7919c03: Download complete
+8693a2d13661: Download complete
+81aee3040b67: Download complete
+7e77629aa519: Download complete
+7a4877cecca8: Download complete
+82087d46dc9d: Download complete
+f53829540a90: Download complete
+4c6b4e14ddc2: Download complete
+f45642559cc7: Download complete
+324761fa1ddb: Download complete
+53abc9c20665: Download complete
+413b1e3d2c47: Download complete
+413b1e3d2c47: Pull complete
+abb74b6a6318: Download complete
+7a4877cecca8: Pull complete
+a03817227003: Download complete
+8693a2d13661: Pull complete
+82087d46dc9d: Pull complete
+f53829540a90: Pull complete
+324761fa1ddb: Pull complete
+81aee3040b67: Pull complete
+7e77629aa519: Pull complete
+4c6b4e14ddc2: Pull complete
+53abc9c20665: Pull complete
+450153d232c9: Pull complete
+abb74b6a6318: Pull complete
+a03817227003: Pull complete
+e84dd7919c03: Pull complete
+Digest: sha256:1562a643953f938e02f47319b5214d93a235f11f646d60e9b8a516fd5a64698e
+Status: Downloaded newer image for falcosecurity/falco:0.45.2
+docker.io/falcosecurity/falco:0.45.2
+unpacking docker.io/falcosecurity/falco:0.45.2 (sha256:27a94a2841d872ec5ff158f2c86a9d87b0b74503d0445d63cbd57d6d1545e102)...done
+PASS: Runtime image verified: docker.io/falcosecurity/falco:0.45.2
+Checking: docker.io/falcosecurity/falcoctl:0.14.3
+0.14.3: Pulling from falcosecurity/falcoctl
+31b720d12cab: Pulling fs layer
+9176fa1b4741: Pulling fs layer
+31b720d12cab: Download complete
+44136fa355b3: Already exists
+31b720d12cab: Pull complete
+fe28868f4781: Download complete
+9176fa1b4741: Download complete
+9176fa1b4741: Pull complete
+Digest: sha256:2230fb4802aafe09455b58d38f8f1faedd8f09f042e9a18fffd397e63488c023
+Status: Downloaded newer image for falcosecurity/falcoctl:0.14.3
+docker.io/falcosecurity/falcoctl:0.14.3
+unpacking docker.io/falcosecurity/falcoctl:0.14.3 (sha256:4e093b9533755c6a3fd4ed9ecac27578a2b5c265faea5aa1154ac7c6af1dd142)...done
+PASS: Runtime image verified: docker.io/falcosecurity/falcoctl:0.14.3
+PASS: Replacement images imported
+========== UPGRADE FALCO ONLY ==========
+Release "falco" has been upgraded. Happy Helming!
+NAME: falco
+LAST DEPLOYED: Thu Dec 10 18:03:40 2026
+NAMESPACE: falco
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+NOTES:
+Falco agents are spinning up on each node in your cluster. After a few
+seconds, they are going to start monitoring your containers looking for
+security issues.
+
+TIP:
+You can easily forward Falco events to Slack, Kafka, AWS Lambda and more with falcosidekick.
+Full list of outputs: https://github.com/falcosecurity/charts/tree/master/charts/falcosidekick.
+You can enable its deployment with `--set falcosidekick.enabled=true` or in your values.yaml.
+See: https://github.com/falcosecurity/charts/blob/master/charts/falcosidekick/values.yaml for configuration values.
+========== MONITOR LIVE ROLLOUT ==========
+
+Readiness check 1 of 60
+NAME          READY   STATUS        RESTARTS   AGE     IP              NODE                     NOMINATED NODE   READINESS GATES
+falco-p6zpd   1/2     Terminating   5          5m58s   10.42.200.161   k3d-aiops-sec-server-0   <none>           <none>
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   1         1         0       0            0           <none>          5m58s
+
+Readiness check 2 of 60
+NAME          READY   STATUS                  RESTARTS     AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+falco-w87q8   0/2     Init:CrashLoopBackOff   1 (2s ago)   5s    10.42.200.167   k3d-aiops-sec-server-0   <none>           <none>
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   1         1         0       1            0           <none>          6m3s
+
+Readiness check 3 of 60
+NAME          READY   STATUS                  RESTARTS     AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+falco-w87q8   0/2     Init:CrashLoopBackOff   1 (8s ago)   11s   10.42.200.167   k3d-aiops-sec-server-0   <none>           <none>
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   1         1         0       1            0           <none>          6m9s
+
+Readiness check 4 of 60
+NAME          READY   STATUS                  RESTARTS      AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+falco-w87q8   0/2     Init:CrashLoopBackOff   1 (13s ago)   16s   10.42.200.167   k3d-aiops-sec-server-0   <none>           <none>
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   1         1         0       1            0           <none>          6m14s
+
+Readiness check 5 of 60
+NAME          READY   STATUS     RESTARTS      AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+falco-w87q8   0/2     Init:0/1   2 (18s ago)   21s   10.42.200.167   k3d-aiops-sec-server-0   <none>           <none>
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   1         1         0       1            0           <none>          6m19s
+
+Readiness check 6 of 60
+NAME          READY   STATUS            RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+falco-w87q8   0/2     PodInitializing   0          27s   10.42.200.167   k3d-aiops-sec-server-0   <none>           <none>
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   1         1         0       1            0           <none>          6m25s
+
+Readiness check 7 of 60
+NAME          READY   STATUS    RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+falco-w87q8   2/2     Running   0          32s   10.42.200.167   k3d-aiops-sec-server-0   <none>           <none>
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   1         1         1       1            1           <none>          6m31s
+Falco DaemonSet is ready
+========== VERIFY FINAL DAEMONSET READINESS ==========
+daemon set "falco" successfully rolled out
+========== VERIFY FALCO STARTUP ==========
+Thu Dec 10 18:04:10 2026: Falco version: 0.45.2 (x86_64)
+Thu Dec 10 18:04:11 2026:    /etc/falco/rules.d/aiops-rules.yaml | schema validation: ok
+Thu Dec 10 18:04:11 2026: Opening 'syscall' source with modern BPF probe.
+true
+PASS: Custom rule loaded
+PASS: Modern eBPF sensor ready
+========== VERIFY EFFECTIVE RELEASE ==========
+NAME 	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART      	APP VERSION
+falco	falco    	2       	2026-12-10 18:03:40.607402017 +0000 UTC	deployed	falco-9.2.2	0.45.2     
+NAME          READY   STATUS    RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+falco-w87q8   2/2     Running   0          35s   10.42.200.167   k3d-aiops-sec-server-0   <none>           <none>
+========== VERIFY SECURE APPLICATION ==========
+deployment "shop-api" successfully rolled out
+true
+PASS: Secure application remains operational
+========== DOCUMENT VERSION DEVIATION ==========
+========== VERIFY PREVIOUS TASK INTEGRITY ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task6-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+PASS: evidence/task6-https-remediation.sha256
+========== VERIFY PROVIDER SERVICES ==========
+active
+active
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.5Gi       426Mi        10Mi       1.1Gi       1.2Gi
+Swap:          2.0Gi       1.2Gi       843Mi
+NAME                TYPE SIZE USED PRIO
+/swapfile-aiops-sec file   2G 1.2G   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   24G  4.3G  85% /
+==============================================
+ TASK 7.1 RECOVERY: PASS
+ FALCO UPGRADED TO 0.45.2
+ MODERN EBPF SENSOR READY
+ ORIGINAL CUSTOM RULE PRESERVED
+ ALL SIX PREVIOUS TASKS PRESERVED
+ READY FOR LIVE DETECTION TEST
+==============================================

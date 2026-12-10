@@ -1,0 +1,21 @@
+Initial failure: curl exit code 56.
+TLS handshake, HTTP 200 and JSON response succeeded.
+Content-Length header was missing.
+
+Application remediation:
+Added explicit Content-Length header.
+Rebuilt image and passed Trivy security gate.
+
+Deployment remediation:
+Original image import helper skipped an existing cached tag.
+Imported unique image shop/api:1.0.0-httpfix.
+Updated deployment through least-privilege CI identity.
+Verified running source checksum against patched source.
+Verified successful HTTPS response and Content-Length.
+
+Original validator tag shop/api:1.0.0 references patched image.
+Original Task 3 source and baseline evidence preserved.
+
+No TLS settings weakened.
+No NetworkPolicies modified.
+No admission controls disabled.

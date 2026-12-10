@@ -1,0 +1,66 @@
+[
+    {
+        "Id": "sha256:584eecdf4bd658ed82aa427d30b4c69d60240ca606e11455e81ff7db846d096d",
+        "RepoTags": [
+            "shop/api:1.0.0"
+        ],
+        "RepoDigests": [
+            "shop/api@sha256:584eecdf4bd658ed82aa427d30b4c69d60240ca606e11455e81ff7db846d096d"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-10T17:22:41.475134003Z",
+        "Config": {
+            "User": "10001:10001",
+            "ExposedPorts": {
+                "8443/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+            ],
+            "Cmd": [
+                "python",
+                "/app/app.py"
+            ],
+            "WorkingDir": "/app",
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 88446785,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:7900194cf2429d4e860306cd85f7b1d04154ef522ab603ff058bd8221b0cee62",
+                "sha256:b1d07135a35caf52a5885bc24fc29c61252d0dfed69d95d6a83cd0d044da492a",
+                "sha256:086c3201fefe3189b1341b4bf11680751615707a3dbe972f21600d13f3eef483",
+                "sha256:5dd5967e2532a2a96edf609efda928d63464ad0a7b80da47f6c4fdef56675004",
+                "sha256:e3f78641c070b3fc22a28280f6a3478842f49b5f89cdfb6fc99ae3946b635a1b",
+                "sha256:f46a18783b2a8a25a76cdda45df6fe51f2292294944a32de153697a6c67ba5dd",
+                "sha256:51c1a7e84c04912309e486bb0fea8163b9b24e5bb9fca0aa647ea613e62903db"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-10T17:22:42.367070539Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:584eecdf4bd658ed82aa427d30b4c69d60240ca606e11455e81ff7db846d096d",
+            "size": 1620,
+            "annotations": {
+                "config.digest": "sha256:4a5801c4ac0d46cd51be7d556358eb5a07f43410c586b099ff5b79016f433000"
+            }
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "ev266371i4au9ol3cy8m72i39",
+                    "CreatedAt": "2026-12-10T17:22:42.549923586Z"
+                }
+            ]
+        }
+    }
+]

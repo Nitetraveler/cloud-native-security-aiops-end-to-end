@@ -1,0 +1,5 @@
+NAME                                             READY   STATUS    RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+kyverno-admission-controller-776987899-c755p     1/1     Running   0          23s   10.42.200.138   k3d-aiops-sec-server-0   <none>           <none>
+kyverno-background-controller-86b9f95c96-7jmzd   1/1     Running   0          23s   10.42.200.137   k3d-aiops-sec-server-0   <none>           <none>
+kyverno-cleanup-controller-7bbfc97569-w4qtx      1/1     Running   0          23s   10.42.200.140   k3d-aiops-sec-server-0   <none>           <none>
+kyverno-reports-controller-665ccb5b65-q4lnm      1/1     Running   0          23s   10.42.200.139   k3d-aiops-sec-server-0   <none>           <none>

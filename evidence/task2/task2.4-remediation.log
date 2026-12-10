@@ -1,0 +1,85 @@
+==============================================
+ TASK 2.4 - LEAST PRIVILEGE IAM REMEDIATION
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY INSECURE BASELINE PRESERVED ==========
+PASS: Original baseline preserved
+========== REMOVE INSECURE IAM POLICY ==========
+PASS: Wildcard IAM policy removed
+========== IMPLEMENT LEAST PRIVILEGE ==========
+========== HARDEN S3 BUCKET ==========
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+========== DOCUMENT APPROVED EXCEPTIONS ==========
+========== RUN HARDENED CHECKOV SCAN ==========
+terraform scan results:
+
+Passed checks: 17, Failed checks: 0, Skipped checks: 0
+
+
+Checkov hardened exit code: 0
+PASS: Hardened Checkov security gate
+========== RUN HARDENED TFSEC SCAN ==========
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Results #1-2 HIGH IAM policy document uses sensitive action 's3:GetObject' on wildcarded resource '452a0e5f-c694-4515-b005-3ebe89f8c5c1/orders/*' (2 similar results)
+──────────────────────────────────────────────────────────────
+  iam_policy.tf:17
+──────────────────────────────────────────────────────────────
+    1    data "aws_iam_policy_document" "shop_api" {
+    .  
+   17  [     resources = ["${aws_s3_bucket.orders.arn}/orders/*"]
+   ..  
+   19    }
+──────────────────────────────────────────────────────────────
+  Individual Causes
+  - iam_policy.tf:1-19 (data.aws_iam_policy_document.shop_api) 2 instances
+──────────────────────────────────────────────────────────────
+          ID aws-iam-no-policy-wildcards
+      Impact Overly permissive policies may grant access to sensitive resources
+  Resolution Specify the exact permissions required, and to which resources they should apply instead of using wildcards.
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.6/checks/aws/iam/no-policy-wildcards/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document
+──────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             63.151µs
+  parsing              6.351013ms
+  adaptation           490.478µs
+  checks               40.771746ms
+  total                47.676388ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     11
+  files read           4
+
+  results
+  ──────────────────────────────────────────
+  passed               14
+  ignored              4
+  critical             0
+  high                 2
+  medium               0
+  low                  0
+
+  14 passed, 4 ignored, 2 potential problem(s) detected.
+
+tfsec hardened exit code: 1

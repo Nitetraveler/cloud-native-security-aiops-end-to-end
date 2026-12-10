@@ -1,0 +1,85 @@
+
+# Terraform runtime
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+
+# Credentials and runtime environments
+localstack.env
+.env
+.venv*/
+__pycache__/
+*.pem
+*.key
+*.kubeconfig
+
+# Installed binaries
+/bin/
+
+/tools/kyverno-kubectl/kubectl
+
+# AIOPS PUBLICATION SAFEGUARDS
+
+# Python environments and caches
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+
+# Downloaded executables
+/bin/
+/tools/kyverno-kubectl/kubectl
+
+# Terraform runtime and sensitive state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+tfplan
+crash.log
+crash.*.log
+
+# Private credentials and authentication
+.env
+.env.*
+*.key
+*.p12
+*.pfx
+*.jks
+*.pem
+*.kubeconfig
+kubeconfig
+.kube/
+.aws/
+.ssh/
+credentials
+credentials.json
+secrets.env
+db.env
+*.jwt
+*.token
+
+# Private backups
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.bak
+private/
+private-backup/
+runtime-backup/
+
+# Runtime process files
+*.pid
+*.sock
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store

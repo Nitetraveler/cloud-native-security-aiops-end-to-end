@@ -1,0 +1,14 @@
+apiVersion: projectcalico.org/v3
+kind: GlobalNetworkPolicy
+metadata:
+  name: aiops-quarantine-deny
+spec:
+  order: 10
+  selector: projectcalico.org/namespace == 'shop' && quarantine == 'true'
+  types:
+  - Ingress
+  - Egress
+  ingress:
+  - action: Deny
+  egress:
+  - action: Deny

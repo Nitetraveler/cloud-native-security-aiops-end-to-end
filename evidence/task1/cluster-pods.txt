@@ -1,0 +1,9 @@
+NAMESPACE         NAME                                       READY   STATUS    RESTARTS   AGE     IP              NODE                     NOMINATED NODE   READINESS GATES
+calico-system     calico-kube-controllers-5fbdbc7ccc-dhgqw   1/1     Running   0          66s     10.42.200.131   k3d-aiops-sec-server-0   <none>           <none>
+calico-system     calico-node-r4sfc                          1/1     Running   0          67s     172.18.0.2      k3d-aiops-sec-server-0   <none>           <none>
+calico-system     calico-typha-5c8497b75-99hlg               1/1     Running   0          67s     172.18.0.2      k3d-aiops-sec-server-0   <none>           <none>
+calico-system     csi-node-driver-6cjts                      2/2     Running   0          66s     10.42.200.129   k3d-aiops-sec-server-0   <none>           <none>
+kube-system       coredns-576bfc4dc7-mfrss                   1/1     Running   0          5m4s    10.42.200.132   k3d-aiops-sec-server-0   <none>           <none>
+kube-system       local-path-provisioner-6795b5f9d8-w9p6c    1/1     Running   0          5m4s    10.42.200.130   k3d-aiops-sec-server-0   <none>           <none>
+kube-system       metrics-server-557ff575fb-6ghm6            1/1     Running   0          5m4s    10.42.200.133   k3d-aiops-sec-server-0   <none>           <none>
+tigera-operator   tigera-operator-77f994b5bb-lnpc4           1/1     Running   0          4m20s   172.18.0.2      k3d-aiops-sec-server-0   <none>           <none>

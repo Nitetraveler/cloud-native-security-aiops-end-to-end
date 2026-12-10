@@ -1,0 +1,3 @@
+subject=CN = aiops-lab-root-ca
+X509v3 Basic Constraints: critical
+    CA:TRUE

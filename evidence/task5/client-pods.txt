@@ -1,0 +1,3 @@
+NAME             READY   STATUS    RESTARTS   AGE    IP              NODE                     NOMINATED NODE   READINESS GATES
+client-allowed   1/1     Running   0          104s   10.42.200.141   k3d-aiops-sec-server-0   <none>           <none>
+client-denied    1/1     Running   0          104s   10.42.200.142   k3d-aiops-sec-server-0   <none>           <none>

@@ -1,0 +1,57 @@
+==============================================
+ TASK 1.1 - CREATE LOCAL KUBERNETES CLOUD
+ Author: Tariq Hussain
+==============================================
+========== CREATE K3D CLUSTER ==========
+[36mINFO[0m[0000] Prep: Network                                
+[36mINFO[0m[0000] Created network 'k3d-aiops-sec'              
+[36mINFO[0m[0000] Created image volume k3d-aiops-sec-images    
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0001] Creating node 'k3d-aiops-sec-server-0'       
+[36mINFO[0m[0001] Pulling image 'ghcr.io/k3d-io/k3d-tools:5.7.4' 
+[36mINFO[0m[0001] Pulling image 'rancher/k3s:v1.30.4-k3s1'     
+[36mINFO[0m[0002] Starting node 'k3d-aiops-sec-tools'          
+[36mINFO[0m[0006] Creating LoadBalancer 'k3d-aiops-sec-serverlb' 
+[36mINFO[0m[0006] Pulling image 'ghcr.io/k3d-io/k3d-proxy:5.7.4' 
+[36mINFO[0m[0009] Using the k3d-tools node to gather environment information 
+[36mINFO[0m[0009] HostIP: using network gateway 172.18.0.1 address 
+[36mINFO[0m[0009] Starting cluster 'aiops-sec'                 
+[36mINFO[0m[0009] Starting servers...                          
+[36mINFO[0m[0009] Starting node 'k3d-aiops-sec-server-0'       
+[36mINFO[0m[0015] All agents already running.                  
+[36mINFO[0m[0015] Starting helpers...                          
+[36mINFO[0m[0016] Starting node 'k3d-aiops-sec-serverlb'       
+[36mINFO[0m[0022] Injecting records for hostAliases (incl. host.k3d.internal) and for 2 network members into CoreDNS configmap... 
+[36mINFO[0m[0024] Cluster 'aiops-sec' created successfully!    
+[36mINFO[0m[0024] You can now use it like this:                
+export KUBECONFIG=$(k3d kubeconfig write aiops-sec)
+kubectl cluster-info
+========== CREATE ISOLATED KUBECONFIG ==========
+========== VERIFY LAB CONTEXT ==========
+k3d-aiops-sec
+PASS: Isolated Kubernetes context
+========== VERIFY API SERVER ==========
+ok
+========== VERIFY NODE ==========
+NAME                     STATUS     ROLES                  AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION   CONTAINER-RUNTIME
+k3d-aiops-sec-server-0   NotReady   control-plane,master   11s   v1.30.4+k3s1   172.18.0.2    <none>        K3s v1.30.4+k3s1   7.0.0-1014-aws   containerd://1.7.20-k3s1
+========== VERIFY CLUSTER CONTAINERS ==========
+NAME        SERVERS   AGENTS   LOADBALANCER
+aiops-sec   1/1       0/0      true
+CONTAINER ID   IMAGE                            COMMAND                  CREATED          STATUS          PORTS                              NAMES
+a2a207b1951b   ghcr.io/k3d-io/k3d-proxy:5.7.4   "/bin/sh -c nginx-pr…"   19 seconds ago   Up 12 seconds   80/tcp, 127.0.0.1:6445->6443/tcp   k3d-aiops-sec-serverlb
+ba423aea9957   rancher/k3s:v1.30.4-k3s1         "/bin/k3d-entrypoint…"   23 seconds ago   Up 18 seconds                                      k3d-aiops-sec-server-0
+========== VERIFY PROVIDER SERVICES ==========
+active
+active
+========== AVAILABLE RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.8Gi       219Mi        13Mi       2.0Gi       2.0Gi
+Swap:          2.0Gi       9.5Mi       2.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   14G   15G  48% /
+==============================================
+ TASK 1.1: PASS
+ KUBERNETES API OPERATIONAL
+ READY FOR CALICO INSTALLATION
+==============================================

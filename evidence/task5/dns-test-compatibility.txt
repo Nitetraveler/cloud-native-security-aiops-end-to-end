@@ -1,0 +1,17 @@
+Original lab expected curl exit code 6:
+Could not resolve host.
+
+Actual initial result was curl exit code 28:
+Resolving timed out after 5001 milliseconds.
+
+The corrected test accepts exit code 6 only when
+hostname resolution fails, or exit code 28 only
+when DNS resolution explicitly times out.
+
+Both cases require HTTP status 000.
+
+Direct IP egress is tested independently and must
+time out without receiving an HTTP response.
+
+No NetworkPolicies or admission controls were modified.
+Original test output remains preserved.

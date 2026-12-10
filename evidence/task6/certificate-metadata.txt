@@ -1,0 +1,9 @@
+subject=CN = shop-api.shop.svc
+issuer=CN = aiops-lab-root-ca
+notBefore=Dec 10 17:45:04 2026 GMT
+notAfter=Mar 10 17:45:04 2027 GMT
+sha256 Fingerprint=24:86:DC:57:46:74:B8:BE:0C:F6:81:9C:DF:CB:DB:4E:98:9F:32:1B:38:6B:04:44:30:D6:E9:07:03:42:8C:5E
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name: 
+    DNS:shop-api, DNS:shop-api.shop.svc, DNS:shop-api.shop.svc.cluster.local

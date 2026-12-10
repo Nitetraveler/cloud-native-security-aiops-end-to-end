@@ -1,0 +1,26 @@
+{
+  "training_windows": 2090,
+  "attack_windows": 4,
+  "flagged_training_windows": 10,
+  "attack_windows_in_top5": 3,
+  "recall": 1.0,
+  "precision": 0.4,
+  "n_estimators": 300,
+  "contamination": 0.005,
+  "random_state": 42,
+  "features": [
+    "n_events",
+    "n_rules",
+    "n_procs",
+    "max_prio",
+    "n_shell",
+    "n_secret",
+    "night"
+  ],
+  "window_minutes": 5,
+  "attack_labels_used_as_features": false,
+  "evaluation_scope": "training-week",
+  "live_events": 6,
+  "live_windows": 1,
+  "live_flagged_windows": 1
+}

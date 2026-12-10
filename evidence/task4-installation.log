@@ -1,0 +1,143 @@
+==============================================
+ TASK 4.1 - 4.2 RBAC AND GATEKEEPER
+ Author: Tariq Hussain
+==============================================
+========== VERIFY PREVIOUS TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== CREATE LEAST PRIVILEGE RBAC ==========
+namespace/shop created
+serviceaccount/shop-api created
+serviceaccount/ci-deployer created
+role.rbac.authorization.k8s.io/shop-deployer created
+rolebinding.rbac.authorization.k8s.io/shop-deployer created
+========== VERIFY EFFECTIVE RBAC PERMISSIONS ==========
+system:serviceaccount:shop:ci-deployer create deployments -n shop expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer patch deployments -n shop  expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer create services -n shop    expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer create configmaps -n shop  expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer get pods -n shop           expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer get pods --subresource=log -n shop expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer get secrets -n shop        expected=no actual=no
+system:serviceaccount:shop:ci-deployer create pods --subresource=exec -n shop expected=no actual=no
+system:serviceaccount:shop:ci-deployer create rolebindings -n shop expected=no actual=no
+system:serviceaccount:shop:ci-deployer delete deployments -n shop expected=no actual=no
+system:serviceaccount:shop:ci-deployer create deployments -n default expected=no actual=no
+system:serviceaccount:shop:shop-api get secrets -n shop           expected=no actual=no
+system:serviceaccount:shop:shop-api list pods -n shop             expected=no actual=no
+system:serviceaccount:shop:shop-api create deployments -n shop    expected=no actual=no
+PASS: All 14 RBAC permission checks
+========== DOWNLOAD GATEKEEPER V3.17.1 ==========
+========== DISCOVER GATEKEEPER IMAGES ==========
+openpolicyagent/gatekeeper:v3.17.1
+========== PRELOAD GATEKEEPER IMAGES ==========
+Checking: openpolicyagent/gatekeeper:v3.17.1
+v3.17.1: Pulling from openpolicyagent/gatekeeper
+a85ce7502e1a: Pulling fs layer
+33e068de2649: Pulling fs layer
+356671ddd330: Pulling fs layer
+e8d9a567199d: Pulling fs layer
+5664b15f108b: Pulling fs layer
+058cf3d8c2ba: Pulling fs layer
+27be814a09eb: Pulling fs layer
+4aa0ea1413d3: Pulling fs layer
+b6824ed73363: Pulling fs layer
+da7816fa955e: Pulling fs layer
+9aee425378d2: Pulling fs layer
+7c12895b777b: Pulling fs layer
+a85ce7502e1a: Download complete
+33e068de2649: Download complete
+e8d9a567199d: Download complete
+27be814a09eb: Download complete
+7c12895b777b: Download complete
+4aa0ea1413d3: Download complete
+da7816fa955e: Download complete
+b6824ed73363: Download complete
+5664b15f108b: Download complete
+058cf3d8c2ba: Download complete
+9aee425378d2: Download complete
+a85ce7502e1a: Pull complete
+0c6d13638ac9: Download complete
+e8d9a567199d: Pull complete
+ecb134d5bef7: Download complete
+48582e6585ef: Download complete
+058cf3d8c2ba: Pull complete
+7c12895b777b: Pull complete
+b6824ed73363: Pull complete
+33e068de2649: Pull complete
+27be814a09eb: Pull complete
+5664b15f108b: Pull complete
+356671ddd330: Download complete
+4aa0ea1413d3: Pull complete
+da7816fa955e: Pull complete
+9aee425378d2: Pull complete
+356671ddd330: Pull complete
+Digest: sha256:b7b4d7cfdd52c877267dac0824977eaf289fd4640b9bd530e7fc742c6d6e5cc0
+Status: Downloaded newer image for openpolicyagent/gatekeeper:v3.17.1
+docker.io/openpolicyagent/gatekeeper:v3.17.1
+unpacking docker.io/openpolicyagent/gatekeeper:v3.17.1 (sha256:57dee5ed7d56526a34b36a29a56ea85a50b00d39ebca256a9e5379f50de420f7)...done
+PASS: Runtime image verified: openpolicyagent/gatekeeper:v3.17.1
+========== INSTALL GATEKEEPER ==========
+namespace/gatekeeper-system serverside-applied
+resourcequota/gatekeeper-critical-pods serverside-applied
+customresourcedefinition.apiextensions.k8s.io/assign.mutations.gatekeeper.sh serverside-applied
+customresourcedefinition.apiextensions.k8s.io/assignimage.mutations.gatekeeper.sh serverside-applied
+customresourcedefinition.apiextensions.k8s.io/assignmetadata.mutations.gatekeeper.sh serverside-applied
+customresourcedefinition.apiextensions.k8s.io/configs.config.gatekeeper.sh serverside-applied
+customresourcedefinition.apiextensions.k8s.io/constraintpodstatuses.status.gatekeeper.sh serverside-applied
+customresourcedefinition.apiextensions.k8s.io/constrainttemplatepodstatuses.status.gatekeeper.sh serverside-applied
+customresourcedefinition.apiextensions.k8s.io/constrainttemplates.templates.gatekeeper.sh serverside-applied
+customresourcedefinition.apiextensions.k8s.io/expansiontemplate.expansion.gatekeeper.sh serverside-applied
+customresourcedefinition.apiextensions.k8s.io/expansiontemplatepodstatuses.status.gatekeeper.sh serverside-applied
+customresourcedefinition.apiextensions.k8s.io/modifyset.mutations.gatekeeper.sh serverside-applied
+customresourcedefinition.apiextensions.k8s.io/mutatorpodstatuses.status.gatekeeper.sh serverside-applied
+customresourcedefinition.apiextensions.k8s.io/providers.externaldata.gatekeeper.sh serverside-applied
+customresourcedefinition.apiextensions.k8s.io/syncsets.syncset.gatekeeper.sh serverside-applied
+serviceaccount/gatekeeper-admin serverside-applied
+role.rbac.authorization.k8s.io/gatekeeper-manager-role serverside-applied
+clusterrole.rbac.authorization.k8s.io/gatekeeper-manager-role serverside-applied
+rolebinding.rbac.authorization.k8s.io/gatekeeper-manager-rolebinding serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/gatekeeper-manager-rolebinding serverside-applied
+secret/gatekeeper-webhook-server-cert serverside-applied
+service/gatekeeper-webhook-service serverside-applied
+deployment.apps/gatekeeper-audit serverside-applied
+deployment.apps/gatekeeper-controller-manager serverside-applied
+poddisruptionbudget.policy/gatekeeper-controller-manager serverside-applied
+mutatingwebhookconfiguration.admissionregistration.k8s.io/gatekeeper-mutating-webhook-configuration serverside-applied
+validatingwebhookconfiguration.admissionregistration.k8s.io/gatekeeper-validating-webhook-configuration serverside-applied
+========== SCALE FOR SINGLE-NODE LAB ==========
+deployment.apps/gatekeeper-controller-manager scaled
+========== VERIFY ADMISSION CONTROLLER ==========
+Waiting for deployment "gatekeeper-controller-manager" rollout to finish: 0 of 3 updated replicas are available...
+Waiting for deployment "gatekeeper-controller-manager" rollout to finish: 0 of 1 updated replicas are available...
+deployment "gatekeeper-controller-manager" successfully rolled out
+========== VERIFY AUDIT CONTROLLER ==========
+Waiting for deployment "gatekeeper-audit" rollout to finish: 0 of 1 updated replicas are available...
+deployment "gatekeeper-audit" successfully rolled out
+========== VERIFY TEMPLATE API ==========
+customresourcedefinition.apiextensions.k8s.io/constrainttemplates.templates.gatekeeper.sh condition met
+========== VERIFY GATEKEEPER STATUS ==========
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+gatekeeper-audit                1/1     1            1           27s
+gatekeeper-controller-manager   1/1     1            1           27s
+NAME                                             READY   STATUS    RESTARTS      AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+gatekeeper-audit-c794d5f69-nk9mz                 1/1     Running   2 (22s ago)   27s   10.42.200.135   k3d-aiops-sec-server-0   <none>           <none>
+gatekeeper-controller-manager-865cc64485-ghhdc   1/1     Running   0             27s   10.42.200.136   k3d-aiops-sec-server-0   <none>           <none>
+gatekeeper-validating-webhook-configuration   2          27s
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.0Gi       182Mi        11Mi       1.9Gi       1.7Gi
+Swap:          2.0Gi       1.0Gi       1.0Gi
+NAME                TYPE SIZE    USED PRIO
+/swapfile-aiops-sec file   2G 1020.5M   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   19G  9.3G  68% /
+==============================================
+ TASK 4.1 - 4.2: PASS
+ LEAST PRIVILEGE RBAC VERIFIED
+ ALL 14 PERMISSION TESTS PASSED
+ GATEKEEPER ADMISSION OPERATIONAL
+ GATEKEEPER AUDIT OPERATIONAL
+==============================================

@@ -1,0 +1,2 @@
+NAME 	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART      	APP VERSION
+falco	falco    	2       	2026-12-10 18:03:40.607402017 +0000 UTC	deployed	falco-9.2.2	0.45.2     

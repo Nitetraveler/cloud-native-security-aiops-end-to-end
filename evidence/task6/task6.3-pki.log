@@ -1,0 +1,264 @@
+==============================================
+ TASK 6.3 - PRIVATE CA AND TLS CERTIFICATES
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY PREVIOUS TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== DOWNLOAD PINNED CERT-MANAGER RELEASE ==========
+========== DISCOVER REQUIRED IMAGES ==========
+quay.io/jetstack/cert-manager-cainjector:v1.15.3
+quay.io/jetstack/cert-manager-controller:v1.15.3
+quay.io/jetstack/cert-manager-webhook:v1.15.3
+
+========== PRELOAD CERT-MANAGER IMAGES ==========
+Checking: quay.io/jetstack/cert-manager-cainjector:v1.15.3
+v1.15.3: Pulling from jetstack/cert-manager-cainjector
+2bdf44d7aa71: Pulling fs layer
+b40161cd83fc: Pulling fs layer
+286c61c9a31a: Pulling fs layer
+3f4e2c586348: Pulling fs layer
+7fce71279726: Pulling fs layer
+80a8c047508a: Pulling fs layer
+452e9eed7ecf: Pulling fs layer
+b3c96d508c5e: Pulling fs layer
+0f8b424aa0b9: Pulling fs layer
+ed2df45d2398: Pulling fs layer
+d557676654e5: Pulling fs layer
+c8022d07192e: Pulling fs layer
+d858cbc252ad: Pulling fs layer
+1069fc2daed1: Pulling fs layer
+b40161cd83fc: Download complete
+286c61c9a31a: Download complete
+3f4e2c586348: Download complete
+80a8c047508a: Download complete
+452e9eed7ecf: Download complete
+1069fc2daed1: Download complete
+2bdf44d7aa71: Download complete
+286c61c9a31a: Pull complete
+2bdf44d7aa71: Pull complete
+0f8b424aa0b9: Download complete
+ed2df45d2398: Download complete
+d557676654e5: Download complete
+c8022d07192e: Download complete
+d858cbc252ad: Download complete
+7fce71279726: Download complete
+b3c96d508c5e: Download complete
+452e9eed7ecf: Pull complete
+0f8b424aa0b9: Pull complete
+d557676654e5: Pull complete
+c8022d07192e: Pull complete
+d858cbc252ad: Pull complete
+b40161cd83fc: Pull complete
+3f4e2c586348: Pull complete
+80a8c047508a: Pull complete
+1069fc2daed1: Pull complete
+b3c96d508c5e: Pull complete
+ed2df45d2398: Pull complete
+7fce71279726: Pull complete
+Digest: sha256:e0ce8ae280c8d7263663b6a6d3ea5e122632936cde9bdd5321cf7109199f51aa
+Status: Downloaded newer image for quay.io/jetstack/cert-manager-cainjector:v1.15.3
+quay.io/jetstack/cert-manager-cainjector:v1.15.3
+unpacking quay.io/jetstack/cert-manager-cainjector:v1.15.3 (sha256:6802c6afea2da91f5782880b79008179bb98147a23ce00f3cab5ba799807b5d6)...done
+PASS: Runtime image verified: quay.io/jetstack/cert-manager-cainjector:v1.15.3
+Checking: quay.io/jetstack/cert-manager-controller:v1.15.3
+v1.15.3: Pulling from jetstack/cert-manager-controller
+2bdf44d7aa71: Pulling fs layer
+452e9eed7ecf: Pulling fs layer
+286c61c9a31a: Pulling fs layer
+125dfaa3b67f: Pulling fs layer
+1069fc2daed1: Pulling fs layer
+0f8b424aa0b9: Pulling fs layer
+d557676654e5: Pulling fs layer
+c8022d07192e: Pulling fs layer
+b40161cd83fc: Pulling fs layer
+d858cbc252ad: Pulling fs layer
+3f4e2c586348: Pulling fs layer
+80a8c047508a: Pulling fs layer
+b93243da306f: Pulling fs layer
+55c474d9ba7d: Pulling fs layer
+0f8b424aa0b9: Already exists
+80a8c047508a: Already exists
+2bdf44d7aa71: Already exists
+452e9eed7ecf: Already exists
+286c61c9a31a: Already exists
+d557676654e5: Already exists
+3f4e2c586348: Already exists
+c8022d07192e: Already exists
+d858cbc252ad: Already exists
+b40161cd83fc: Already exists
+125dfaa3b67f: Download complete
+1069fc2daed1: Already exists
+55c474d9ba7d: Download complete
+b93243da306f: Download complete
+b93243da306f: Pull complete
+125dfaa3b67f: Pull complete
+55c474d9ba7d: Pull complete
+Digest: sha256:eee34b3de2dd63f7e5ac459fc2d407662d433fd267d574557b76ee3c7d4bc44f
+Status: Downloaded newer image for quay.io/jetstack/cert-manager-controller:v1.15.3
+quay.io/jetstack/cert-manager-controller:v1.15.3
+unpacking quay.io/jetstack/cert-manager-controller:v1.15.3 (sha256:631ba2b3bf7be0bd0d446b8bfcbeb56f8fe735cd02a267567a8d94682d03165b)...done
+PASS: Runtime image verified: quay.io/jetstack/cert-manager-controller:v1.15.3
+Checking: quay.io/jetstack/cert-manager-webhook:v1.15.3
+v1.15.3: Pulling from jetstack/cert-manager-webhook
+e543f6606bf8: Pulling fs layer
+286c61c9a31a: Pulling fs layer
+d858cbc252ad: Pulling fs layer
+2bdf44d7aa71: Pulling fs layer
+452e9eed7ecf: Pulling fs layer
+0f8b424aa0b9: Pulling fs layer
+d557676654e5: Pulling fs layer
+c8022d07192e: Pulling fs layer
+3f4e2c586348: Pulling fs layer
+1069fc2daed1: Pulling fs layer
+b40161cd83fc: Pulling fs layer
+39143c592545: Pulling fs layer
+80a8c047508a: Pulling fs layer
+810e03603a78: Pulling fs layer
+1069fc2daed1: Already exists
+b40161cd83fc: Already exists
+d858cbc252ad: Already exists
+0f8b424aa0b9: Already exists
+d557676654e5: Already exists
+3f4e2c586348: Already exists
+80a8c047508a: Already exists
+286c61c9a31a: Already exists
+2bdf44d7aa71: Already exists
+452e9eed7ecf: Already exists
+c8022d07192e: Already exists
+810e03603a78: Download complete
+e543f6606bf8: Download complete
+39143c592545: Download complete
+39143c592545: Pull complete
+810e03603a78: Pull complete
+e543f6606bf8: Pull complete
+Digest: sha256:fdcb9ac4963fa1bb0c9d7cad38f0ba2c65328aa436f8653c998594d936a96488
+Status: Downloaded newer image for quay.io/jetstack/cert-manager-webhook:v1.15.3
+quay.io/jetstack/cert-manager-webhook:v1.15.3
+unpacking quay.io/jetstack/cert-manager-webhook:v1.15.3 (sha256:373e3acd7b96c87a574f9234bb4fbfd576e3205c502d6da5dade41165c9dc828)...done
+PASS: Runtime image verified: quay.io/jetstack/cert-manager-webhook:v1.15.3
+========== INSTALL CERT-MANAGER ==========
+namespace/cert-manager serverside-applied
+customresourcedefinition.apiextensions.k8s.io/certificaterequests.cert-manager.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/certificates.cert-manager.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/challenges.acme.cert-manager.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/clusterissuers.cert-manager.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/issuers.cert-manager.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/orders.acme.cert-manager.io serverside-applied
+serviceaccount/cert-manager-cainjector serverside-applied
+serviceaccount/cert-manager serverside-applied
+serviceaccount/cert-manager-webhook serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-cainjector serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-issuers serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-clusterissuers serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-certificates serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-orders serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-challenges serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-ingress-shim serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-cluster-view serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-view serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-edit serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-approve:cert-manager-io serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-controller-certificatesigningrequests serverside-applied
+clusterrole.rbac.authorization.k8s.io/cert-manager-webhook:subjectaccessreviews serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-cainjector serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-issuers serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-clusterissuers serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-certificates serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-orders serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-challenges serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-ingress-shim serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-approve:cert-manager-io serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-certificatesigningrequests serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/cert-manager-webhook:subjectaccessreviews serverside-applied
+role.rbac.authorization.k8s.io/cert-manager-cainjector:leaderelection serverside-applied
+role.rbac.authorization.k8s.io/cert-manager:leaderelection serverside-applied
+role.rbac.authorization.k8s.io/cert-manager-webhook:dynamic-serving serverside-applied
+rolebinding.rbac.authorization.k8s.io/cert-manager-cainjector:leaderelection serverside-applied
+rolebinding.rbac.authorization.k8s.io/cert-manager:leaderelection serverside-applied
+rolebinding.rbac.authorization.k8s.io/cert-manager-webhook:dynamic-serving serverside-applied
+service/cert-manager serverside-applied
+service/cert-manager-webhook serverside-applied
+deployment.apps/cert-manager-cainjector serverside-applied
+deployment.apps/cert-manager serverside-applied
+deployment.apps/cert-manager-webhook serverside-applied
+mutatingwebhookconfiguration.admissionregistration.k8s.io/cert-manager-webhook serverside-applied
+validatingwebhookconfiguration.admissionregistration.k8s.io/cert-manager-webhook serverside-applied
+========== VERIFY ALL THREE CONTROLLERS ==========
+Waiting for deployment spec update to be observed...
+Waiting for deployment "cert-manager" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "cert-manager" rollout to finish: 0 of 1 updated replicas are available...
+deployment "cert-manager" successfully rolled out
+PASS: cert-manager
+deployment "cert-manager-cainjector" successfully rolled out
+PASS: cert-manager-cainjector
+Waiting for deployment "cert-manager-webhook" rollout to finish: 0 of 1 updated replicas are available...
+deployment "cert-manager-webhook" successfully rolled out
+PASS: cert-manager-webhook
+NAME                                       READY   STATUS    RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+cert-manager-756d54fb98-982hf              1/1     Running   0          11s   10.42.200.150   k3d-aiops-sec-server-0   <none>           <none>
+cert-manager-cainjector-7d96c69dbf-7m7fk   1/1     Running   0          11s   10.42.200.151   k3d-aiops-sec-server-0   <none>           <none>
+cert-manager-webhook-778c78f68c-td6dt      1/1     Running   0          11s   10.42.200.152   k3d-aiops-sec-server-0   <none>           <none>
+========== CREATE PRIVATE CA AND SERVER CERTIFICATE ==========
+========== WAIT FOR CERT-MANAGER WEBHOOK ==========
+clusterissuer.cert-manager.io/selfsigned-bootstrap created (server dry run)
+certificate.cert-manager.io/aiops-root-ca created (server dry run)
+clusterissuer.cert-manager.io/aiops-ca created (server dry run)
+certificate.cert-manager.io/shop-api-tls created (server dry run)
+clusterissuer.cert-manager.io/selfsigned-bootstrap created
+certificate.cert-manager.io/aiops-root-ca created
+clusterissuer.cert-manager.io/aiops-ca created
+certificate.cert-manager.io/shop-api-tls created
+========== VERIFY ROOT CERTIFICATE ==========
+certificate.cert-manager.io/aiops-root-ca condition met
+========== VERIFY PRIVATE CA ISSUER ==========
+clusterissuer.cert-manager.io/aiops-ca condition met
+========== VERIFY SERVER CERTIFICATE ==========
+certificate.cert-manager.io/shop-api-tls condition met
+NAME                   READY   AGE
+aiops-ca               True    6s
+selfsigned-bootstrap   True    6s
+NAMESPACE      NAME            READY   SECRET          AGE
+cert-manager   aiops-root-ca   True    aiops-root-ca   6s
+shop           shop-api-tls    True    shop-api-tls    6s
+========== EXPORT PUBLIC CERTIFICATES ONLY ==========
+========== VERIFY CERTIFICATE TRUST CHAIN ==========
+k8s/pki/tls.crt: OK
+========== INSPECT CERTIFICATE METADATA ==========
+subject=CN = shop-api.shop.svc
+issuer=CN = aiops-lab-root-ca
+notBefore=Dec 10 17:45:04 2026 GMT
+notAfter=Mar 10 17:45:04 2027 GMT
+sha256 Fingerprint=24:86:DC:57:46:74:B8:BE:0C:F6:81:9C:DF:CB:DB:4E:98:9F:32:1B:38:6B:04:44:30:D6:E9:07:03:42:8C:5E
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name: 
+    DNS:shop-api, DNS:shop-api.shop.svc, DNS:shop-api.shop.svc.cluster.local
+subject=CN = aiops-lab-root-ca
+X509v3 Basic Constraints: critical
+    CA:TRUE
+Certificate will not expire
+PASS: Private CA and certificate chain verified
+PASS: TLS hostname verified
+PASS: Private keys not exported
+========== VERIFY AVAILABLE RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.4Gi       158Mi        11Mi       1.5Gi       1.3Gi
+Swap:          2.0Gi       1.2Gi       813Mi
+NAME                TYPE SIZE USED PRIO
+/swapfile-aiops-sec file   2G 1.2G   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   23G  5.6G  81% /
+==============================================
+ TASK 6.3: PASS
+ CERT-MANAGER OPERATIONAL
+ PRIVATE CA CREATED
+ HTTPS CERTIFICATE ISSUED
+ CERTIFICATE TRUST CHAIN VERIFIED
+ READY FOR NETWORK POLICIES
+==============================================

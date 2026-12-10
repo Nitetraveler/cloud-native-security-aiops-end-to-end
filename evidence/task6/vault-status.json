@@ -1,0 +1,18 @@
+{
+  "type": "shamir",
+  "initialized": true,
+  "sealed": false,
+  "t": 1,
+  "n": 1,
+  "progress": 0,
+  "nonce": "",
+  "version": "1.17.2",
+  "build_date": "2024-07-05T15:19:12Z",
+  "migration": false,
+  "cluster_name": "vault-cluster-14455b7b",
+  "cluster_id": "e1ce3452-aaca-0314-2621-a743465a3045",
+  "recovery_seal": false,
+  "storage_type": "inmem",
+  "ha_enabled": false,
+  "active_time": "0001-01-01T00:00:00Z"
+}

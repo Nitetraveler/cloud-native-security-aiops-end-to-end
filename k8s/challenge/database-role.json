@@ -1,0 +1,16 @@
+{
+  "db_name": "shop-postgres",
+  "default_ttl": "5m",
+  "max_ttl": "5m",
+  "creation_statements": [
+    "CREATE ROLE \"{{name}}\" WITH LOGIN PASSWORD '{{password}}' VALID UNTIL '{{expiration}}';",
+    "GRANT CONNECT ON DATABASE shopdb TO \"{{name}}\";"
+  ],
+  "renew_statements": [
+    "ALTER ROLE \"{{name}}\" VALID UNTIL '{{expiration}}';"
+  ],
+  "revocation_statements": [
+    "REVOKE CONNECT ON DATABASE shopdb FROM \"{{name}}\";",
+    "DROP ROLE IF EXISTS \"{{name}}\";"
+  ]
+}

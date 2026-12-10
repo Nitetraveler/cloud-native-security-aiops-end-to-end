@@ -1,0 +1,19 @@
+server:
+  dev:
+    enabled: true
+    devRootToken: root
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+
+injector:
+  enabled: true
+  replicas: 1
+  agentDefaults:
+    cpuLimit: "250m"
+    cpuRequest: "50m"
+    memLimit: "128Mi"
+    memRequest: "64Mi"

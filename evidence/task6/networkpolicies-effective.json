@@ -1,0 +1,196 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "NetworkPolicy",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"NetworkPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"allow-dns-egress\",\"namespace\":\"shop\"},\"spec\":{\"egress\":[{\"ports\":[{\"port\":53,\"protocol\":\"UDP\"},{\"port\":53,\"protocol\":\"TCP\"}],\"to\":[{\"namespaceSelector\":{\"matchLabels\":{\"kubernetes.io/metadata.name\":\"kube-system\"}},\"podSelector\":{\"matchLabels\":{\"k8s-app\":\"kube-dns\"}}}]}],\"podSelector\":{},\"policyTypes\":[\"Egress\"]}}\n"
+                },
+                "creationTimestamp": "2026-12-10T17:47:27Z",
+                "generation": 1,
+                "name": "allow-dns-egress",
+                "namespace": "shop",
+                "resourceVersion": "5828",
+                "uid": "75de60a5-054d-45b1-919b-4cd493ef138c"
+            },
+            "spec": {
+                "egress": [
+                    {
+                        "ports": [
+                            {
+                                "port": 53,
+                                "protocol": "UDP"
+                            },
+                            {
+                                "port": 53,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "to": [
+                            {
+                                "namespaceSelector": {
+                                    "matchLabels": {
+                                        "kubernetes.io/metadata.name": "kube-system"
+                                    }
+                                },
+                                "podSelector": {
+                                    "matchLabels": {
+                                        "k8s-app": "kube-dns"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "podSelector": {},
+                "policyTypes": [
+                    "Egress"
+                ]
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "NetworkPolicy",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"NetworkPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"clients-to-shop-api\",\"namespace\":\"shop\"},\"spec\":{\"egress\":[{\"ports\":[{\"port\":8443,\"protocol\":\"TCP\"}],\"to\":[{\"podSelector\":{\"matchLabels\":{\"app\":\"shop-api\"}}}]}],\"podSelector\":{\"matchLabels\":{\"access\":\"shop-api\"}},\"policyTypes\":[\"Egress\"]}}\n"
+                },
+                "creationTimestamp": "2026-12-10T17:47:27Z",
+                "generation": 1,
+                "name": "clients-to-shop-api",
+                "namespace": "shop",
+                "resourceVersion": "5831",
+                "uid": "eaf1001b-f743-4348-8b83-d6b9cb498657"
+            },
+            "spec": {
+                "egress": [
+                    {
+                        "ports": [
+                            {
+                                "port": 8443,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "to": [
+                            {
+                                "podSelector": {
+                                    "matchLabels": {
+                                        "app": "shop-api"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "podSelector": {
+                    "matchLabels": {
+                        "access": "shop-api"
+                    }
+                },
+                "policyTypes": [
+                    "Egress"
+                ]
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "NetworkPolicy",
+            "metadata": {
+                "creationTimestamp": "2026-12-10T17:34:44Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "kyverno",
+                    "generate.kyverno.io/policy-name": "generate-default-deny",
+                    "generate.kyverno.io/policy-namespace": "",
+                    "generate.kyverno.io/rule-name": "default-deny-all",
+                    "generate.kyverno.io/trigger-group": "",
+                    "generate.kyverno.io/trigger-kind": "Namespace",
+                    "generate.kyverno.io/trigger-namespace": "",
+                    "generate.kyverno.io/trigger-uid": "1bbc7478-26f4-4736-96a2-632def36e4c6",
+                    "generate.kyverno.io/trigger-version": "v1"
+                },
+                "name": "default-deny-all",
+                "namespace": "shop",
+                "resourceVersion": "3135",
+                "uid": "ca3d6926-2418-4a2f-9955-c45e4109c79a"
+            },
+            "spec": {
+                "podSelector": {},
+                "policyTypes": [
+                    "Ingress",
+                    "Egress"
+                ]
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "NetworkPolicy",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"NetworkPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"shop-api-flows\",\"namespace\":\"shop\"},\"spec\":{\"egress\":[{\"ports\":[{\"port\":8200,\"protocol\":\"TCP\"}],\"to\":[{\"namespaceSelector\":{\"matchLabels\":{\"kubernetes.io/metadata.name\":\"vault\"}}}]}],\"ingress\":[{\"from\":[{\"podSelector\":{\"matchLabels\":{\"access\":\"shop-api\"}}}],\"ports\":[{\"port\":8443,\"protocol\":\"TCP\"}]}],\"podSelector\":{\"matchLabels\":{\"app\":\"shop-api\"}},\"policyTypes\":[\"Ingress\",\"Egress\"]}}\n"
+                },
+                "creationTimestamp": "2026-12-10T17:47:27Z",
+                "generation": 1,
+                "name": "shop-api-flows",
+                "namespace": "shop",
+                "resourceVersion": "5829",
+                "uid": "35dc7fd0-4486-4e13-8796-c1b3fc440580"
+            },
+            "spec": {
+                "egress": [
+                    {
+                        "ports": [
+                            {
+                                "port": 8200,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "to": [
+                            {
+                                "namespaceSelector": {
+                                    "matchLabels": {
+                                        "kubernetes.io/metadata.name": "vault"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "ingress": [
+                    {
+                        "from": [
+                            {
+                                "podSelector": {
+                                    "matchLabels": {
+                                        "access": "shop-api"
+                                    }
+                                }
+                            }
+                        ],
+                        "ports": [
+                            {
+                                "port": 8443,
+                                "protocol": "TCP"
+                            }
+                        ]
+                    }
+                ],
+                "podSelector": {
+                    "matchLabels": {
+                        "app": "shop-api"
+                    }
+                },
+                "policyTypes": [
+                    "Ingress",
+                    "Egress"
+                ]
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

@@ -1,0 +1,8 @@
+busybox:1.35
+docker.io/shop/kyverno-kubectl:1.30.4
+ghcr.io/kyverno/background-controller:v1.12.5
+ghcr.io/kyverno/cleanup-controller:v1.12.5
+ghcr.io/kyverno/kyverno-cli:v1.12.5
+ghcr.io/kyverno/kyverno:v1.12.5
+ghcr.io/kyverno/kyvernopre:v1.12.5
+ghcr.io/kyverno/reports-controller:v1.12.5

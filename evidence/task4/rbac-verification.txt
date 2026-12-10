@@ -1,0 +1,14 @@
+system:serviceaccount:shop:ci-deployer create deployments -n shop expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer patch deployments -n shop  expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer create services -n shop    expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer create configmaps -n shop  expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer get pods -n shop           expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer get pods --subresource=log -n shop expected=yes actual=yes
+system:serviceaccount:shop:ci-deployer get secrets -n shop        expected=no actual=no
+system:serviceaccount:shop:ci-deployer create pods --subresource=exec -n shop expected=no actual=no
+system:serviceaccount:shop:ci-deployer create rolebindings -n shop expected=no actual=no
+system:serviceaccount:shop:ci-deployer delete deployments -n shop expected=no actual=no
+system:serviceaccount:shop:ci-deployer create deployments -n default expected=no actual=no
+system:serviceaccount:shop:shop-api get secrets -n shop           expected=no actual=no
+system:serviceaccount:shop:shop-api list pods -n shop             expected=no actual=no
+system:serviceaccount:shop:shop-api create deployments -n shop    expected=no actual=no

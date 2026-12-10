@@ -1,0 +1,4 @@
+clusterissuer.cert-manager.io/selfsigned-bootstrap created (server dry run)
+certificate.cert-manager.io/aiops-root-ca created (server dry run)
+clusterissuer.cert-manager.io/aiops-ca created (server dry run)
+certificate.cert-manager.io/shop-api-tls created (server dry run)

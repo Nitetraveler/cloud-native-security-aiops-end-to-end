@@ -1,0 +1,13 @@
+Initial CRD readiness check encountered a missing
+status.conditions field.
+
+Resolution: Bounded polling of Established condition.
+
+Initial k3d image import did not establish CRI availability.
+
+K3s command wrappers were unavailable.
+
+Resolution: Standalone ctr and crictl executables,
+explicit containerd socket and k8s.io namespace.
+
+Calico retained. Kubernetes and Docker versions preserved.

@@ -1,0 +1,232 @@
+==============================================
+ TASK 5.5 - CALICO ISOLATION RECOVERY
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY PREVIOUS TASK INTEGRITY ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== VERIFY TASK 5.2 - 5.4 ==========
+Original UID: ff247bfa-1e1c-41b7-bece-69d2e8b981d9
+Regenerated UID: ca3d6926-2418-4a2f-9955-c45e4109c79a
+PASS: Previous Kyverno policy tests verified
+========== PRESERVE INITIAL DNS TEST ==========
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+========== VERIFY BOTH CLIENTS ==========
+pod/client-allowed condition met
+pod/client-denied condition met
+NAME             READY   STATUS    RESTARTS   AGE    IP              NODE                     NOMINATED NODE   READINESS GATES
+client-allowed   1/1     Running   0          104s   10.42.200.141   k3d-aiops-sec-server-0   <none>           <none>
+client-denied    1/1     Running   0          104s   10.42.200.142   k3d-aiops-sec-server-0   <none>           <none>
+PASS: Both compliant clients operational
+========== VERIFY COREDNS ==========
+deployment "coredns" successfully rolled out
+========== VERIFY CALICO ==========
+true
+========== VERIFY DEFAULT-DENY NETWORKPOLICY ==========
+true
+PASS: Default-deny ingress and egress preserved
+========== EXECUTE CORRECTED DNS ISOLATION TESTS ==========
+curl: (6) Could not resolve host: kubernetes.default.svc
+000
+command terminated with exit code 6
+PASS: DNS isolation verified for client-allowed (exit=6)
+curl: (6) Could not resolve host: kubernetes.default.svc
+000
+command terminated with exit code 6
+PASS: DNS isolation verified for client-denied (exit=6)
+========== VERIFY DIRECT IP EGRESS ISOLATION ==========
+Kubernetes API ClusterIP: 10.43.0.1
+curl: (28) Failed to connect to 10.43.0.1 port 443 after 5004 ms: Timeout was reached
+000
+command terminated with exit code 28
+PASS: Direct IP egress blocked for client-allowed
+000
+curl: (28) Failed to connect to 10.43.0.1 port 443 after 5002 ms: Timeout was reached
+command terminated with exit code 28
+PASS: Direct IP egress blocked for client-denied
+========== DISPLAY NETWORK TEST RESULTS ==========
+pod,test,exit_code,result
+client-allowed,DNS,6,PASS
+client-denied,DNS,6,PASS
+client-allowed,Direct-IP,28,PASS
+client-denied,Direct-IP,28,PASS
+PASS: All four network isolation tests
+========== VERIFY KYVERNO POD ENFORCEMENT ==========
+PASS: Resource-limit negative test prepared
+Error from server: error when creating "k8s/kyverno/nolimit-test.yaml": admission webhook "validate.kyverno.svc-fail" denied the request: 
+
+resource Pod/shop/nolimit was blocked due to the following policies 
+
+require-limits:
+  require-cpu-mem-limits: 'validation error: CPU and memory limits are required in
+    namespace shop. rule require-cpu-mem-limits failed at path /spec/containers/0/resources/limits/'
+PASS: Pod without resource limits rejected
+========== REVERIFY COMPLIANT ADMISSION ==========
+pod/gk-compliant created (server dry run)
+PASS: Compliant Pod admitted
+========== VERIFY ORIGINAL LAB REQUIREMENTS ==========
+generate-default-deny   True
+require-limits          True
+true
+PASS: generate-default-deny ready
+true
+PASS: require-limits ready
+["Ingress","Egress"]
+========== VERIFY ALL FOUR KYVERNO CONTROLLERS ==========
+deployment "kyverno-admission-controller" successfully rolled out
+PASS: admission controller
+deployment "kyverno-background-controller" successfully rolled out
+PASS: background controller
+deployment "kyverno-cleanup-controller" successfully rolled out
+PASS: cleanup controller
+deployment "kyverno-reports-controller" successfully rolled out
+PASS: reports controller
+========== VERIFY GATEKEEPER PRESERVED ==========
+deployment "gatekeeper-controller-manager" successfully rolled out
+deployment "gatekeeper-audit" successfully rolled out
+true
+PASS: k8srequirednonroot/shop-pod-security
+true
+PASS: k8sallowedrepos/shop-allowed-repos
+========== DOCUMENT DNS TEST CORRECTION ==========
+========== GENERATE EVIDENCE-DRIVEN REPORT ==========
+{
+  "author": "Tariq Hussain",
+  "task": 5,
+  "kyverno_chart": "3.2.6",
+  "kyverno_version": "1.12.5",
+  "operational_controllers": 4,
+  "generation_permission_checks": 14,
+  "cluster_policies": 2,
+  "namespace": "shop",
+  "namespace_tier": "restricted",
+  "default_deny_ingress": true,
+  "default_deny_egress": true,
+  "automatic_policy_regeneration": "PASS",
+  "deployment_limits_enforcement": "PASS",
+  "pod_limits_enforcement": "PASS",
+  "compliant_clients_running": 2,
+  "dns_isolation_tests_passed": 2,
+  "direct_api_egress_tests_passed": 2,
+  "network_test_results": [
+    {
+      "pod": "client-allowed",
+      "test": "DNS",
+      "exit_code": "6",
+      "result": "PASS"
+    },
+    {
+      "pod": "client-denied",
+      "test": "DNS",
+      "exit_code": "6",
+      "result": "PASS"
+    },
+    {
+      "pod": "client-allowed",
+      "test": "Direct-IP",
+      "exit_code": "28",
+      "result": "PASS"
+    },
+    {
+      "pod": "client-denied",
+      "test": "Direct-IP",
+      "exit_code": "28",
+      "result": "PASS"
+    }
+  ],
+  "gatekeeper_preserved": true,
+  "security_controls_weakened": false,
+  "task_acceptance": "PASS"
+}
+PASS: Evidence-driven Task 5 report generated
+========== PROTECT LOCAL HELPER BINARY ==========
+========== FREEZE TASK 5 ARTIFACTS ==========
+evidence/task5/autogen-rules.txt: OK
+evidence/task5/chart-default-values.yaml: OK
+evidence/task5/client-allowed-dns-block.txt: OK
+evidence/task5/client-allowed-egress-block.txt: OK
+evidence/task5/client-denied-dns-block.txt: OK
+evidence/task5/client-denied-egress-block.txt: OK
+evidence/task5/client-pods.txt: OK
+evidence/task5/compliant-admission.txt: OK
+evidence/task5/dns-test-compatibility.txt: OK
+evidence/task5/generated-networkpolicy.json: OK
+evidence/task5/helm-release.txt: OK
+evidence/task5/image-compatibility-repair.txt: OK
+evidence/task5/image-overrides.txt: OK
+evidence/task5/initial-dns-timeout.txt: OK
+evidence/task5/kyverno-deployments.txt: OK
+evidence/task5/kyverno-images-corrected.txt: OK
+evidence/task5/kyverno-images.txt: OK
+evidence/task5/kyverno-pods.txt: OK
+evidence/task5/network-test-results.csv: OK
+evidence/task5/nolimit-pod-denial.txt: OK
+evidence/task5/nolimits-denial.txt: OK
+evidence/task5/original-values.yaml: OK
+evidence/task5/policy-readiness.txt: OK
+evidence/task5/regenerated-networkpolicy.json: OK
+evidence/task5/regeneration-proof.txt: OK
+evidence/task5/require-limits-effective.json: OK
+k8s/kyverno/generate-default-deny.yaml: OK
+k8s/kyverno/nolimit-test.yaml: OK
+k8s/kyverno/rbac-generate.yaml: OK
+k8s/kyverno/require-limits.yaml: OK
+k8s/kyverno/values.yaml: OK
+k8s/shop/clients.yaml: OK
+reports/kyverno-network-security.json: OK
+tools/kyverno-kubectl/Dockerfile: OK
+========== VERIFY ALL COMPLETED TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== VERIFY CLUSTER HEALTH ==========
+NAME                     STATUS   ROLES                  AGE   VERSION
+k3d-aiops-sec-server-0   Ready    control-plane,master   36m   v1.30.4+k3s1
+NAME      AVAILABLE   PROGRESSING   DEGRADED   SINCE
+calico    True        False         False      31m
+ippools   True        False         False      32m
+NAME                    ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE     MESSAGE
+generate-default-deny   true        true         Audit             True    2m53s   Ready
+require-limits          true        true         Enforce           True    2m52s   Ready
+NAME             READY   STATUS    RESTARTS   AGE
+client-allowed   1/1     Running   0          2m9s
+client-denied    1/1     Running   0          2m9s
+NAME               POD-SELECTOR   AGE
+default-deny-all   <none>         2m52s
+========== VERIFY PROVIDER SERVICES ==========
+active
+active
+PASS: Provider services preserved
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.2Gi       161Mi        11Mi       1.7Gi       1.5Gi
+Swap:          2.0Gi       1.1Gi       900Mi
+NAME                TYPE SIZE USED PRIO
+/swapfile-aiops-sec file   2G 1.1G   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   21G  7.2G  75% /
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          24        3         4.31GB    2.167GB (50%)
+Containers      3         3         159.8MB   0B (0%)
+Local Volumes   6         6         2.843GB   0B (0%)
+Build Cache     29        0         483.8MB   124.3MB
+==============================================
+ TASK 5 ACCEPTANCE: PASS
+ ALL FIVE SUBSTEPS VERIFIED
+ FOUR KYVERNO CONTROLLERS OPERATIONAL
+ DEFAULT-DENY NETWORKPOLICY VERIFIED
+ AUTOMATIC POLICY REGENERATION VERIFIED
+ RESOURCE LIMITS ENFORCED
+ ALL FOUR NETWORK ISOLATION TESTS PASSED
+ BOTH CLIENT PODS PRESERVED
+ GATEKEEPER PRESERVED
+ ALL ARTIFACT CHECKSUMS VERIFIED
+ READY FOR TASK 6
+==============================================

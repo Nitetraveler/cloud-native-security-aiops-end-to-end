@@ -1,0 +1,166 @@
+==============================================
+ TASK 6.6 - HTTPS RESPONSE RECOVERY
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY PREVIOUS TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== VERIFY APPLICATION ENDPOINT ==========
+NAME                        READY   STATUS    RESTARTS   AGE     IP              NODE                     NOMINATED NODE   READINESS GATES
+client-allowed              1/1     Running   0          15m     10.42.200.141   k3d-aiops-sec-server-0   <none>           <none>
+client-denied               1/1     Running   0          15m     10.42.200.142   k3d-aiops-sec-server-0   <none>           <none>
+shop-api-58c49b6466-r628m   2/2     Running   0          3m43s   10.42.200.153   k3d-aiops-sec-server-0   <none>           <none>
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+shop-api   ClusterIP   10.43.140.222   <none>        443/TCP   3m43s
+NAME       ENDPOINTS            AGE
+shop-api   10.42.200.153:8443   3m43s
+========== PRESERVE INITIAL RESPONSE ==========
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+========== DIAGNOSE HTTPS RESPONSE ==========
+Diagnostic curl exit code: 56
+* Host shop-api.shop.svc:443 was resolved.
+* IPv6: (none)
+* IPv4: 10.43.140.222
+*   Trying 10.43.140.222:443...
+* Connected to shop-api.shop.svc (10.43.140.222) port 443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [28 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [692 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / x25519 / RSASSA-PSS
+* ALPN: server did not agree on a protocol. Uses default.
+* Server certificate:
+*  subject: CN=shop-api.shop.svc
+*  start date: Dec 10 17:45:04 2026 GMT
+*  expire date: Mar 10 17:45:04 2027 GMT
+*  issuer: CN=aiops-lab-root-ca
+*  SSL certificate verify result: unable to get local issuer certificate (20), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using ecdsa-with-SHA256
+* using HTTP/1.x
+} [5 bytes data]
+> GET / HTTP/1.1
+> Host: shop-api.shop.svc
+> User-Agent: curl/8.9.1
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [233 bytes data]
+* Request completely sent off
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [233 bytes data]
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: BaseHTTP/0.6 Python/3.12.16
+< Date: Thu, 10 Dec 2026 17:51:27 GMT
+< Content-Type: application/json
+< 
+{ [5 bytes data]
+* OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 0
+* closing connection #0
+command terminated with exit code 56
+========== VERIFY RESPONSE BODY ==========
+true
+PASS: Complete expected application response received
+PASS: HTTP 200 and valid JSON received
+PASS: Missing Content-Length header confirmed
+========== PRESERVE ORIGINAL APPLICATION IMAGE ==========
+========== CREATE PATCHED APPLICATION SOURCE ==========
+PASS: Content-Length header added
+PASS: Original application source preserved
+PASS: Application syntax verified
+--- app/app.py	2026-12-10 17:18:41.905334599 +0000
++++ app/runtime-fix/app.py	2026-12-10 17:51:27.285048225 +0000
+@@ -50,6 +50,7 @@
+         self.send_header(
+             "Content-Type", "application/json"
+         )
++        self.send_header("Content-Length", str(len(body)))
+         self.end_headers()
+         self.wfile.write(body)
+ 
+========== BUILD PATCHED IMAGE ==========
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 257B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-alpine3.23
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.66kB done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62
+#5 resolve docker.io/library/python:3.12-alpine3.23@sha256:9a7b46da82fe49a9118e0aa7e35ac3b831aa53ad4f4ebf3e16654732bc958a62 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] RUN apk upgrade --no-cache     && adduser -D -H -u 10001 -s /sbin/nologin app
+#6 CACHED
+
+#7 [3/4] WORKDIR /app
+#7 CACHED
+
+#8 [4/4] COPY --chown=root:root app.py .
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:7c7df2fbc320103679694fd0884bc7e1b9d6ad3534ba8aa00c22dfe87e57bad1 0.0s done
+#9 exporting config sha256:43f0c757e658a8983913f6b81dcf7c60f7b5eb6a2fff472f5c4acfed5c0f17c3 0.0s done
+#9 naming to docker.io/shop/api:1.0.0-httpfix done
+#9 unpacking to docker.io/shop/api:1.0.0-httpfix 0.0s done
+#9 DONE 0.3s
+========== VERIFY NON-ROOT EXECUTION ==========
+PASS: Non-root execution preserved
+========== REVERIFY IMAGE SECURITY GATE ==========
+2026-12-10T17:51:31Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-10T17:51:32Z	INFO	Detected OS	family="alpine" version="3.23.8"
+2026-12-10T17:51:32Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.23" repository="3.23" pkg_num=38
+2026-12-10T17:51:32Z	INFO	Number of language-specific files	num=1
+2026-12-10T17:51:32Z	INFO	[python-pkg] Detecting vulnerabilities...
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.74.0
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+IMAGE GATE: PASS
+========== PRESERVE REQUIRED IMAGE TAG ==========
+========== IMPORT PATCHED IMAGE ==========
+Checking: shop/api:1.0.0
+PASS: Image already available: shop/api:1.0.0
+========== ROLLOUT PATCHED APPLICATION ==========
+deployment.apps/shop-api restarted
+Waiting for deployment "shop-api" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "shop-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "shop-api" rollout to finish: 1 old replicas are pending termination...
+deployment "shop-api" successfully rolled out
+========== VERIFY PATCHED RUNTIME SOURCE ==========

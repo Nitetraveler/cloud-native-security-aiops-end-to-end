@@ -1,0 +1,7 @@
+Attack windows in top 5: 3
+Live flagged windows: 1
+Training-week recall: 1.0
+Training-week precision: 0.4
+PASS: At least three attack windows in top five
+PASS: At least one live window flagged
+PASS: Original model acceptance criteria met

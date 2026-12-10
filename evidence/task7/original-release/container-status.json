@@ -1,0 +1,41 @@
+[
+  {
+    "containerID": "containerd://1407fb46f11ee0711fd123b9b5b9bd8ca49d531e08cd081240ace7f23312ee0e",
+    "image": "docker.io/falcosecurity/falco-no-driver:0.38.2",
+    "imageID": "sha256:a0158f32042afee2fdb4f55c8c927e8977f2a86d8ae8e209778e4cec517f0b04",
+    "lastState": {
+      "terminated": {
+        "containerID": "containerd://1407fb46f11ee0711fd123b9b5b9bd8ca49d531e08cd081240ace7f23312ee0e",
+        "exitCode": 1,
+        "finishedAt": "2026-12-10T18:01:06Z",
+        "reason": "Error",
+        "startedAt": "2026-12-10T18:01:01Z"
+      }
+    },
+    "name": "falco",
+    "ready": false,
+    "restartCount": 5,
+    "started": false,
+    "state": {
+      "waiting": {
+        "message": "back-off 2m40s restarting failed container=falco pod=falco-p6zpd_falco(ab4b6a85-eb65-4421-8ffc-aeee88de317d)",
+        "reason": "CrashLoopBackOff"
+      }
+    }
+  },
+  {
+    "containerID": "containerd://52fb18e1c0ba95b169f0e2cc8d31525d84cbcf757be472070022c72fe9e9edf8",
+    "image": "docker.io/falcosecurity/falcoctl:0.9.0",
+    "imageID": "sha256:fb8c2ef4e3a29447ed0c832b565a87b42f852a2e24aec7e34f87d66f5afa3ab9",
+    "lastState": {},
+    "name": "falcoctl-artifact-follow",
+    "ready": true,
+    "restartCount": 0,
+    "started": true,
+    "state": {
+      "running": {
+        "startedAt": "2026-12-10T17:57:49Z"
+      }
+    }
+  }
+]

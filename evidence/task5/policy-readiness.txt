@@ -1,0 +1,2 @@
+generate-default-deny   True
+require-limits          True

@@ -1,0 +1,188 @@
+==============================================
+ TASK 6.1 - 6.2 VAULT SECRETS MANAGEMENT
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY ALL PREVIOUS TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== CONFIGURE VAULT HELM REPOSITORY ==========
+"hashicorp" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "hashicorp" chart repository
+...Successfully got an update from the "kyverno" chart repository
+Update Complete. ⎈Happy Helming!⎈
+========== CREATE VAULT HELM VALUES ==========
+========== DISCOVER REQUIRED VAULT IMAGES ==========
+hashicorp/vault-k8s:1.4.2
+hashicorp/vault:1.17.2
+
+========== PRELOAD VAULT IMAGES INTO K3S ==========
+Checking: hashicorp/vault-k8s:1.4.2
+1.4.2: Pulling from hashicorp/vault-k8s
+a2a449b2e43e: Pulling fs layer
+ec99f8b99825: Pulling fs layer
+e5b15f0c4284: Pulling fs layer
+d5d8dd08bd1a: Pulling fs layer
+e7b602fef4bc: Pulling fs layer
+ec99f8b99825: Download complete
+e5b15f0c4284: Download complete
+d5d8dd08bd1a: Download complete
+e7b602fef4bc: Download complete
+ec99f8b99825: Pull complete
+e5b15f0c4284: Pull complete
+d5d8dd08bd1a: Pull complete
+a2a449b2e43e: Download complete
+e7b602fef4bc: Pull complete
+a2a449b2e43e: Pull complete
+Digest: sha256:690647d935f9bb17b4e9d1eb75d10b1b23cfd63d98ca1c456e88ae1429d6c656
+Status: Downloaded newer image for hashicorp/vault-k8s:1.4.2
+docker.io/hashicorp/vault-k8s:1.4.2
+unpacking docker.io/hashicorp/vault-k8s:1.4.2 (sha256:e9a7f49628ec07ef23eac980fdcd9546c86144290bab0d4ffb0a7360adf2ac2f)...done
+PASS: Runtime image verified: hashicorp/vault-k8s:1.4.2
+Checking: hashicorp/vault:1.17.2
+1.17.2: Pulling from hashicorp/vault
+ba6ba614a3df: Pulling fs layer
+61341f023820: Pulling fs layer
+a4d6117b686d: Pulling fs layer
+6fe91a3815a6: Pulling fs layer
+54cfa5e11385: Pulling fs layer
+e757164a9461: Pulling fs layer
+0c5b7448edea: Pulling fs layer
+ba6ba614a3df: Download complete
+a4d6117b686d: Download complete
+6fe91a3815a6: Download complete
+54cfa5e11385: Download complete
+0c5b7448edea: Download complete
+6fe91a3815a6: Pull complete
+54cfa5e11385: Pull complete
+61341f023820: Download complete
+a4d6117b686d: Pull complete
+61341f023820: Pull complete
+e757164a9461: Download complete
+e757164a9461: Pull complete
+0c5b7448edea: Pull complete
+ba6ba614a3df: Pull complete
+Digest: sha256:aaaedf0b3b34560157cc7c06f50f794eb7baa071165f2eed4db94b44db901806
+Status: Downloaded newer image for hashicorp/vault:1.17.2
+docker.io/hashicorp/vault:1.17.2
+unpacking docker.io/hashicorp/vault:1.17.2 (sha256:10d7ebc9b405c01ffdeedfd5b9b6a41edbe4519b7b5834ab4bc36b849204ac3d)...done
+PASS: Runtime image verified: hashicorp/vault:1.17.2
+PASS: Vault images imported
+========== INSTALL VAULT AND INJECTOR ==========
+Release "vault" does not exist. Installing it now.
+NAME: vault
+LAST DEPLOYED: Thu Dec 10 17:42:40 2026
+NAMESPACE: vault
+STATUS: deployed
+REVISION: 1
+NOTES:
+Thank you for installing HashiCorp Vault!
+
+Now that you have deployed Vault, you should look over the docs on using
+Vault with Kubernetes available here:
+
+https://developer.hashicorp.com/vault/docs
+
+
+Your release is named vault. To learn more about the release, try:
+
+  $ helm status vault
+  $ helm get manifest vault
+========== VERIFY VAULT SERVER ==========
+pod/vault-0 condition met
+deployment "vault-agent-injector" successfully rolled out
+NAME                                    READY   STATUS    RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+vault-0                                 1/1     Running   0          13s   10.42.200.149   k3d-aiops-sec-server-0   <none>           <none>
+vault-agent-injector-59868f5c46-c9nwk   1/1     Running   0          13s   10.42.200.148   k3d-aiops-sec-server-0   <none>           <none>
+NAME 	NAMESPACE	REVISION	UPDATED                               	STATUS  	CHART       	APP VERSION
+vault	vault    	1       	2026-12-10 17:42:40.21302559 +0000 UTC	deployed	vault-0.28.1	1.17.2     
+========== CONFIGURE VAULT HELPER ==========
+========== VERIFY VAULT HEALTH ==========
+E1210 17:42:54.559539  112239 websocket.go:296] Unknown stream id 1, discarding message
+true
+PASS: Vault initialized and unsealed
+========== CREATE LABORATORY SECRETS ==========
+Keys
+----
+admin/
+shop/
+PASS: Both Vault secret paths created
+PASS: Passwords not printed or saved in evidence
+========== TASK 6.2 - KUBERNETES AUTHENTICATION ==========
+Success! Enabled kubernetes auth method at: kubernetes/
+Success! Data written to: auth/kubernetes/config
+PASS: Kubernetes authentication configured
+========== CREATE LEAST PRIVILEGE VAULT POLICY ==========
+Success! Uploaded policy: shop-api
+E1210 17:42:58.229207  112655 websocket.go:296] Unknown stream id 1, discarding message
+Success! Data written to: auth/kubernetes/role/shop-api
+========== VERIFY VAULT POLICY ==========
+# Author: Tariq Hussain
+# Permit reading exactly one KV v2 secret.
+
+path "secret/data/shop/db" {
+  capabilities = ["read"]
+}
+true
+PASS: Vault role restricted to shop/shop-api
+========== AUTHENTICATE REAL WORKLOAD IDENTITY ==========
+PASS: Workload ServiceAccount authenticated
+========== TEST AUTHORIZED SECRET ACCESS ==========
+Authorized username: shop_app
+PASS: Workload can access its assigned secret
+========== TEST UNAUTHORIZED ADMIN SECRET ACCESS ==========
+Code: 403. Errors:
+	* permission denied
+PASS: Admin secret access denied
+========== TEST UNAUTHORIZED SERVICE ACCOUNT ==========
+Code: 403. Errors:
+* service account name not authorized
+PASS: CI identity rejected by Vault
+========== VERIFY EXISTING SECURITY POLICIES ==========
+NAME                    ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE     MESSAGE
+generate-default-deny   true        true         Audit             True    8m18s   Ready
+require-limits          true        true         Enforce           True    8m17s   Ready
+NAME                                                           ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8sallowedrepos.constraints.gatekeeper.sh/shop-allowed-repos   deny                 0
+
+NAME                                                             ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8srequirednonroot.constraints.gatekeeper.sh/shop-pod-security   deny                 0
+NAME               POD-SELECTOR   AGE
+default-deny-all   <none>         8m20s
+NAME             READY   STATUS    RESTARTS   AGE
+client-allowed   1/1     Running   0          7m37s
+client-denied    1/1     Running   0          7m37s
+========== VERIFY PREVIOUS TASK INTEGRITY ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+========== VERIFY PROVIDER SERVICES ==========
+active
+active
+========== VERIFY AVAILABLE RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.1Gi       235Mi        10Mi       1.7Gi       1.6Gi
+Swap:          2.0Gi       1.2Gi       805Mi
+NAME                TYPE SIZE USED PRIO
+/swapfile-aiops-sec file   2G 1.2G   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   23G  6.0G  79% /
+==============================================
+ TASK 6.1 - 6.2: PASS
+ VAULT SERVER OPERATIONAL
+ VAULT AGENT INJECTOR OPERATIONAL
+ KUBERNETES AUTHENTICATION VERIFIED
+ AUTHORIZED SECRET ACCESS VERIFIED
+ UNAUTHORIZED SECRET ACCESS DENIED
+ UNAUTHORIZED IDENTITY REJECTED
+ ALL PREVIOUS TASKS PRESERVED
+ READY FOR TASK 6.3
+==============================================

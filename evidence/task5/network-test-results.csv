@@ -1,0 +1,5 @@
+pod,test,exit_code,result
+client-allowed,DNS,6,PASS
+client-denied,DNS,6,PASS
+client-allowed,Direct-IP,28,PASS
+client-denied,Direct-IP,28,PASS

@@ -1,0 +1,10 @@
+{
+  "pod": "shop-api-58c49b6466-r628m",
+  "initContainers": [
+    "vault-agent-init"
+  ],
+  "containers": [
+    "api",
+    "vault-agent"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "postgres",
+  "namespace": "data",
+  "readyReplicas": 1,
+  "images": [
+    "docker.io/library/postgres:16-alpine"
+  ]
+}

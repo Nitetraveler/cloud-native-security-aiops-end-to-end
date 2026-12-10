@@ -1,0 +1,21 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.74.0"
+  },
+  "ReportID": "01a26116-a711-73cc-a2f7-2cac4184da67",
+  "CreatedAt": "2026-12-10T17:53:24.241252529Z",
+  "ArtifactName": "k8s/shop/deployment.yaml",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "deployment.yaml",
+      "Class": "config",
+      "Type": "kubernetes",
+      "MisconfSummary": {
+        "Successes": 23,
+        "Failures": 0
+      }
+    }
+  ]
+}

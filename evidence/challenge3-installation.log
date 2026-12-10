@@ -1,0 +1,136 @@
+==============================================
+ CHALLENGE 3.1 - DYNAMIC DATABASE CREDENTIALS
+ Author: Tariq Hussain
+==============================================
+========== VERIFY PREVIOUS TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task6-artifacts.sha256
+PASS: evidence/task7-artifacts.sha256
+PASS: evidence/task8-artifacts.sha256
+PASS: evidence/challenge1-artifacts.sha256
+PASS: evidence/challenge2-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+PASS: evidence/task6-https-remediation.sha256
+PASS: evidence/task8-data.sha256
+========== VERIFY AVAILABLE RESOURCES ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   24G  4.8G  83% /
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.4Gi       248Mi        10Mi       1.3Gi       1.3Gi
+Swap:          2.0Gi       1.2Gi       852Mi
+========== PRELOAD POSTGRESQL 16 ==========
+Checking: docker.io/library/postgres:16-alpine
+16-alpine: Pulling from library/postgres
+aaf58bcf4530: Pulling fs layer
+916b0eb93fde: Pulling fs layer
+898651e0ce15: Pulling fs layer
+9097855ad67b: Pulling fs layer
+27d27886f93b: Pulling fs layer
+23754c26a4ad: Pulling fs layer
+e2a854d6d25e: Pulling fs layer
+500db269cc2e: Pulling fs layer
+0f410340a957: Pulling fs layer
+572487191001: Pulling fs layer
+898651e0ce15: Download complete
+e2a854d6d25e: Download complete
+11c1972e35d8: Download complete
+0f410340a957: Download complete
+aaf58bcf4530: Download complete
+9097855ad67b: Download complete
+23754c26a4ad: Download complete
+500db269cc2e: Download complete
+572487191001: Download complete
+916b0eb93fde: Download complete
+eb872e918173: Download complete
+898651e0ce15: Pull complete
+0f410340a957: Pull complete
+9097855ad67b: Pull complete
+500db269cc2e: Pull complete
+916b0eb93fde: Pull complete
+27d27886f93b: Download complete
+27d27886f93b: Pull complete
+e2a854d6d25e: Pull complete
+23754c26a4ad: Pull complete
+572487191001: Pull complete
+aaf58bcf4530: Pull complete
+Digest: sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf
+Status: Downloaded newer image for postgres:16-alpine
+docker.io/library/postgres:16-alpine
+unpacking docker.io/library/postgres:16-alpine (sha256:5d522d0586817f1c679d9ae2c1952fc2989fefe65d48738982b48501c558f6ee)...done
+PASS: Runtime image verified: docker.io/library/postgres:16-alpine
+========== CREATE DATA NAMESPACE ==========
+namespace/data created
+========== PREPARE PRIVATE BOOTSTRAP PASSWORD ==========
+secret/postgres-bootstrap created
+PASS: Bootstrap password generated privately
+========== CREATE POSTGRESQL MANIFEST ==========
+namespace/data configured
+deployment.apps/postgres created
+service/postgres created
+networkpolicy.networking.k8s.io/postgres-vault-only created
+========== MONITOR POSTGRESQL ROLLOUT ==========
+Waiting for deployment "postgres" rollout to finish: 0 of 1 updated replicas are available...
+deployment "postgres" successfully rolled out
+NAME                       READY   STATUS    RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+postgres-db7f4b96d-bmh66   1/1     Running   0          11s   10.42.200.173   k3d-aiops-sec-server-0   <none>           <none>
+========== VERIFY DATABASE VERSION ==========
+E1210 18:16:47.938420  190573 websocket.go:296] Unknown stream id 1, discarding message
+postgres (PostgreSQL) 16.16
+PASS: PostgreSQL 16 running as non-root
+========== VERIFY DATABASE AUTHENTICATION ==========
+shopdb
+PASS: PostgreSQL authentication operational
+========== ENABLE VAULT DATABASE ENGINE ==========
+Success! Enabled the database secrets engine at: database/
+========== CONFIGURE PRIVATE DATABASE CONNECTION ==========
+Success! Data written to: database/config/shop-postgres
+PASS: Vault database connection configured
+========== CREATE FIVE-MINUTE DATABASE ROLE ==========
+Success! Data written to: database/roles/shop-api
+{
+  "creation_statements": [
+    "CREATE ROLE \"{{name}}\" WITH LOGIN PASSWORD '{{password}}' VALID UNTIL '{{expiration}}';",
+    "GRANT CONNECT ON DATABASE shopdb TO \"{{name}}\";"
+  ],
+  "credential_type": "password",
+  "db_name": "shop-postgres",
+  "default_ttl": 300,
+  "max_ttl": 300,
+  "renew_statements": [
+    "ALTER ROLE \"{{name}}\" VALID UNTIL '{{expiration}}';"
+  ],
+  "revocation_statements": [
+    "REVOKE CONNECT ON DATABASE shopdb FROM \"{{name}}\";",
+    "DROP ROLE IF EXISTS \"{{name}}\";"
+  ],
+  "rollback_statements": []
+}
+true
+PASS: Default and maximum TTL are 300 seconds
+========== CONFIGURE DYNAMIC-ONLY VAULT POLICY ==========
+Success! Uploaded policy: shop-api
+path "database/creds/shop-api" {
+  capabilities = ["read"]
+}
+PASS: Dynamic database policy installed
+========== RECORD SAFE DEPLOYMENT EVIDENCE ==========
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.4Gi       147Mi        22Mi       1.5Gi       1.3Gi
+Swap:          2.0Gi       1.3Gi       760Mi
+NAME                TYPE SIZE USED PRIO
+/swapfile-aiops-sec file   2G 1.3G   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   25G  4.0G  86% /
+==============================================
+ CHALLENGE 3.1: PASS
+ POSTGRESQL 16 OPERATIONAL
+ VAULT DATABASE ENGINE CONFIGURED
+ FIVE-MINUTE CREDENTIAL TTL VERIFIED
+ DYNAMIC SECRET POLICY INSTALLED
+ READY FOR VAULT AGENT MIGRATION
+==============================================

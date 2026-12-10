@@ -1,0 +1,25 @@
+{
+  "author": "Tariq Hussain",
+  "task": 2,
+  "emulator": "LocalStack Community 3.7.2",
+  "bucket": "shopco-orders",
+  "role": "shop-api",
+  "policy": "shop-api-s3",
+  "checkov_baseline_exit": 1,
+  "tfsec_baseline_exit": 1,
+  "checkov_hardened_exit": 0,
+  "tfsec_hardened_exit": 0,
+  "allowed_actions": [
+    "s3:ListBucket",
+    "s3:GetObject",
+    "s3:PutObject"
+  ],
+  "object_prefix": "orders/*",
+  "public_access_blocks_enabled": 4,
+  "encryption": "AES256",
+  "versioning": "Enabled",
+  "tfsec_exceptions_documented": true,
+  "iam_runtime_enforcement": false,
+  "static_least_privilege_verification": "PASS",
+  "task_acceptance": "PASS"
+}

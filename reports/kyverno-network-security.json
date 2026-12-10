@@ -1,0 +1,48 @@
+{
+  "author": "Tariq Hussain",
+  "task": 5,
+  "kyverno_chart": "3.2.6",
+  "kyverno_version": "1.12.5",
+  "operational_controllers": 4,
+  "generation_permission_checks": 14,
+  "cluster_policies": 2,
+  "namespace": "shop",
+  "namespace_tier": "restricted",
+  "default_deny_ingress": true,
+  "default_deny_egress": true,
+  "automatic_policy_regeneration": "PASS",
+  "deployment_limits_enforcement": "PASS",
+  "pod_limits_enforcement": "PASS",
+  "compliant_clients_running": 2,
+  "dns_isolation_tests_passed": 2,
+  "direct_api_egress_tests_passed": 2,
+  "network_test_results": [
+    {
+      "pod": "client-allowed",
+      "test": "DNS",
+      "exit_code": "6",
+      "result": "PASS"
+    },
+    {
+      "pod": "client-denied",
+      "test": "DNS",
+      "exit_code": "6",
+      "result": "PASS"
+    },
+    {
+      "pod": "client-allowed",
+      "test": "Direct-IP",
+      "exit_code": "28",
+      "result": "PASS"
+    },
+    {
+      "pod": "client-denied",
+      "test": "Direct-IP",
+      "exit_code": "28",
+      "result": "PASS"
+    }
+  ],
+  "gatekeeper_preserved": true,
+  "security_controls_weakened": false,
+  "task_acceptance": "PASS"
+}

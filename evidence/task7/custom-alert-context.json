@@ -1,0 +1,26 @@
+[
+  {
+    "k8s.ns.name": "shop",
+    "k8s.pod.name": "shop-api-59fcf7c9d-8956g",
+    "container.name": "api",
+    "proc.name": "cat",
+    "user.uid": 10001,
+    "fd.name": "/vault/secrets/db.env"
+  },
+  {
+    "k8s.ns.name": "shop",
+    "k8s.pod.name": "shop-api-59fcf7c9d-8956g",
+    "container.name": "api",
+    "proc.name": "cat",
+    "user.uid": 10001,
+    "fd.name": "/vault/secrets/db.env"
+  },
+  {
+    "k8s.ns.name": "shop",
+    "k8s.pod.name": "shop-api-59fcf7c9d-8956g",
+    "container.name": "api",
+    "proc.name": "cat",
+    "user.uid": 10001,
+    "fd.name": "/vault/secrets/db.env"
+  }
+]

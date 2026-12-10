@@ -1,0 +1,43 @@
+PASS: Four known lab passwords loaded for private comparison
+
+========== PUBLICATION AUDIT RESULTS ==========
+Files scanned: 398
+Candidate size (MiB): 8.04
+Binary files requiring provenance review: 31
+BINARY: ml/isolation_forest.joblib
+BINARY: portfolio/01_technical_acceptance.png
+BINARY: portfolio/02_task_validation.png
+BINARY: portfolio/03_end_to_end_architecture.png
+BINARY: portfolio/04_kubernetes_architecture.png
+BINARY: portfolio/05_cis_security_baseline.png
+BINARY: portfolio/06_cloud_iam_permissions.png
+BINARY: portfolio/07_s3_bucket_security.png
+BINARY: portfolio/08_container_vulnerability_remediation.png
+BINARY: portfolio/09_supply_chain_security.png
+BINARY: portfolio/10_workload_hardening.png
+BINARY: portfolio/11_ci_rbac_boundaries.png
+BINARY: portfolio/12_gatekeeper_admission.png
+BINARY: portfolio/13_kyverno_policy_automation.png
+BINARY: portfolio/14_network_traffic_matrix.png
+BINARY: portfolio/15_vault_authentication.png
+BINARY: portfolio/16_private_pki_tls.png
+BINARY: portfolio/17_vault_secret_delivery.png
+BINARY: portfolio/18_https_troubleshooting.png
+BINARY: portfolio/19_falco_compatibility_recovery.png
+BINARY: portfolio/20_falco_runtime_detections.png
+BINARY: portfolio/21_falco_alert_severity.png
+BINARY: portfolio/22_legitimate_traffic_verification.png
+BINARY: portfolio/23_ml_feature_engineering.png
+BINARY: portfolio/24_training_dataset_distribution.png
+BINARY: portfolio/25_isolation_forest_ranking.png
+BINARY: portfolio/26_model_precision_recall.png
+BINARY: portfolio/27_live_anomaly_feature_deviation.png
+BINARY: portfolio/28_soc_responder_permissions.png
+BINARY: portfolio/29_calico_quarantine_effectiveness.png
+BINARY: portfolio/30_dynamic_credentials_lifecycle.png
+
+Potential findings: 0
+
+PUBLICATION AUDIT: INITIAL SCREENING PASSED
+No known active passwords or matching token patterns detected
+Manual evidence and binary provenance review still required

@@ -1,0 +1,24 @@
+==============================================
+ TASK 1.2 - CALICO RECOVERY
+ Author: Tariq Hussain
+==============================================
+========== CREATE RELIABLE IMAGE IMPORT HELPER ==========
+========== VERIFY CRD ESTABLISHMENT ==========
+PASS: Installation CRD established
+true
+========== VERIFY TIGERA OPERATOR IMAGE ==========
+Checking image: quay.io/tigera/operator:v1.34.3
+v1.34.3: Pulling from tigera/operator
+ecd22aa62269: Pulling fs layer
+adb3eafd35a1: Pulling fs layer
+adb3eafd35a1: Download complete
+adb3eafd35a1: Pull complete
+ecd22aa62269: Download complete
+ecd22aa62269: Pull complete
+Digest: sha256:2cc4de6ad019ccc3abbd2615c159d0dcfb2ecdab90dc5805f08837d7c014d458
+Status: Downloaded newer image for quay.io/tigera/operator:v1.34.3
+quay.io/tigera/operator:v1.34.3
+Importing directly into K3s containerd
+No help topic for 'ctr'
+Trying direct container runtime pull
+No help topic for 'crictl'

@@ -1,0 +1,64 @@
+==============================================
+ CHALLENGE 1 - AUTOMATED SOC RESPONSE
+ Author: Tariq Hussain
+==============================================
+========== VERIFY ALL EIGHT MAIN TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task6-artifacts.sha256
+PASS: evidence/task7-artifacts.sha256
+PASS: evidence/task8-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+PASS: evidence/task6-https-remediation.sha256
+PASS: evidence/task8-data.sha256
+========== VERIFY LIVE ANOMALY SCORES ==========
+ns,pod,window,n_events,n_rules,n_procs,max_prio,n_shell,n_secret,is_attack,night,score,flag
+shop,shop-api-59fcf7c9d-8956g,2026-12-10 18:05:00+00:00,6,2,2,3,3,3,0,0,0.027017264206271152,True
+========== CREATE LEAST-PRIVILEGE RESPONDER ==========
+serviceaccount/soc-responder created
+role.rbac.authorization.k8s.io/soc-responder created
+rolebinding.rbac.authorization.k8s.io/soc-responder created
+========== VERIFY RESPONDER PERMISSIONS ==========
+get pods -n shop | expected=yes actual=yes
+patch pods -n shop | expected=yes actual=yes
+delete pods -n shop | expected=no actual=no
+create pods -n shop | expected=no actual=no
+list pods -n shop | expected=no actual=no
+create pods/exec -n shop | expected=no actual=no
+get secrets -n shop | expected=no actual=no
+create deployments -n shop | expected=no actual=no
+patch pods -n default | expected=no actual=no
+patch pods -n vault | expected=no actual=no
+PASS: All ten responder RBAC checks
+========== IMPLEMENT AUTOMATED RESPONSE ==========
+========== PREVIEW RESPONSE PLAN ==========
+Flagged workload: shop/shop-api-59fcf7c9d-8956g
+PLAN: quarantine=true
+Flagged targets: 1
+========== EXECUTE AUTHORIZED RESPONSE ==========
+Flagged workload: shop/shop-api-59fcf7c9d-8956g
+PASS: shop/shop-api-59fcf7c9d-8956g labeled quarantine=true
+Flagged targets: 1
+========== VERIFY QUARANTINE LABEL ==========
+NAME                       READY   STATUS    RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+shop-api-59fcf7c9d-8956g   2/2     Running   0          18m   10.42.200.160   k3d-aiops-sec-server-0   <none>           <none>
+true
+PASS: Model-flagged workload labeled
+========== FREEZE CHALLENGE 1 ARTIFACTS ==========
+ml/respond.py: OK
+k8s/challenge/soc-responder.yaml: OK
+evidence/challenge1/rbac-verification.txt: OK
+evidence/challenge1/response-plan.txt: OK
+evidence/challenge1/response-execution.txt: OK
+evidence/challenge1/quarantined-pods.txt: OK
+==============================================
+ CHALLENGE 1 ACCEPTANCE: PASS
+ AUTOMATED SOC RESPONDER OPERATIONAL
+ ALL TEN RBAC CHECKS PASSED
+ FLAGGED WORKLOAD LABELED
+ DELETE AND EXEC PERMISSIONS DENIED
+ READY FOR NETWORK CONTAINMENT
+==============================================

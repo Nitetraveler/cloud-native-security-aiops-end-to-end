@@ -1,0 +1,144 @@
+==============================================
+ TASK 2.1 - 2.3 CLOUD IAM SECURITY BASELINE
+ Author: Tariq Hussain
+==============================================
+========== VERIFY TASK 1 INTEGRITY ==========
+PASS: Task 1 artifacts preserved
+========== START LOCALSTACK ==========
+Unable to find image 'localstack/localstack:3.7.2' locally
+3.7.2: Pulling from localstack/localstack
+7aac2e2916ae: Pulling fs layer
+e4fff0779e6d: Pulling fs layer
+d97016d0706d: Pulling fs layer
+53db1713e5d9: Pulling fs layer
+a8cd795d9ccb: Pulling fs layer
+de3ba92de392: Pulling fs layer
+e706f58f3e35: Pulling fs layer
+49166155e3f2: Pulling fs layer
+c7dcefaa972d: Pulling fs layer
+12da48d474de: Pulling fs layer
+8618e4549c6b: Pulling fs layer
+69dbb95d022e: Pulling fs layer
+bad410dc1da8: Pulling fs layer
+cd3b77d8de7e: Pulling fs layer
+27c9273172df: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+cddbd605d5ce: Pulling fs layer
+1bc83ce31bdb: Pulling fs layer
+996f5dec60c7: Pulling fs layer
+80b8ea2c6644: Pulling fs layer
+04f41d36430e: Pulling fs layer
+3aaeb6b2c00d: Pulling fs layer
+0a0c47298b97: Pulling fs layer
+b8b77de9476f: Pulling fs layer
+51f2247828f7: Pulling fs layer
+37a281d7ee9f: Pulling fs layer
+045811eb027c: Pulling fs layer
+304c0cb20f06: Pulling fs layer
+4f4fb700ef54: Already exists
+c7dcefaa972d: Download complete
+12da48d474de: Download complete
+69dbb95d022e: Download complete
+bad410dc1da8: Download complete
+8618e4549c6b: Download complete
+27c9273172df: Download complete
+7aac2e2916ae: Download complete
+a8cd795d9ccb: Download complete
+49166155e3f2: Download complete
+d97016d0706d: Download complete
+53db1713e5d9: Download complete
+de3ba92de392: Download complete
+e4fff0779e6d: Download complete
+cd3b77d8de7e: Download complete
+cddbd605d5ce: Download complete
+0a0c47298b97: Download complete
+3aaeb6b2c00d: Download complete
+e706f58f3e35: Download complete
+045811eb027c: Download complete
+b8b77de9476f: Download complete
+304c0cb20f06: Download complete
+1bc83ce31bdb: Download complete
+996f5dec60c7: Download complete
+04f41d36430e: Download complete
+51f2247828f7: Download complete
+80b8ea2c6644: Download complete
+37a281d7ee9f: Download complete
+e4fff0779e6d: Pull complete
+d97016d0706d: Pull complete
+53db1713e5d9: Pull complete
+a8cd795d9ccb: Pull complete
+de3ba92de392: Pull complete
+e706f58f3e35: Pull complete
+49166155e3f2: Pull complete
+12da48d474de: Pull complete
+69dbb95d022e: Pull complete
+8618e4549c6b: Pull complete
+bad410dc1da8: Pull complete
+27c9273172df: Pull complete
+4f4fb700ef54: Pull complete
+3aaeb6b2c00d: Pull complete
+c7dcefaa972d: Pull complete
+cd3b77d8de7e: Pull complete
+b8b77de9476f: Pull complete
+51f2247828f7: Pull complete
+37a281d7ee9f: Pull complete
+045811eb027c: Pull complete
+304c0cb20f06: Pull complete
+cddbd605d5ce: Pull complete
+0a0c47298b97: Pull complete
+1bc83ce31bdb: Pull complete
+996f5dec60c7: Pull complete
+04f41d36430e: Pull complete
+80b8ea2c6644: Pull complete
+7aac2e2916ae: Pull complete
+Digest: sha256:811d4cd67e6cc833cd5849ddaac454abd90c0d0fc00d402f8f82ee47926c5e10
+Status: Downloaded newer image for localstack/localstack:3.7.2
+22db77aede7f63af7ba9bc6336a8282ac24fed7f44ef254fc8fbef8ca75da669
+========== VERIFY LOCALSTACK PORT ==========
+127.0.0.1:4566
+========== WAIT FOR LOCALSTACK ==========
+curl: (22) The requested URL returned error: 502
+curl: (22) The requested URL returned error: 502
+{
+  "s3": "available",
+  "iam": "available",
+  "sts": "available"
+}
+========== CONFIGURE LOCAL AWS ENVIRONMENT ==========
+========== VERIFY EMULATED AWS IDENTITY ==========
+PASS: LocalStack account: 000000000000
+========== CREATE TERRAFORM PROVIDER ==========
+========== CREATE INSECURE BASELINE ==========
+========== INITIALIZE TERRAFORM ==========
+
+[0m[1mInitializing the backend...[0m
+
+[0m[1mInitializing provider plugins...[0m
+- Finding hashicorp/aws versions matching "~> 5.60"...
+- Installing hashicorp/aws v5.100.0...
+- Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+
+Terraform has created a lock file [1m.terraform.lock.hcl[0m to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.[0m
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+========== PRESERVE INSECURE BASELINE ==========
+========== CHECKOV BASELINE SCAN ==========
+terraform scan results:
+
+Passed checks: 1, Failed checks: 0, Skipped checks: 0
+
+
+Checkov baseline exit code: 0

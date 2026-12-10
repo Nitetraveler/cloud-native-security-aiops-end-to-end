@@ -1,0 +1,24 @@
+{
+  "author": "Tariq Hussain",
+  "original_base": "python:3.12-alpine3.20",
+  "replacement_base": "python:3.12-alpine3.23",
+  "unfixed_vulnerabilities_excluded": true,
+  "additional_cve_exclusions": [],
+  "results": {
+    "vulnerable_baseline": {
+      "total": 36,
+      "HIGH": 34,
+      "CRITICAL": 2
+    },
+    "original_hardened": {
+      "total": 20,
+      "HIGH": 18,
+      "CRITICAL": 2
+    },
+    "patched_hardened": {
+      "total": 0,
+      "HIGH": 0,
+      "CRITICAL": 0
+    }
+  }
+}

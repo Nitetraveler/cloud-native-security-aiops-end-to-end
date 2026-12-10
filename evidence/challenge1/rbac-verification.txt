@@ -1,0 +1,10 @@
+get pods -n shop | expected=yes actual=yes
+patch pods -n shop | expected=yes actual=yes
+delete pods -n shop | expected=no actual=no
+create pods -n shop | expected=no actual=no
+list pods -n shop | expected=no actual=no
+create pods/exec -n shop | expected=no actual=no
+get secrets -n shop | expected=no actual=no
+create deployments -n shop | expected=no actual=no
+patch pods -n default | expected=no actual=no
+patch pods -n vault | expected=no actual=no

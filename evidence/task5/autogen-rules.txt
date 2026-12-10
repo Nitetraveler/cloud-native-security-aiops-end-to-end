@@ -1,0 +1,2 @@
+autogen-require-cpu-mem-limits
+autogen-cronjob-require-cpu-mem-limits

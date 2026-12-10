@@ -1,0 +1,17 @@
+Original chart: Kyverno 3.2.6
+Application version: v1.12.5
+
+Original unavailable helper:
+bitnami/kubectl:1.28.5
+
+Replacement:
+shop/kyverno-kubectl:1.30.4
+
+Replacement built locally using the existing kubectl
+binary and supported Alpine 3.23 base.
+
+All obsolete helper references replaced through Helm values.
+Chart version and Kyverno controller versions preserved.
+No maintenance jobs or security controllers disabled.
+
+This is a local laboratory compatibility modification.

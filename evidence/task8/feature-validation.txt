@@ -1,0 +1,6 @@
+Training windows: 2090
+Features: ['n_events', 'n_rules', 'n_procs', 'max_prio', 'n_shell', 'n_secret', 'night']
+Attack windows: 4
+PASS: All seven features verified
+PASS: Attack labels excluded from model features
+PASS: Five-minute aggregation verified

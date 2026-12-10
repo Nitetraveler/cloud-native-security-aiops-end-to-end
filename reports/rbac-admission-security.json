@@ -1,0 +1,19 @@
+{
+  "author": "Tariq Hussain",
+  "task": 4,
+  "gatekeeper_version": "3.17.1",
+  "namespace": "shop",
+  "rbac_permission_checks_passed": 14,
+  "constraint_templates": 2,
+  "enforced_constraints": 2,
+  "enforcement_action": "deny",
+  "ci_secret_access": "DENIED",
+  "ci_pod_exec": "DENIED",
+  "ci_cross_namespace_deployment": "DENIED",
+  "independent_negative_tests_passed": 5,
+  "original_insecure_pod": "DENIED",
+  "compliant_pod_dry_run": "ADMITTED",
+  "deployment_controller_exercise": "PASS",
+  "policy_enforcement_weakened": false,
+  "task_acceptance": "PASS"
+}

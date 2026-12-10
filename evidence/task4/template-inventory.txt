@@ -1,0 +1,2 @@
+constrainttemplate.templates.gatekeeper.sh/k8sallowedrepos
+constrainttemplate.templates.gatekeeper.sh/k8srequirednonroot

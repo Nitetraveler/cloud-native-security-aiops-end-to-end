@@ -1,0 +1,30 @@
+{
+  "author": "Tariq Hussain",
+  "task": 7,
+  "original_falco_version": "0.38.2",
+  "original_helm_chart": "4.8.1",
+  "falco_version": "0.45.2",
+  "falco_chart": "falco-9.2.2",
+  "driver": "modern_ebpf",
+  "compatibility_remediation": "PASS",
+  "ready_replicas": 1,
+  "total_runtime_events": 6,
+  "shop_namespace_events": 6,
+  "custom_secret_access_alerts": 3,
+  "terminal_shell_alerts": 3,
+  "allowlisted_process_alerts": 0,
+  "legitimate_traffic_alerts": 0,
+  "legitimate_https_requests": 5,
+  "rule_counts": {
+    "Terminal shell in container": 3,
+    "Shop API Vault Secret Read by Unexpected Process": 3
+  },
+  "priority_counts": {
+    "Notice": 3,
+    "Warning": 3
+  },
+  "mitre_technique": "T1552",
+  "kubernetes_context_verified": true,
+  "provider_kernel_modified": false,
+  "task_acceptance": "PASS"
+}

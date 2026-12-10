@@ -1,0 +1,109 @@
+========== VERIFY LAB CONTEXT ==========
+========== CREATE CALICO INSTALLATION ==========
+installation.operator.tigera.io/default created
+========== VERIFY OPERATOR ==========
+deployment "tigera-operator" successfully rolled out
+========== WAIT FOR CALICO RESOURCES ==========
+========== DISCOVER REQUIRED CALICO IMAGES ==========
+docker.io/calico/cni:v3.28.1
+docker.io/calico/csi:v3.28.1
+docker.io/calico/kube-controllers:v3.28.1
+docker.io/calico/node-driver-registrar:v3.28.1
+docker.io/calico/node:v3.28.1
+docker.io/calico/pod2daemon-flexvol:v3.28.1
+docker.io/calico/typha:v3.28.1
+========== PRELOAD REQUIRED IMAGES ==========
+Checking: docker.io/calico/cni:v3.28.1
+v3.28.1: Pulling from calico/cni
+4f4fb700ef54: Pulling fs layer
+adb3eafd35a1: Pulling fs layer
+da6c2be5e837: Pulling fs layer
+adb3eafd35a1: Already exists
+4f4fb700ef54: Download complete
+da6c2be5e837: Download complete
+da6c2be5e837: Pull complete
+4f4fb700ef54: Pull complete
+Digest: sha256:e486870cfde8189f9ea145148bc353a2c0fca1f445213274023c1d11df69ae19
+Status: Downloaded newer image for calico/cni:v3.28.1
+docker.io/calico/cni:v3.28.1
+unpacking docker.io/calico/cni:v3.28.1 (sha256:4bf108485f738856b2a56dbcfb3848c8fb9161b97c967a7cd479a60855e13370)...done
+PASS: Runtime image verified: docker.io/calico/cni:v3.28.1
+Checking: docker.io/calico/csi:v3.28.1
+v3.28.1: Pulling from calico/csi
+adb3eafd35a1: Pulling fs layer
+6fb3c34ca038: Pulling fs layer
+adb3eafd35a1: Already exists
+6fb3c34ca038: Download complete
+6fb3c34ca038: Pull complete
+Digest: sha256:1355e8d7429887ce90f1ded5782fe82a71bc0d8c6a3f6da61d5f35b991499623
+Status: Downloaded newer image for calico/csi:v3.28.1
+docker.io/calico/csi:v3.28.1
+unpacking docker.io/calico/csi:v3.28.1 (sha256:95529d7ddbb7321f0f302596b18f6be90676f9de1fe2ac6eca281141d252dbde)...done
+PASS: Runtime image verified: docker.io/calico/csi:v3.28.1
+Checking: docker.io/calico/kube-controllers:v3.28.1
+v3.28.1: Pulling from calico/kube-controllers
+f561ef071aea: Pulling fs layer
+adb3eafd35a1: Pulling fs layer
+adb3eafd35a1: Already exists
+f561ef071aea: Download complete
+f561ef071aea: Pull complete
+Digest: sha256:eadb3a25109a5371b7b2dc30d74b2d9b2083eba58abdc034c81f974a48871330
+Status: Downloaded newer image for calico/kube-controllers:v3.28.1
+docker.io/calico/kube-controllers:v3.28.1
+unpacking docker.io/calico/kube-controllers:v3.28.1 (sha256:8579fad4baca75ce79644db84d6a1e776a3c3f5674521163e960ccebd7206669)...done
+PASS: Runtime image verified: docker.io/calico/kube-controllers:v3.28.1
+Checking: docker.io/calico/node-driver-registrar:v3.28.1
+v3.28.1: Pulling from calico/node-driver-registrar
+7f9d02acaec8: Pulling fs layer
+adb3eafd35a1: Pulling fs layer
+adb3eafd35a1: Already exists
+7f9d02acaec8: Download complete
+7f9d02acaec8: Pull complete
+Digest: sha256:faadceb287453f59a63d43a794f6e7bf0dac3844d187363b2f29ef73faa99c44
+Status: Downloaded newer image for calico/node-driver-registrar:v3.28.1
+docker.io/calico/node-driver-registrar:v3.28.1
+unpacking docker.io/calico/node-driver-registrar:v3.28.1 (sha256:361c0f4d993dc47daa6fe09f60fc9d9531bca7fac13cae173b71dfdaa5b6415f)...done
+PASS: Runtime image verified: docker.io/calico/node-driver-registrar:v3.28.1
+Checking: docker.io/calico/node:v3.28.1
+PASS: Image already available: docker.io/calico/node:v3.28.1
+Checking: docker.io/calico/pod2daemon-flexvol:v3.28.1
+PASS: Image already available: docker.io/calico/pod2daemon-flexvol:v3.28.1
+Checking: docker.io/calico/typha:v3.28.1
+PASS: Image already available: docker.io/calico/typha:v3.28.1
+========== VERIFY CALICO NODE ==========
+Waiting for daemon set "calico-node" rollout to finish: 0 of 1 updated pods are available...
+daemon set "calico-node" successfully rolled out
+========== VERIFY KUBERNETES NODE ==========
+node/k3d-aiops-sec-server-0 condition met
+========== VERIFY CALICO HEALTH ==========
+true
+========== VERIFY COREDNS ==========
+deployment "coredns" successfully rolled out
+========== FINAL CLUSTER STATUS ==========
+NAME                     STATUS   ROLES                  AGE     VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION   CONTAINER-RUNTIME
+k3d-aiops-sec-server-0   Ready    control-plane,master   5m20s   v1.30.4+k3s1   172.18.0.2    <none>        K3s v1.30.4+k3s1   7.0.0-1014-aws   containerd://1.7.20-k3s1
+NAME      AVAILABLE   PROGRESSING   DEGRADED   SINCE
+calico    True        False         False      4s
+ippools   True        False         False      59s
+NAMESPACE         NAME                                       READY   STATUS    RESTARTS   AGE     IP              NODE                     NOMINATED NODE   READINESS GATES
+calico-system     calico-kube-controllers-5fbdbc7ccc-dhgqw   1/1     Running   0          66s     10.42.200.131   k3d-aiops-sec-server-0   <none>           <none>
+calico-system     calico-node-r4sfc                          1/1     Running   0          67s     172.18.0.2      k3d-aiops-sec-server-0   <none>           <none>
+calico-system     calico-typha-5c8497b75-99hlg               1/1     Running   0          67s     172.18.0.2      k3d-aiops-sec-server-0   <none>           <none>
+calico-system     csi-node-driver-6cjts                      2/2     Running   0          66s     10.42.200.129   k3d-aiops-sec-server-0   <none>           <none>
+kube-system       coredns-576bfc4dc7-mfrss                   1/1     Running   0          5m4s    10.42.200.132   k3d-aiops-sec-server-0   <none>           <none>
+kube-system       local-path-provisioner-6795b5f9d8-w9p6c    1/1     Running   0          5m4s    10.42.200.130   k3d-aiops-sec-server-0   <none>           <none>
+kube-system       metrics-server-557ff575fb-6ghm6            1/1     Running   0          5m4s    10.42.200.133   k3d-aiops-sec-server-0   <none>           <none>
+tigera-operator   tigera-operator-77f994b5bb-lnpc4           1/1     Running   0          4m20s   172.18.0.2      k3d-aiops-sec-server-0   <none>           <none>
+========== SAVE EVIDENCE ==========
+========== AVAILABLE RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.8Gi       171Mi        13Mi       2.1Gi       2.0Gi
+Swap:          2.0Gi       525Mi       1.5Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   16G   13G  56% /
+==============================================
+ TASK 1.2: PASS
+ CALICO CNI OPERATIONAL
+ KUBERNETES NODE READY
+ COREDNS OPERATIONAL
+==============================================

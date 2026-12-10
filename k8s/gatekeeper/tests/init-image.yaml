@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gk-test-init-image
+  namespace: shop
+spec:
+  serviceAccountName: shop-api
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+  - name: api
+    image: shop/api:1.0.0
+    imagePullPolicy: IfNotPresent
+    command:
+    - python
+    - -c
+    - print('compliant')
+    securityContext:
+      runAsNonRoot: true
+      privileged: false
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop:
+        - ALL
+    resources:
+      requests:
+        cpu: 25m
+        memory: 32Mi
+      limits:
+        cpu: 100m
+        memory: 64Mi
+  initContainers:
+  - name: unapproved-init
+    image: busybox:1.36
+    command:
+    - 'true'
+    securityContext:
+      runAsNonRoot: true
+      allowPrivilegeEscalation: false

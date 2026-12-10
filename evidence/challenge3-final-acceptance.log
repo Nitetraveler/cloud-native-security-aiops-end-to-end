@@ -1,0 +1,169 @@
+==============================================
+ CHALLENGE 3.3 - FINAL CREDENTIAL ROTATION
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY AUTHENTICATION EVIDENCE ==========
+tools/fix-postgres-auth.sh: OK
+k8s/challenge/postgres.yaml: OK
+evidence/challenge3/auth-recovery/admin-login.txt: OK
+evidence/challenge3/auth-recovery/authentication-remediation.diff: OK
+evidence/challenge3/auth-recovery/hba-after.txt: OK
+evidence/challenge3/auth-recovery/hba-before.txt: OK
+evidence/challenge3/auth-recovery/negative-after.txt: OK
+evidence/challenge3/auth-recovery/negative-before.txt: OK
+evidence/challenge3/auth-recovery/original-invalid-password-test.txt: OK
+evidence/challenge3/auth-recovery/pg_hba-after.conf: OK
+evidence/challenge3/auth-recovery/pg_hba-before.conf: OK
+evidence/challenge3/auth-recovery/remediation.txt: OK
+evidence/challenge3/auth-recovery/valid-dynamic-login.txt: OK
+========== VERIFY VAULT CREDENTIAL TTL ==========
+true
+PASS: Five-minute maximum credential lifetime
+========== VERIFY APPLICATION READINESS ==========
+deployment "shop-api" successfully rolled out
+deployment "postgres" successfully rolled out
+========== CAPTURE FIRST DYNAMIC CREDENTIAL ==========
+First username: v-kubernet-shop-api-gn5uOY1DFPpPPToiykbm-1796927716
+First observation: 2026-12-10T18:35:32Z
+========== VERIFY FIRST DATABASE LOGIN ==========
+PASS: First dynamic credential accepted
+========== VERIFY INCORRECT PASSWORD REJECTION ==========
+psql: error: connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "v-kubernet-shop-api-gn5uOY1DFPpPPToiykbm-1796927716"
+command terminated with exit code 2
+PASS: Incorrect password rejected
+========== BEGIN SIX-MINUTE OBSERVATION ==========
+18:36:03 | Observation: 30/360 seconds (8%)
+18:36:33 | Observation: 60/360 seconds (16%)
+18:37:03 | Observation: 90/360 seconds (25%)
+18:37:33 | Observation: 120/360 seconds (33%)
+18:38:03 | Observation: 150/360 seconds (41%)
+18:38:33 | Observation: 180/360 seconds (50%)
+18:39:03 | Observation: 210/360 seconds (58%)
+18:39:33 | Observation: 240/360 seconds (66%)
+18:40:03 | Observation: 270/360 seconds (75%)
+18:40:33 | Observation: 300/360 seconds (83%)
+18:41:03 | Observation: 330/360 seconds (91%)
+18:41:33 | Observation: 360/360 seconds (100%)
+========== CAPTURE SECOND DYNAMIC CREDENTIAL ==========
+First username:  v-kubernet-shop-api-gn5uOY1DFPpPPToiykbm-1796927716
+Second username: v-kubernet-shop-api-g2XM6TqXjHzDqKwK5oVn-1796927930
+First observation:  2026-12-10T18:35:32Z
+Second observation: 2026-12-10T18:41:35Z
+Elapsed seconds: 363
+PASS: Six-minute observation completed
+PASS: Dynamic username changed automatically
+========== VERIFY NEW CREDENTIAL AUTHENTICATION ==========
+PASS: New dynamic credential accepted
+========== VERIFY EXPIRED CREDENTIAL REJECTION ==========
+psql: error: connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "v-kubernet-shop-api-gn5uOY1DFPpPPToiykbm-1796927716"
+command terminated with exit code 2
+Expired login exit code: 2
+PASS: Expired database credential rejected
+========== VERIFY APPLICATION AFTER ROTATION ==========
+true
+PASS: Application operational after rotation
+========== GENERATE FINAL CHALLENGE REPORT ==========
+{
+  "author": "Tariq Hussain",
+  "challenge": 3,
+  "database": "PostgreSQL 16",
+  "authentication": "SCRAM-SHA-256",
+  "vault_engine": "database",
+  "credential_path": "database/creds/shop-api",
+  "default_ttl_seconds": 300,
+  "max_ttl_seconds": 300,
+  "first_username": "v-kubernet-shop-api-gn5uOY1DFPpPPToiykbm-1796927716",
+  "second_username": "v-kubernet-shop-api-g2XM6TqXjHzDqKwK5oVn-1796927930",
+  "first_observation": "2026-12-10T18:35:32Z",
+  "second_observation": "2026-12-10T18:41:35Z",
+  "elapsed_seconds": 363,
+  "automatic_username_rotation": true,
+  "first_credential_login": "PASS",
+  "incorrect_password_rejected": true,
+  "second_credential_login": "PASS",
+  "expired_credential_login": "DENIED",
+  "manual_revocation_used": false,
+  "application_health": "PASS",
+  "passwords_in_report": false,
+  "challenge_acceptance": "PASS"
+}
+========== REMOVE PRIVATE CREDENTIAL FILES ==========
+PASS: Temporary credential files removed
+========== DOCUMENT AUTHENTICATION INVESTIGATION ==========
+========== DOCUMENT DYNAMIC CREDENTIAL ARCHITECTURE ==========
+========== FREEZE CHALLENGE 3 ARTIFACTS ==========
+docs/DYNAMIC-CREDENTIALS.md: OK
+evidence/challenge3/auth-investigation-conclusion.txt: OK
+evidence/challenge3/auth-recovery/admin-login.txt: OK
+evidence/challenge3/auth-recovery/authentication-remediation.diff: OK
+evidence/challenge3/auth-recovery/hba-after.txt: OK
+evidence/challenge3/auth-recovery/hba-before.txt: OK
+evidence/challenge3/auth-recovery/negative-after.txt: OK
+evidence/challenge3/auth-recovery/negative-before.txt: OK
+evidence/challenge3/auth-recovery/original-invalid-password-test.txt: OK
+evidence/challenge3/auth-recovery/pg_hba-after.conf: OK
+evidence/challenge3/auth-recovery/pg_hba-before.conf: OK
+evidence/challenge3/auth-recovery/remediation.txt: OK
+evidence/challenge3/auth-recovery/valid-dynamic-login.txt: OK
+evidence/challenge3/database-connectivity.txt: OK
+evidence/challenge3/database-role-effective.json: OK
+evidence/challenge3/dynamic-application-response.json: OK
+evidence/challenge3/dynamic-deployment.yaml: OK
+evidence/challenge3/dynamic-injection.txt: OK
+evidence/challenge3/dynamic-manifest-scan.json: OK
+evidence/challenge3/dynamic-policy.txt: OK
+evidence/challenge3/expired-login-denial.txt: OK
+evidence/challenge3/first-login-success.txt: OK
+evidence/challenge3/invalid-password-test.txt: OK
+evidence/challenge3/post-rotation-response.json: OK
+evidence/challenge3/postgres-deployment.json: OK
+evidence/challenge3/postgres-version.txt: OK
+evidence/challenge3/rotation-progress.txt: OK
+evidence/challenge3/second-login-success.txt: OK
+evidence/challenge3/shop-secret-inventory.txt: OK
+evidence/challenge3/static-deployment-baseline.yaml: OK
+k8s/challenge/database-role.json: OK
+k8s/challenge/postgres.yaml: OK
+k8s/challenge/shop-api-dynamic.hcl: OK
+reports/dynamic-credentials-security.json: OK
+tools/fix-postgres-auth.sh: OK
+========== VERIFY ALL ELEVEN TECHNICAL TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task6-artifacts.sha256
+PASS: evidence/task7-artifacts.sha256
+PASS: evidence/task8-artifacts.sha256
+PASS: evidence/challenge1-artifacts.sha256
+PASS: evidence/challenge2-artifacts.sha256
+PASS: evidence/challenge3-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+PASS: evidence/task6-https-remediation.sha256
+PASS: evidence/task8-data.sha256
+PASS: evidence/challenge3-auth-remediation.sha256
+========== VERIFY PROVIDER SERVICES ==========
+active
+active
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.6Gi       196Mi        29Mi       1.3Gi       1.1Gi
+Swap:          2.0Gi       1.1Gi       923Mi
+NAME                TYPE SIZE USED PRIO
+/swapfile-aiops-sec file   2G 1.1G   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   25G  4.0G  86% /
+==============================================
+ CHALLENGE 3 ACCEPTANCE: PASS
+ SCRAM AUTHENTICATION VERIFIED
+ SIX-MINUTE OBSERVATION COMPLETED
+ AUTOMATIC CREDENTIAL ROTATION VERIFIED
+ NEW CREDENTIAL ACCEPTED
+ EXPIRED CREDENTIAL REJECTED
+ TROUBLESHOOTING EVIDENCE PRESERVED
+ ALL EIGHT MAIN TASKS COMPLETED
+ ALL THREE CHALLENGES COMPLETED
+ READY FOR ORIGINAL LAB VALIDATOR
+==============================================

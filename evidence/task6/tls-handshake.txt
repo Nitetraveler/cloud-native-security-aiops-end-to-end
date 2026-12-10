@@ -1,0 +1,52 @@
+depth=1 CN = aiops-lab-root-ca
+verify return:1
+depth=0 CN = shop-api.shop.svc
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN = shop-api.shop.svc
+   i:CN = aiops-lab-root-ca
+   a:PKEY: rsaEncryption, 2048 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 10 17:45:04 2026 GMT; NotAfter: Mar 10 17:45:04 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIICozCCAkmgAwIBAgIRAPGjhztSVpqvQsokCqyBjKIwCgYIKoZIzj0EAwIwHDEa
+MBgGA1UEAxMRYWlvcHMtbGFiLXJvb3QtY2EwHhcNMjYxMjEwMTc0NTA0WhcNMjcw
+MzEwMTc0NTA0WjAcMRowGAYDVQQDExFzaG9wLWFwaS5zaG9wLnN2YzCCASIwDQYJ
+KoZIhvcNAQEBBQADggEPADCCAQoCggEBANEp0gNRQ7jR2pu9+PjR+5KMM11hZeWv
+xA7c9m9nAYavfhjxEDDCLjK8kGj0lC91SDraQT0zfXQ2j/OimqdjH3O4f2FAiAUm
+E4LKrcxukhU7wSCTIwtLowhgP0+p9ZkPETc82IyFRZqv8eeynp/kGzTCpqnorAq/
+9YLpXk8o/x2JysZcI6yHgEwXya0zi375JSgR7rUTPb+Zgtm5pMWogci8eFxLuQMY
+kcQCHebAerRBnUwwbZSKEil+63qEkekI7NkExu0y9nrVGU75/x9q4R/nQi3RYNMn
+VBK7v/i1saskkodxs9GSNpyLPtMk3IoDPkU+wAoLqZTfTaCRrFTKMYkCAwEAAaOB
+oDCBnTAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDAYDVR0T
+AQH/BAIwADAfBgNVHSMEGDAWgBSCZkmMxA3M31ZykbSTLOnEp5pLgTBHBgNVHREE
+QDA+gghzaG9wLWFwaYIRc2hvcC1hcGkuc2hvcC5zdmOCH3Nob3AtYXBpLnNob3Au
+c3ZjLmNsdXN0ZXIubG9jYWwwCgYIKoZIzj0EAwIDSAAwRQIgTbd0rYhRDl1YgIhX
+awAPBMSgRDZUsIsZ3/yzcf553p4CIQDolzoke7ag6PwXjEbd/afMvM0L3aA8LQAL
+cZmjuxZwCA==
+-----END CERTIFICATE-----
+subject=CN = shop-api.shop.svc
+issuer=CN = aiops-lab-root-ca
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: RSA-PSS
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1257 bytes and written 399 bytes
+Verification: OK
+Verified peername: shop-api.shop.svc
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Server public key is 2048 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+DONE

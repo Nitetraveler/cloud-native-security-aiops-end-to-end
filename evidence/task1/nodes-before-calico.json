@@ -1,0 +1,130 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+                "annotations": {
+                    "alpha.kubernetes.io/provided-node-ip": "172.18.0.2",
+                    "k3s.io/hostname": "k3d-aiops-sec-server-0",
+                    "k3s.io/internal-ip": "172.18.0.2",
+                    "k3s.io/node-args": "[\"server\",\"--flannel-backend\",\"none\",\"--disable-network-policy\",\"--disable\",\"traefik\",\"--cluster-cidr\",\"10.42.0.0/16\",\"--tls-san\",\"127.0.0.1\",\"--tls-san\",\"k3d-aiops-sec-serverlb\"]",
+                    "k3s.io/node-config-hash": "ACHIORFF73ZSBSQO6BWXMZSDTUFBBCDBPHAT55IH4BQLRZNMYDMQ====",
+                    "k3s.io/node-env": "{\"K3S_KUBECONFIG_OUTPUT\":\"/output/kubeconfig.yaml\",\"K3S_TOKEN\":\"********\"}",
+                    "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+                },
+                "creationTimestamp": "2026-12-10T17:00:52Z",
+                "finalizers": [
+                    "wrangler.cattle.io/node"
+                ],
+                "labels": {
+                    "beta.kubernetes.io/arch": "amd64",
+                    "beta.kubernetes.io/instance-type": "k3s",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "amd64",
+                    "kubernetes.io/hostname": "k3d-aiops-sec-server-0",
+                    "kubernetes.io/os": "linux",
+                    "node-role.kubernetes.io/control-plane": "true",
+                    "node-role.kubernetes.io/master": "true",
+                    "node.kubernetes.io/instance-type": "k3s"
+                },
+                "name": "k3d-aiops-sec-server-0",
+                "resourceVersion": "349",
+                "uid": "6d9bf6f1-df94-44d8-88fe-1b175ca18920"
+            },
+            "spec": {
+                "providerID": "k3s://k3d-aiops-sec-server-0",
+                "taints": [
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/not-ready"
+                    }
+                ]
+            },
+            "status": {
+                "addresses": [
+                    {
+                        "address": "172.18.0.2",
+                        "type": "InternalIP"
+                    },
+                    {
+                        "address": "k3d-aiops-sec-server-0",
+                        "type": "Hostname"
+                    }
+                ],
+                "allocatable": {
+                    "cpu": "2",
+                    "ephemeral-storage": "28579587664",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "memory": "3924200Ki",
+                    "pods": "110"
+                },
+                "capacity": {
+                    "cpu": "2",
+                    "ephemeral-storage": "29378688Ki",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "memory": "3924200Ki",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "lastHeartbeatTime": "2026-12-10T17:01:02Z",
+                        "lastTransitionTime": "2026-12-10T17:00:52Z",
+                        "message": "kubelet has sufficient memory available",
+                        "reason": "KubeletHasSufficientMemory",
+                        "status": "False",
+                        "type": "MemoryPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-10T17:01:02Z",
+                        "lastTransitionTime": "2026-12-10T17:00:52Z",
+                        "message": "kubelet has no disk pressure",
+                        "reason": "KubeletHasNoDiskPressure",
+                        "status": "False",
+                        "type": "DiskPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-10T17:01:02Z",
+                        "lastTransitionTime": "2026-12-10T17:00:52Z",
+                        "message": "kubelet has sufficient PID available",
+                        "reason": "KubeletHasSufficientPID",
+                        "status": "False",
+                        "type": "PIDPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-10T17:01:02Z",
+                        "lastTransitionTime": "2026-12-10T17:00:52Z",
+                        "message": "container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:Network plugin returns error: cni plugin not initialized",
+                        "reason": "KubeletNotReady",
+                        "status": "False",
+                        "type": "Ready"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 10250
+                    }
+                },
+                "nodeInfo": {
+                    "architecture": "amd64",
+                    "bootID": "9dba1850-a7df-4467-8985-77d7735b9c7d",
+                    "containerRuntimeVersion": "containerd://1.7.20-k3s1",
+                    "kernelVersion": "7.0.0-1014-aws",
+                    "kubeProxyVersion": "v1.30.4+k3s1",
+                    "kubeletVersion": "v1.30.4+k3s1",
+                    "machineID": "",
+                    "operatingSystem": "linux",
+                    "osImage": "K3s v1.30.4+k3s1",
+                    "systemUUID": "ec2898a8-c8a2-fdbe-43eb-e7ed15ab39ca"
+                }
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

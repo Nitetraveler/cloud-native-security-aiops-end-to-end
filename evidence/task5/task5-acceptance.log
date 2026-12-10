@@ -1,0 +1,41 @@
+==============================================
+ TASK 5.5 - CALICO NETWORK ISOLATION
+ Author: Tariq Hussain
+==============================================
+========== IMPORT ORIGINAL CLIENT IMAGE ==========
+Checking: curlimages/curl:8.9.1
+8.9.1: Pulling from curlimages/curl
+4ca545ee6d5d: Pulling fs layer
+c6a83fedfae6: Pulling fs layer
+4007b551d63a: Pulling fs layer
+4ca545ee6d5d: Download complete
+4007b551d63a: Download complete
+c6a83fedfae6: Download complete
+c6a83fedfae6: Pull complete
+4007b551d63a: Pull complete
+4ca545ee6d5d: Pull complete
+Digest: sha256:8addc281f0ea517409209f76832b6ddc2cabc3264feb1ebbec2a2521ffad24e4
+Status: Downloaded newer image for curlimages/curl:8.9.1
+docker.io/curlimages/curl:8.9.1
+unpacking docker.io/curlimages/curl:8.9.1 (sha256:78c8580bd9480f0d2527c0b781eeb9ffa00f3795f882e625f576aa51af8f4ad5)...done
+PASS: Runtime image verified: curlimages/curl:8.9.1
+========== CREATE COMPLIANT CLIENT PODS ==========
+pod/client-allowed created
+pod/client-denied created
+pod/client-allowed condition met
+pod/client-denied condition met
+NAME             READY   STATUS    RESTARTS   AGE   IP              NODE                     NOMINATED NODE   READINESS GATES
+client-allowed   1/1     Running   0          2s    10.42.200.141   k3d-aiops-sec-server-0   <none>           <none>
+client-denied    1/1     Running   0          2s    10.42.200.142   k3d-aiops-sec-server-0   <none>           <none>
+PASS: Both compliant clients running
+========== VERIFY COREDNS AND CALICO HEALTH ==========
+deployment "coredns" successfully rolled out
+true
+========== VERIFY DEFAULT-DENY POLICY ==========
+true
+========== TEST DNS ISOLATION ==========
+E1210 17:35:30.299783   98404 websocket.go:296] Unknown stream id 1, discarding message
+curl: (28) Resolving timed out after 5001 milliseconds
+000
+command terminated with exit code 28
+client-allowed DNS test exit code: 28

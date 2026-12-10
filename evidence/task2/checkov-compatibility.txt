@@ -1,0 +1,16 @@
+Checkov version: 3.2.533
+
+Initial scan returned zero failed checks on the
+intentionally insecure IAM policy document.
+
+Additional data-source checks:
+CKV_AWS_107
+CKV_AWS_108
+CKV_AWS_109
+CKV_AWS_110
+CKV_AWS_111
+CKV_AWS_356
+
+All original laboratory check IDs retained.
+No security checks disabled.
+Original vulnerable Terraform preserved.

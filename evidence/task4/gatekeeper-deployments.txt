@@ -1,0 +1,3 @@
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                               SELECTOR
+gatekeeper-audit                1/1     1            1           28s   manager      openpolicyagent/gatekeeper:v3.17.1   control-plane=audit-controller,gatekeeper.sh/operation=audit,gatekeeper.sh/system=yes
+gatekeeper-controller-manager   1/1     1            1           28s   manager      openpolicyagent/gatekeeper:v3.17.1   control-plane=controller-manager,gatekeeper.sh/operation=webhook,gatekeeper.sh/system=yes

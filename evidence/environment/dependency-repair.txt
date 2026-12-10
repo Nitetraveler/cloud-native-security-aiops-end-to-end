@@ -1,0 +1,5 @@
+Checkov: 3.2.533
+Conflict: wheel 0.48.0 requires packaging >=24.0.
+Existing packaging: 23.2.
+Resolution: wheel downgraded to 0.45.1.
+Verification: pip check passed.

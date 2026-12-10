@@ -1,0 +1,81 @@
+==============================================
+ CHALLENGE 3.3 - POSTGRESQL AUTH RECOVERY
+ Author: Tariq Hussain
+==============================================
+========== PRESERVE ORIGINAL FAILURE ==========
+========== INSPECT POSTGRESQL AUTHENTICATION ==========
+ line_number | type  |   database    | user_name |  address  |  auth_method  | error 
+-------------+-------+---------------+-----------+-----------+---------------+-------
+         117 | local | {all}         | {all}     |           | trust         | 
+         119 | host  | {all}         | {all}     | 127.0.0.1 | scram-sha-256 | 
+         121 | host  | {all}         | {all}     | ::1       | scram-sha-256 | 
+         124 | local | {replication} | {all}     |           | trust         | 
+         125 | host  | {replication} | {all}     | 127.0.0.1 | trust         | 
+         126 | host  | {replication} | {all}     | ::1       | trust         | 
+         128 | host  | {all}         | {all}     | all       | scram-sha-256 | 
+(7 rows)
+
+========== VERIFY CURRENT DYNAMIC USERNAME ==========
+Dynamic username: v-kubernet-shop-api-9fDt96LZzTXx2FsnmZzp-1796927497
+========== REPRODUCE INCORRECT PASSWORD TEST ==========
+psql: error: connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "v-kubernet-shop-api-9fDt96LZzTXx2FsnmZzp-1796927497"
+command terminated with exit code 2
+Initial negative test exit code: 2
+Password authentication already enforced
+========== PRESERVE ORIGINAL PG_HBA CONFIGURATION ==========
+========== CREATE REPRODUCIBLE AUTHENTICATION FIX ==========
+========== APPLY AUTHENTICATION CORRECTION ==========
+server signaled
+PASS: Authentication configuration reloaded
+========== VERIFY EFFECTIVE AUTHENTICATION RULES ==========
+ line_number | type  |   database    | user_name |  address  |  auth_method  | error 
+-------------+-------+---------------+-----------+-----------+---------------+-------
+         117 | local | {all}         | {all}     |           | trust         | 
+         119 | host  | {all}         | {all}     | 127.0.0.1 | scram-sha-256 | 
+         121 | host  | {all}         | {all}     | ::1       | scram-sha-256 | 
+         124 | local | {replication} | {all}     |           | trust         | 
+         125 | host  | {replication} | {all}     | 127.0.0.1 | trust         | 
+         126 | host  | {replication} | {all}     | ::1       | trust         | 
+         128 | host  | {all}         | {all}     | all       | scram-sha-256 | 
+(7 rows)
+
+PASS: Loopback SCRAM-SHA-256 configured
+========== VERIFY DATABASE ADMINISTRATOR LOGIN ==========
+vaultadmin
+PASS: Administrator authentication preserved
+========== VERIFY INCORRECT PASSWORD NOW REJECTED ==========
+psql: error: connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "v-kubernet-shop-api-9fDt96LZzTXx2FsnmZzp-1796927497"
+command terminated with exit code 2
+PASS: Incorrect password rejected
+========== VERIFY VALID DYNAMIC CREDENTIAL ==========
+v-kubernet-shop-api-9fDt96LZzTXx2FsnmZzp-1796927497
+PASS: Valid dynamic credential authenticates
+========== UPDATE REPRODUCIBLE POSTGRES MANIFEST ==========
+PASS: Future database initialization requires SCRAM
+NOTE: Manifest updated for future installations
+NOTE: Running database corrected without recreation
+========== DOCUMENT AUTHENTICATION REMEDIATION ==========
+========== FREEZE AUTHENTICATION RECOVERY ARTIFACTS ==========
+tools/fix-postgres-auth.sh: OK
+k8s/challenge/postgres.yaml: OK
+evidence/challenge3/auth-recovery/admin-login.txt: OK
+evidence/challenge3/auth-recovery/authentication-remediation.diff: OK
+evidence/challenge3/auth-recovery/hba-after.txt: OK
+evidence/challenge3/auth-recovery/hba-before.txt: OK
+evidence/challenge3/auth-recovery/negative-after.txt: OK
+evidence/challenge3/auth-recovery/negative-before.txt: OK
+evidence/challenge3/auth-recovery/original-invalid-password-test.txt: OK
+evidence/challenge3/auth-recovery/pg_hba-after.conf: OK
+evidence/challenge3/auth-recovery/pg_hba-before.conf: OK
+evidence/challenge3/auth-recovery/remediation.txt: OK
+evidence/challenge3/auth-recovery/valid-dynamic-login.txt: OK
+========== VERIFY APPLICATION HEALTH ==========
+true
+==============================================
+ CHALLENGE 3.3 AUTH RECOVERY: PASS
+ SCRAM PASSWORD AUTHENTICATION VERIFIED
+ INVALID PASSWORD REJECTED
+ VALID DYNAMIC CREDENTIAL ACCEPTED
+ ERROR AND CORRECTION EVIDENCE PRESERVED
+ READY FOR SIX-MINUTE ROTATION TEST
+==============================================

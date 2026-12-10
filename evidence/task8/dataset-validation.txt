@@ -1,0 +1,8 @@
+Total events: 4280
+Benign events: 4230
+Synthetic attack events: 50
+Attack windows: 4
+Namespaces: 5
+First timestamp: 2024-09-02 00:00:24+00:00
+Last timestamp: 2024-09-08 23:38:44+00:00
+PASS: Original synthetic dataset verified

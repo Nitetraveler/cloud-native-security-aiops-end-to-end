@@ -1,0 +1,34 @@
+PASS: 01_technical_acceptance.png
+PASS: 02_task_validation.png
+PASS: 03_end_to_end_architecture.png
+PASS: 04_kubernetes_architecture.png
+PASS: 05_cis_security_baseline.png
+PASS: 06_cloud_iam_permissions.png
+PASS: 07_s3_bucket_security.png
+PASS: 08_container_vulnerability_remediation.png
+PASS: 09_supply_chain_security.png
+PASS: 10_workload_hardening.png
+PASS: 11_ci_rbac_boundaries.png
+PASS: 12_gatekeeper_admission.png
+PASS: 13_kyverno_policy_automation.png
+PASS: 14_network_traffic_matrix.png
+PASS: 15_vault_authentication.png
+PASS: 16_private_pki_tls.png
+PASS: 17_vault_secret_delivery.png
+PASS: 18_https_troubleshooting.png
+PASS: 19_falco_compatibility_recovery.png
+PASS: 20_falco_runtime_detections.png
+PASS: 21_falco_alert_severity.png
+PASS: 22_legitimate_traffic_verification.png
+PASS: 23_ml_feature_engineering.png
+PASS: 24_training_dataset_distribution.png
+PASS: 25_isolation_forest_ranking.png
+PASS: 26_model_precision_recall.png
+PASS: 27_live_anomaly_feature_deviation.png
+PASS: 28_soc_responder_permissions.png
+PASS: 29_calico_quarantine_effectiveness.png
+PASS: 30_dynamic_credentials_lifecycle.png
+============================================================
+PASS: Exactly 30 graphics generated
+PASS: Portfolio gallery generated
+============================================================

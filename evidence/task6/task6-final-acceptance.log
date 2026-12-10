@@ -1,0 +1,185 @@
+==============================================
+ TASK 6 - FINAL SECURITY ACCEPTANCE
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY ALL PREVIOUS ARTIFACTS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+PASS: evidence/task6-https-remediation.sha256
+========== VERIFY APPLICATION READINESS ==========
+deployment "shop-api" successfully rolled out
+pod/client-allowed condition met
+pod/client-denied condition met
+========== VERIFY AUTHORIZED CLIENT ==========
+true
+{"service": "shop-api", "db_secret_loaded": true, "db_user": "shop_app"}
+PASS: Authorized client reaches secured application
+========== VERIFY UNAUTHORIZED SERVICE ACCESS ==========
+* Host shop-api.shop.svc:443 was resolved.
+* IPv6: (none)
+* IPv4: 10.43.140.222
+*   Trying 10.43.140.222:443...
+000
+* ipv4 connect timeout after 4996ms, move on!
+* Failed to connect to shop-api.shop.svc port 443 after 5001 ms: Timeout was reached
+* closing connection #0
+command terminated with exit code 28
+PASS: DNS resolution succeeds
+PASS: Unauthorized Service connection blocked
+========== VERIFY UNAUTHORIZED DIRECT IP ACCESS ==========
+*   Trying 10.42.200.160:8443...
+000
+* ipv4 connect timeout after 5000ms, move on!
+* Failed to connect to 10.42.200.160 port 8443 after 5002 ms: Timeout was reached
+* closing connection #0
+command terminated with exit code 28
+PASS: Unauthorized direct Pod IP access blocked
+========== START LOCAL TLS VERIFICATION ==========
+========== VERIFY FULL CERTIFICATE TRUST ==========
+ok
+PASS: Full CA and hostname verification
+========== VERIFY OPENSSL TLS HANDSHAKE ==========
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Verify return code: 0 (ok)
+PASS: TLS handshake verified
+========== VERIFY INVALID HOSTNAME REJECTION ==========
+curl: (60) SSL: no alternative certificate subject name matches target host name 'invalid.shop.svc'
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+PASS: Invalid TLS hostname rejected
+========== VERIFY ORIGINAL TASK 6 REQUIREMENTS ==========
+Ready replicas: 1
+true
+NetworkPolicies: 4
+Database secret loaded: true
+secret/shop-api-tls
+PASS: No database credentials in Kubernetes Secrets
+========== VERIFY ALL SECURITY COMPONENTS ==========
+NAME                     STATUS   ROLES                  AGE   VERSION
+k3d-aiops-sec-server-0   Ready    control-plane,master   54m   v1.30.4+k3s1
+NAME      AVAILABLE   PROGRESSING   DEGRADED   SINCE
+calico    True        False         False      49m
+ippools   True        False         False      50m
+NAME                    ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+generate-default-deny   true        true         Audit             True    20m   Ready
+require-limits          true        true         Enforce           True    20m   Ready
+NAME                                                           ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8sallowedrepos.constraints.gatekeeper.sh/shop-allowed-repos   deny                 0
+
+NAME                                                             ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8srequirednonroot.constraints.gatekeeper.sh/shop-pod-security   deny                 0
+NAMESPACE      NAME            READY   SECRET          AGE
+cert-manager   aiops-root-ca   True    aiops-root-ca   10m
+shop           shop-api-tls    True    shop-api-tls    10m
+NAME                                    READY   STATUS    RESTARTS   AGE
+vault-0                                 1/1     Running   0          12m
+vault-agent-injector-59868f5c46-c9nwk   1/1     Running   0          12m
+NAME                                       READY   STATUS    RESTARTS   AGE
+cert-manager-756d54fb98-982hf              1/1     Running   0          10m
+cert-manager-cainjector-7d96c69dbf-7m7fk   1/1     Running   0          10m
+cert-manager-webhook-778c78f68c-td6dt      1/1     Running   0          10m
+NAME                       READY   STATUS    RESTARTS   AGE
+client-allowed             1/1     Running   0          19m
+client-denied              1/1     Running   0          19m
+shop-api-59fcf7c9d-8956g   2/2     Running   0          117s
+========== GENERATE TASK 6 SECURITY REPORT ==========
+========== PRESERVE SECURE DEPLOYMENT BASELINE ==========
+========== FREEZE TASK 6 CHECKSUMS ==========
+app/runtime-fix/Dockerfile: OK
+app/runtime-fix/app.py: OK
+evidence/task6/admin-secret-denial.txt: OK
+evidence/task6/allowed-client-response.json: OK
+evidence/task6/authorized-access.txt: OK
+evidence/task6/ca-metadata.txt: OK
+evidence/task6/cert-manager-images.txt: OK
+evidence/task6/cert-manager-pods.txt: OK
+evidence/task6/certificate-dry-run.txt: OK
+evidence/task6/certificate-metadata.txt: OK
+evidence/task6/certificate-verification.txt: OK
+evidence/task6/denied-client-direct-ip.txt: OK
+evidence/task6/denied-client-service.txt: OK
+evidence/task6/deployment-security-scan.json: OK
+evidence/task6/https-diagnostic-body.json: OK
+evidence/task6/https-diagnostic-trace.txt: OK
+evidence/task6/https-remediation.txt: OK
+evidence/task6/https-source-remediation.diff: OK
+evidence/task6/initial-https-response.json: OK
+evidence/task6/injected-container-security.json: OK
+evidence/task6/injection-test-pod.yaml: OK
+evidence/task6/invalid-hostname-denial.txt: OK
+evidence/task6/networkpolicies-effective.json: OK
+evidence/task6/networkpolicy-inventory.txt: OK
+evidence/task6/patched-image-scan.json: OK
+evidence/task6/patched-manifest-scan.json: OK
+evidence/task6/patched-response-headers.txt: OK
+evidence/task6/pre-httpfix-deployment.yaml: OK
+evidence/task6/runtime-source-verification.txt: OK
+evidence/task6/secret-delivery-verification.txt: OK
+evidence/task6/secure-deployment-baseline.yaml: OK
+evidence/task6/shop-api-containers.json: OK
+evidence/task6/shop-secret-inventory.txt: OK
+evidence/task6/tls-handshake.txt: OK
+evidence/task6/vault-images.txt: OK
+evidence/task6/vault-pods.txt: OK
+evidence/task6/vault-policy.txt: OK
+evidence/task6/vault-release.txt: OK
+evidence/task6/vault-role.json: OK
+evidence/task6/vault-secret-inventory.txt: OK
+evidence/task6/vault-status.json: OK
+evidence/task6/verified-https-health.txt: OK
+evidence/task6/wrong-identity-denial.txt: OK
+k8s/pki/ca.crt: OK
+k8s/pki/ca.yaml: OK
+k8s/pki/cert-manager-install.yaml: OK
+k8s/pki/tls.crt: OK
+k8s/shop/netpol-allow.yaml: OK
+k8s/vault/shop-api.hcl: OK
+k8s/vault/values.yaml: OK
+reports/vault-tls-security.json: OK
+========== VERIFY ALL SIX COMPLETED TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task6-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+PASS: evidence/task6-https-remediation.sha256
+========== VERIFY PROVIDER SERVICES ==========
+active
+active
+PASS: Provider services preserved
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.5Gi       134Mi        13Mi       1.4Gi       1.2Gi
+Swap:          2.0Gi       1.1Gi       872Mi
+NAME                TYPE SIZE USED PRIO
+/swapfile-aiops-sec file   2G 1.1G   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   23G  5.5G  81% /
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          30        3         5.252GB   3.089GB (58%)
+Containers      3         3         159.8MB   0B (0%)
+Local Volumes   6         6         3.785GB   0B (0%)
+Build Cache     33        0         483.9MB   124.4MB
+==============================================
+ TASK 6 ACCEPTANCE: PASS
+ ALL SIX SUBSTEPS VERIFIED
+ VAULT SECRET ACCESS VERIFIED
+ PRIVATE CA AND TLS VERIFIED
+ SECURE APPLICATION OPERATIONAL
+ AUTHORIZED TRAFFIC ALLOWED
+ UNAUTHORIZED TRAFFIC BLOCKED
+ FULL CERTIFICATE VALIDATION PASSED
+ HTTPS REMEDIATION VERIFIED
+ ALL ARTIFACT CHECKSUMS VERIFIED
+ READY FOR TASK 7
+==============================================

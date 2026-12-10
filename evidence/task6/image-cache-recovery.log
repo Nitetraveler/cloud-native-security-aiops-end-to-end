@@ -1,0 +1,113 @@
+==============================================
+ TASK 6.6 - CONTAINER IMAGE CACHE RECOVERY
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY PATCHED IMAGE ==========
+sha256:7c7df2fbc320103679694fd0884bc7e1b9d6ad3534ba8aa00c22dfe87e57bad1
+========== VERIFY SOURCE CHECKSUMS ==========
+Original: 3c9bd05b8eafcd1d86397d0451d2cbf280c4c788e892d4006f61ec1c205dac2e
+Patched:  e4981cca8a323e7a42c9c618e32303fe48719b8f3b2d3eff2e0e5ce69b08adef
+Running:  3c9bd05b8eafcd1d86397d0451d2cbf280c4c788e892d4006f61ec1c205dac2e
+CONFIRMED: Kubernetes was using the original image
+========== VERIFY PATCHED IMAGE SECURITY ==========
+true
+PASS: Patched image security gate
+========== IMPORT UNIQUE PATCHED IMAGE TAG ==========
+Checking: shop/api:1.0.0-httpfix
+unpacking docker.io/shop/api:1.0.0-httpfix (sha256:7c7df2fbc320103679694fd0884bc7e1b9d6ad3534ba8aa00c22dfe87e57bad1)...done
+PASS: Runtime image verified: shop/api:1.0.0-httpfix
+========== PRESERVE ORIGINAL DEPLOYMENT ==========
+========== UPDATE DEPLOYMENT IMAGE REFERENCE ==========
+PASS: Unique patched image configured
+========== VERIFY MANIFEST SECURITY GATE ==========
+2026-12-10T17:53:21Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-10T17:53:21Z	INFO	[checks-client] Using existing checks from cache	path="/home/ubuntu/.cache/trivy/policy/content"
+2026-12-10T17:53:24Z	INFO	Detected config files	num=1
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.74.0
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+PASS: Patched manifest security gate
+========== DEPLOY PATCHED IMAGE AS CI IDENTITY ==========
+deployment.apps/shop-api configured
+service/shop-api unchanged
+Waiting for deployment "shop-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "shop-api" rollout to finish: 1 old replicas are pending termination...
+deployment "shop-api" successfully rolled out
+========== VERIFY LIVE IMAGE TAG ==========
+PASS: Correct image tag deployed
+========== VERIFY RUNNING SOURCE CHECKSUM ==========
+Expected: e4981cca8a323e7a42c9c618e32303fe48719b8f3b2d3eff2e0e5ce69b08adef
+Actual:   e4981cca8a323e7a42c9c618e32303fe48719b8f3b2d3eff2e0e5ce69b08adef
+PASS: Patched source confirmed inside running container
+========== VERIFY AUTHORIZED HTTPS REQUEST ==========
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.16
+Date: Thu, 10 Dec 2026 17:53:37 GMT
+Content-Type: application/json
+Content-Length: 72
+
+{
+  "service": "shop-api",
+  "db_secret_loaded": true,
+  "db_user": "shop_app"
+}
+true
+PASS: HTTPS request completed without curl error
+========== VERIFY HEALTH ENDPOINT ==========
+PASS: HTTPS health endpoint operational
+========== VERIFY SECURITY CONTROLS PRESERVED ==========
+PASS: Vault secret delivery preserved
+NAME                  POD-SELECTOR      AGE
+allow-dns-egress      <none>            6m12s
+clients-to-shop-api   access=shop-api   6m12s
+default-deny-all      <none>            18m
+shop-api-flows        app=shop-api      6m12s
+NAME                                                           ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8sallowedrepos.constraints.gatekeeper.sh/shop-allowed-repos   deny                 0
+
+NAME                                                             ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8srequirednonroot.constraints.gatekeeper.sh/shop-pod-security   deny                 0
+NAME                    ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+generate-default-deny   true        true         Audit             True    18m   Ready
+require-limits          true        true         Enforce           True    18m   Ready
+========== VERIFY ORIGINAL VALIDATOR IMAGE TAG ==========
+PASS: Original validator tag references patched image
+========== DOCUMENT COMPATIBILITY REMEDIATION ==========
+========== FREEZE HTTPS REMEDIATION EVIDENCE ==========
+app/runtime-fix/app.py: OK
+app/runtime-fix/Dockerfile: OK
+evidence/task6/https-source-remediation.diff: OK
+evidence/task6/https-remediation.txt: OK
+evidence/task6/patched-image-scan.json: OK
+evidence/task6/patched-manifest-scan.json: OK
+evidence/task6/runtime-source-verification.txt: OK
+evidence/task6/patched-response-headers.txt: OK
+========== VERIFY ALL PREVIOUS TASKS ==========
+PASS: evidence/task1-artifacts.sha256
+PASS: evidence/task2-artifacts.sha256
+PASS: evidence/task3-artifacts.sha256
+PASS: evidence/task4-artifacts.sha256
+PASS: evidence/task5-artifacts.sha256
+PASS: evidence/task3-remediation.sha256
+PASS: evidence/task6-https-remediation.sha256
+========== VERIFY RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.4Gi       283Mi        13Mi       1.3Gi       1.3Gi
+Swap:          2.0Gi       1.1Gi       898Mi
+NAME                TYPE SIZE USED PRIO
+/swapfile-aiops-sec file   2G 1.1G   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   23G  5.5G  81% /
+==============================================
+ TASK 6.6 IMAGE CACHE RECOVERY: PASS
+ PATCHED IMAGE RUNNING
+ RUNTIME SOURCE CHECKSUM VERIFIED
+ HTTPS RESPONSE SUCCESSFUL
+ SECURITY CONTROLS PRESERVED
+ ORIGINAL VALIDATOR COMPATIBILITY PRESERVED
+ READY FOR FINAL TASK 6 ACCEPTANCE
+==============================================

@@ -1,0 +1,36 @@
+==============================================
+ TASK 4.3 - 4.5 CUSTOM REGO POLICIES
+==============================================
+========== CREATE POD SECURITY TEMPLATE ==========
+========== CREATE IMAGE ALLOWLIST TEMPLATE ==========
+========== APPLY CONSTRAINT TEMPLATES ==========
+constrainttemplate.templates.gatekeeper.sh/k8srequirednonroot created
+constrainttemplate.templates.gatekeeper.sh/k8sallowedrepos created
+========== VERIFY GENERATED POLICY CRDS ==========
+true
+PASS: k8srequirednonroot.constraints.gatekeeper.sh
+true
+PASS: k8sallowedrepos.constraints.gatekeeper.sh
+========== CREATE ENFORCED CONSTRAINTS ==========
+k8srequirednonroot.constraints.gatekeeper.sh/shop-pod-security created
+k8sallowedrepos.constraints.gatekeeper.sh/shop-allowed-repos created
+========== VERIFY CONSTRAINT ENFORCEMENT ==========
+true
+PASS: Enforced constraint k8srequirednonroot/shop-pod-security
+true
+PASS: Enforced constraint k8sallowedrepos/shop-allowed-repos
+========== VERIFY POLICY INVENTORY ==========
+NAME                 AGE
+k8sallowedrepos      4s
+k8srequirednonroot   4s
+NAME                                                           ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8sallowedrepos.constraints.gatekeeper.sh/shop-allowed-repos   deny                 
+
+NAME                                                             ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+k8srequirednonroot.constraints.gatekeeper.sh/shop-pod-security   deny                 
+==============================================
+ TASK 4.3 - 4.5: PASS
+ BOTH REGO TEMPLATES CREATED
+ BOTH CONSTRAINTS ENFORCED
+ READY FOR ADMISSION TESTING
+==============================================

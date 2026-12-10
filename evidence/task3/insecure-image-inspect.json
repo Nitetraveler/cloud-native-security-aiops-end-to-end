@@ -1,0 +1,65 @@
+[
+    {
+        "Id": "sha256:6dbc2de669eb46f753aa632927a4014a7bd677a757890edd3e2ff49eab2262a5",
+        "RepoTags": [
+            "shop/api:0.9.0"
+        ],
+        "RepoDigests": [
+            "shop/api@sha256:9afcf8c34f72f4b417930c637015c7b140b1367a8e25d71c8234be14e4f3651f"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-10T17:18:47.491311501Z",
+        "Config": {
+            "ExposedPorts": {
+                "8443/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=E3FF2839C048B25C084DEBE9B26995E310250568",
+                "PYTHON_VERSION=3.9.23",
+                "PYTHON_SHA256=61a42919e13d539f7673cf11d1c404380e28e540510860b9d242196e165709c9"
+            ],
+            "Cmd": [
+                "python",
+                "/app/app.py"
+            ],
+            "WorkingDir": "/app",
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 186748284,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:a07f4ed3adbe9f3131e7531782871ac8e2bd4abf9faf2292dbbf24e2e5746314",
+                "sha256:53a94dd4e08d5e7794da7fb66f3ea0814b924c7f60855e66b7196c0c2949f74e",
+                "sha256:045d684b6e252964aa840ea8905436e5d3825bc1fc6e2d86569c8b7844b65acd",
+                "sha256:f61b888276e677727f96bf3a9f5349a72df106cf97c7131a8f6df592c4040143",
+                "sha256:4d6b03f76245ead39614a94ecaca4ffcd37ec962e5131ce4e79745fcc070b96d",
+                "sha256:f3e628a8367ca6e9ed5d859f0e480e5198738908392a2197c5a26cb4fc377086"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-10T17:18:47.881357671Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:6dbc2de669eb46f753aa632927a4014a7bd677a757890edd3e2ff49eab2262a5",
+            "size": 1430,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "vzyqsfj6pc55zcq6lp3gag8dg",
+                    "CreatedAt": "2026-12-10T17:18:50.45897248Z"
+                }
+            ]
+        }
+    }
+]

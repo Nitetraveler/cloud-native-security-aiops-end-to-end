@@ -1,0 +1,2 @@
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+bad-deploy   0/1     0            0           1s

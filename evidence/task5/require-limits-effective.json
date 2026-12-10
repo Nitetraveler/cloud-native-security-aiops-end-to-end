@@ -1,0 +1,187 @@
+{
+    "apiVersion": "kyverno.io/v1",
+    "kind": "ClusterPolicy",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"kyverno.io/v1\",\"kind\":\"ClusterPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"require-limits\"},\"spec\":{\"background\":true,\"rules\":[{\"match\":{\"any\":[{\"resources\":{\"kinds\":[\"Pod\"],\"namespaces\":[\"shop\"]}}]},\"name\":\"require-cpu-mem-limits\",\"validate\":{\"message\":\"CPU and memory limits are required in namespace shop.\",\"pattern\":{\"spec\":{\"containers\":[{\"resources\":{\"limits\":{\"cpu\":\"?*\",\"memory\":\"?*\"}}}]}}}}],\"validationFailureAction\":\"Enforce\"}}\n"
+        },
+        "creationTimestamp": "2026-12-10T17:34:44Z",
+        "generation": 1,
+        "name": "require-limits",
+        "resourceVersion": "3145",
+        "uid": "68975554-e105-49c8-ad90-5ad570ab6906"
+    },
+    "spec": {
+        "admission": true,
+        "background": true,
+        "rules": [
+            {
+                "match": {
+                    "any": [
+                        {
+                            "resources": {
+                                "kinds": [
+                                    "Pod"
+                                ],
+                                "namespaces": [
+                                    "shop"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "name": "require-cpu-mem-limits",
+                "skipBackgroundRequests": true,
+                "validate": {
+                    "message": "CPU and memory limits are required in namespace shop.",
+                    "pattern": {
+                        "spec": {
+                            "containers": [
+                                {
+                                    "resources": {
+                                        "limits": {
+                                            "cpu": "?*",
+                                            "memory": "?*"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        ],
+        "validationFailureAction": "Enforce"
+    },
+    "status": {
+        "autogen": {
+            "rules": [
+                {
+                    "exclude": {
+                        "resources": {}
+                    },
+                    "generate": {
+                        "clone": {},
+                        "cloneList": {}
+                    },
+                    "match": {
+                        "any": [
+                            {
+                                "resources": {
+                                    "kinds": [
+                                        "DaemonSet",
+                                        "Deployment",
+                                        "Job",
+                                        "ReplicaSet",
+                                        "ReplicationController",
+                                        "StatefulSet"
+                                    ],
+                                    "namespaces": [
+                                        "shop"
+                                    ]
+                                }
+                            }
+                        ],
+                        "resources": {}
+                    },
+                    "mutate": {},
+                    "name": "autogen-require-cpu-mem-limits",
+                    "skipBackgroundRequests": true,
+                    "validate": {
+                        "message": "CPU and memory limits are required in namespace shop.",
+                        "pattern": {
+                            "spec": {
+                                "template": {
+                                    "spec": {
+                                        "containers": [
+                                            {
+                                                "resources": {
+                                                    "limits": {
+                                                        "cpu": "?*",
+                                                        "memory": "?*"
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "exclude": {
+                        "resources": {}
+                    },
+                    "generate": {
+                        "clone": {},
+                        "cloneList": {}
+                    },
+                    "match": {
+                        "any": [
+                            {
+                                "resources": {
+                                    "kinds": [
+                                        "CronJob"
+                                    ],
+                                    "namespaces": [
+                                        "shop"
+                                    ]
+                                }
+                            }
+                        ],
+                        "resources": {}
+                    },
+                    "mutate": {},
+                    "name": "autogen-cronjob-require-cpu-mem-limits",
+                    "skipBackgroundRequests": true,
+                    "validate": {
+                        "message": "CPU and memory limits are required in namespace shop.",
+                        "pattern": {
+                            "spec": {
+                                "jobTemplate": {
+                                    "spec": {
+                                        "template": {
+                                            "spec": {
+                                                "containers": [
+                                                    {
+                                                        "resources": {
+                                                            "limits": {
+                                                                "cpu": "?*",
+                                                                "memory": "?*"
+                                                            }
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-10T17:34:44Z",
+                "message": "Ready",
+                "reason": "Succeeded",
+                "status": "True",
+                "type": "Ready"
+            }
+        ],
+        "ready": true,
+        "rulecount": {
+            "generate": 0,
+            "mutate": 0,
+            "validate": 1,
+            "verifyimages": 0
+        },
+        "validatingadmissionpolicy": {
+            "generated": false,
+            "message": ""
+        }
+    }
+}

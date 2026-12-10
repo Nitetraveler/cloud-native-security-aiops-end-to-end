@@ -1,0 +1,33 @@
+==============================================
+ TASK 1.2 - CALICO CNI INSTALLATION
+==============================================
+========== DOWNLOAD PINNED TIGERA OPERATOR ==========
+========== INSTALL TIGERA OPERATOR ==========
+namespace/tigera-operator serverside-applied
+customresourcedefinition.apiextensions.k8s.io/bgpconfigurations.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/bgpfilters.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/bgppeers.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/blockaffinities.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/caliconodestatuses.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/clusterinformations.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/felixconfigurations.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/globalnetworkpolicies.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/globalnetworksets.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/hostendpoints.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/ipamblocks.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/ipamconfigs.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/ipamhandles.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/ippools.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/ipreservations.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/kubecontrollersconfigurations.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/networkpolicies.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/networksets.crd.projectcalico.org serverside-applied
+customresourcedefinition.apiextensions.k8s.io/apiservers.operator.tigera.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/imagesets.operator.tigera.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/installations.operator.tigera.io serverside-applied
+customresourcedefinition.apiextensions.k8s.io/tigerastatuses.operator.tigera.io serverside-applied
+serviceaccount/tigera-operator serverside-applied
+clusterrole.rbac.authorization.k8s.io/tigera-operator serverside-applied
+clusterrolebinding.rbac.authorization.k8s.io/tigera-operator serverside-applied
+deployment.apps/tigera-operator serverside-applied
+error: .status.conditions accessor error: <nil> is of the type <nil>, expected []interface{}

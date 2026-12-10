@@ -1,0 +1,2 @@
+      3 Notice	Terminal shell in container	sh
+      3 Warning	Shop API Vault Secret Read by Unexpected Process	cat

@@ -1,0 +1,125 @@
+==============================================
+ TASK 3.2 - 3.3 IMAGE SECURITY RECOVERY
+ Author: Tariq Hussain
+ AGGRESSIVE FAST-TRACK MODE
+==============================================
+========== VERIFY PREVIOUS TASKS ==========
+PASS: Previous tasks preserved
+========== VERIFY EXISTING VULNERABLE IMAGE ==========
+{
+  "Id": "sha256:6dbc2de669eb46f753aa632927a4014a7bd677a757890edd3e2ff49eab2262a5",
+  "Size": 186748284,
+  "Architecture": "amd64",
+  "User": ""
+}
+========== VERIFY ACTUAL ROOT EXECUTION ==========
+Vulnerable image UID: 0
+PASS: Vulnerable image runs as root
+========== SCAN VULNERABLE IMAGE ==========
+2026-12-10T17:21:13Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-10T17:21:13Z	INFO	Detected OS	family="debian" version="11.11"
+2026-12-10T17:21:13Z	INFO	[debian] Detecting vulnerabilities...	os_version="11" pkg_num=104
+2026-12-10T17:21:13Z	INFO	Number of language-specific files	num=1
+2026-12-10T17:21:13Z	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-10T17:21:13Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.74/guide/scanner/vulnerability#severity-selection for details.
+2026-12-10T17:21:13Z	WARN	This OS version is no longer supported by the distribution	family="debian" version="11.11"
+2026-12-10T17:21:13Z	WARN	The vulnerability detection may be insufficient because security updates are not provided
+
+📣 [34mNotices:[0m
+  - Version 0.77.0 of Trivy is now available, current version is 0.74.0
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+Vulnerable image gate exit code: 1
+{
+  "total": 36,
+  "high": 34,
+  "critical": 2
+}
+PASS: Vulnerable image rejected by Trivy
+========== CREATE HARDENED DOCKERFILE ==========
+========== BUILD HARDENED IMAGE ==========
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 225B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-alpine3.20
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 28B 0.0s done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.12-alpine3.20@sha256:25849f9599e06dfe4d11b552e06f5ac4cc2ad342054eb81f7877e611f6f87c66
+#5 resolve docker.io/library/python:3.12-alpine3.20@sha256:25849f9599e06dfe4d11b552e06f5ac4cc2ad342054eb81f7877e611f6f87c66 0.0s done
+#5 DONE 0.1s
+
+#6 [2/4] RUN adduser -D -H -u 10001 -s /sbin/nologin app
+#6 CACHED
+
+#7 [3/4] WORKDIR /app
+#7 CACHED
+
+#8 [4/4] COPY --chown=root:root app.py .
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:abceb07172558492ed1e8d65d2b13a112872f888c88cb780364c391aa4a33fdf done
+#9 exporting config sha256:41468cf82baa300e8a6c48fb7b4d2fbdd1c457c95b76e9106c61a54c834b7a62 done
+#9 naming to docker.io/shop/api:1.0.0 done
+#9 unpacking to docker.io/shop/api:1.0.0 done
+#9 DONE 0.0s
+========== INSPECT HARDENED IMAGE ==========
+{
+  "Id": "sha256:abceb07172558492ed1e8d65d2b13a112872f888c88cb780364c391aa4a33fdf",
+  "Size": 72844480,
+  "Architecture": "amd64",
+  "User": "10001:10001"
+}
+========== VERIFY NON-ROOT EXECUTION ==========
+uid=10001(app) gid=10001(app) groups=10001(app)
+PASS: Hardened image UID and GID 10001
+========== SCAN HARDENED IMAGE ==========
+2026-12-10T17:21:16Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-10T17:21:16Z	INFO	Detected OS	family="alpine" version="3.20.6"
+2026-12-10T17:21:16Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.20" repository="3.20" pkg_num=36
+2026-12-10T17:21:16Z	INFO	Number of language-specific files	num=1
+2026-12-10T17:21:16Z	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-10T17:21:16Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.74/guide/scanner/vulnerability#severity-selection for details.
+2026-12-10T17:21:16Z	WARN	This OS version is no longer supported by the distribution	family="alpine" version="3.20.6"
+2026-12-10T17:21:16Z	WARN	The vulnerability detection may be insufficient because security updates are not provided
+Hardened image gate exit code: 1
+{
+  "total": 20,
+  "high": 18,
+  "critical": 2
+}
+========== REMAINING VULNERABILITIES ==========
+CVE-2026-31789	libcrypto3	3.3.3-r0	3.3.7-r0	CRITICAL
+CVE-2025-15467	libcrypto3	3.3.3-r0	3.3.6-r0	HIGH
+CVE-2025-69421	libcrypto3	3.3.3-r0	3.3.6-r0	HIGH
+CVE-2026-28387	libcrypto3	3.3.3-r0	3.3.7-r0	HIGH
+CVE-2026-28388	libcrypto3	3.3.3-r0	3.3.7-r0	HIGH
+CVE-2026-28389	libcrypto3	3.3.3-r0	3.3.7-r0	HIGH
+CVE-2026-28390	libcrypto3	3.3.3-r0	3.3.7-r0	HIGH
+CVE-2026-31789	libssl3	3.3.3-r0	3.3.7-r0	CRITICAL
+CVE-2025-15467	libssl3	3.3.3-r0	3.3.6-r0	HIGH
+CVE-2025-69421	libssl3	3.3.3-r0	3.3.6-r0	HIGH
+CVE-2026-28387	libssl3	3.3.3-r0	3.3.7-r0	HIGH
+CVE-2026-28388	libssl3	3.3.3-r0	3.3.7-r0	HIGH
+CVE-2026-28389	libssl3	3.3.3-r0	3.3.7-r0	HIGH
+CVE-2026-28390	libssl3	3.3.3-r0	3.3.7-r0	HIGH
+CVE-2026-107891	musl	1.2.5-r1	1.2.5-r4	HIGH
+CVE-2026-40200	musl	1.2.5-r1	1.2.5-r3	HIGH
+CVE-2026-107891	musl-utils	1.2.5-r1	1.2.5-r4	HIGH
+CVE-2026-40200	musl-utils	1.2.5-r1	1.2.5-r3	HIGH
+CVE-2025-6965	sqlite-libs	3.45.3-r2	3.45.3-r3	HIGH
+CVE-2026-22184	zlib	1.3.1-r1	1.3.2-r0	HIGH
+STOP: Hardened image requires remediation
